@@ -186,6 +186,7 @@
     <Compile Include="Assets\Scripts\Gameplay\Mechanics\SentinelDronePatrol.cs" />
     <Compile Include="Assets\Scripts\Input\InputConfig.cs" />
     <Compile Include="Assets\ThirdParty\DOTween\Modules\DOTweenModulePhysics2D.cs" />
+    <Compile Include="Assets\Scripts\UI\Core\EventCardHeroTransition.cs" />
     <Compile Include="Assets\Scripts\Services\Ads\AdMob\GoogleMobileAdsInterstitialService.cs" />
     <Compile Include="Assets\Scripts\UI\Widgets\MissionDayTabWidget.cs" />
     <Compile Include="Assets\Scripts\Core\PersistentRoot.cs" />

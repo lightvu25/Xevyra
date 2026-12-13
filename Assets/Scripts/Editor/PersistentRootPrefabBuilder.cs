@@ -16,9 +16,12 @@ public static class PersistentRootPrefabBuilder
 
     private const string SoundConfigPath = "Assets/Data/Sound/SoundConfig.asset";
     private const string MainAudioMixerPath = "Assets/Audio/AudioMixer/MainAudioMixer.mixer";
-    private const string MenuMusicClipPath = "Assets/Audio/Musics/星河不可及 (钢琴版).mp3";
-    private const string GameplayMusicClipPath = "Assets/Audio/Musics/所念皆星河.mp3";
-    private const string GameplayAmbientClipPath = "Assets/Audio/Musics/New IDK/200817__proglifter__fx_atm_dungeon_01_loop_225khz.wav";
+    private const string MenuMusicClipPath = "Assets/Audio/Sounds/cyber/lesiakower-cyber-day-alarm-clock-418781.mp3";
+    private const string MenuAmbientClipPath = "Assets/Audio/Sounds/MP3/airy.mp3";
+    private const string GameplayMusicClipPath = "Assets/Audio/Sounds/MP3/pulse.mp3";
+    private const string GameplayAmbientClipPath = "Assets/Audio/Sounds/Shapeforms Audio Free Sound Effects/Shapeforms Audio Free Sound Effects/Dystopia \u2013 Ambience and Drone Preview/AUDIO/AMBIENCE_UNDERGROUND_POWER_STATION_LOOP.wav";
+    private const string RunnerMusicClipPath = "Assets/Audio/Sounds/MP3/urgent.mp3";
+    private const string RunnerAmbientClipPath = "Assets/Audio/Sounds/Shapeforms Audio Free Sound Effects/Shapeforms Audio Free Sound Effects/Dystopia \u2013 Ambience and Drone Preview/AUDIO/AMBIENCE_SIGNAL_LOOP.wav";
     private const string InputConfigPath = "Assets/Data/Input/Input.asset";
     private const string EconomyConfigPath = "Assets/Data/Economy/EconomyBalanceConfig.asset";
     private const string CampaignDatabasePath = "Assets/Data/Campaign/CampaignDatabase.asset";
@@ -81,8 +84,11 @@ public static class PersistentRootPrefabBuilder
         AudioMixerGroup sfxMixerGroup = LoadRequiredMixerGroup(audioMixer, "SFX");
         AudioMixerGroup musicMixerGroup = LoadRequiredMixerGroup(audioMixer, "Music");
         AudioClip menuMusicClip = LoadRequiredAsset<AudioClip>(MenuMusicClipPath);
+        AudioClip menuAmbientClip = LoadRequiredAsset<AudioClip>(MenuAmbientClipPath);
         AudioClip gameplayMusicClip = LoadRequiredAsset<AudioClip>(GameplayMusicClipPath);
         AudioClip gameplayAmbientClip = LoadRequiredAsset<AudioClip>(GameplayAmbientClipPath);
+        AudioClip runnerMusicClip = LoadRequiredAsset<AudioClip>(RunnerMusicClipPath);
+        AudioClip runnerAmbientClip = LoadRequiredAsset<AudioClip>(RunnerAmbientClipPath);
         InputConfig inputConfig = LoadRequiredAsset<InputConfig>(InputConfigPath);
         EconomyBalanceConfig economyConfig = LoadRequiredAsset<EconomyBalanceConfig>(EconomyConfigPath);
         CampaignDatabase campaignDatabase = LoadRequiredAsset<CampaignDatabase>(CampaignDatabasePath);
@@ -104,8 +110,11 @@ public static class PersistentRootPrefabBuilder
                 sfxMixerGroup,
                 musicMixerGroup,
                 menuMusicClip,
+                menuAmbientClip,
                 gameplayMusicClip,
-                gameplayAmbientClip);
+                gameplayAmbientClip,
+                runnerMusicClip,
+                runnerAmbientClip);
 
             // 2. Input container (m_IsActive: 0)
             GameObject inputContainer = CreateInactiveContainer(tempRoot.transform, "Input");
@@ -160,8 +169,11 @@ public static class PersistentRootPrefabBuilder
         AudioMixerGroup sfxMixerGroup,
         AudioMixerGroup musicMixerGroup,
         AudioClip menuMusicClip,
+        AudioClip menuAmbientClip,
         AudioClip gameplayMusicClip,
-        AudioClip gameplayAmbientClip)
+        AudioClip gameplayAmbientClip,
+        AudioClip runnerMusicClip,
+        AudioClip runnerAmbientClip)
     {
         const int poolSize = 10;
         GameObject sfxPoolGo = new GameObject("SFXPool");
@@ -209,11 +221,14 @@ public static class PersistentRootPrefabBuilder
             SetObjectRef(so, "audioMixer", audioMixer);
             SetObjectRef(so, "musicMixerGroup", musicMixerGroup);
             SetString(so, "musicVolumeParam", "MusicVolume");
+            SetFloat(so, "ambientTargetVolume", 0.25f);
+            SetObjectRef(so, "runnerMusicClip", runnerMusicClip);
+            SetObjectRef(so, "runnerAmbientClip", runnerAmbientClip);
 
             SerializedProperty entriesProp = RequireProperty(so, "sceneMusicEntries");
             entriesProp.arraySize = 3;
             SetMusicEntry(entriesProp.GetArrayElementAtIndex(0), SceneNames.Bootstrap, menuMusicClip, null, 1f);
-            SetMusicEntry(entriesProp.GetArrayElementAtIndex(1), SceneNames.MainMenu, menuMusicClip, null, 1f);
+            SetMusicEntry(entriesProp.GetArrayElementAtIndex(1), SceneNames.MainMenu, menuMusicClip, menuAmbientClip, 1f);
             SetMusicEntry(entriesProp.GetArrayElementAtIndex(2), SceneNames.Gameplay, gameplayMusicClip, gameplayAmbientClip, 1f);
         });
     }

@@ -45,6 +45,9 @@ public class EntityAudio : MonoBehaviour
     private bool hasCollectedCoin;
     private float nextCoinArpeggioTime;
     private bool hasScheduledArpeggio;
+    private int lastVectorPadDeflectFrame = -1;
+    private int lastEchoReturnFrame = -1;
+    private int lastShieldBlockFrame = -1;
 
     private SoundConfig ActiveConfig =>
         soundConfig != null
@@ -70,9 +73,16 @@ public class EntityAudio : MonoBehaviour
         CrackedBlock.OnAnyBroken += HandleCrackedBlockBroken;
         LevelFlowController.OnAnyHazardContacted += HandleAnyHazardContacted;
         PowerUpController.OnAnyPowerUpUsed += HandleAnyPowerUpUsed;
+        PowerUpController.OnAnyShieldBlocked += HandleShieldBlocked;
+        PowerUpController.OnAnyEchoReturned += HandleEchoReturned;
         Collectible.OnAnyStarCollected += HandleStarCollected;
         Collectible.OnAnyCoinCollected += HandleCoinCollected;
         MazeTile.OnAnyPlayerInteracted += HandleTileInteracted;
+        PlayerInteractableEvents.OnAnyInteracted += HandleAnyInteractable;
+        HazardActivation.OnAnyPhaseChanged += HandleHazardPhaseChanged;
+        BreachSequencer.OnAnyBreachFired += HandleBreachFired;
+        MazeRunnerService.OnAnyRoomChanged += HandleRunnerRoomChanged;
+        LevelEvents.OnPlayerRevived += HandlePlayerRevived;
     }
 
     private void OnDisable()
@@ -83,9 +93,16 @@ public class EntityAudio : MonoBehaviour
         CrackedBlock.OnAnyBroken -= HandleCrackedBlockBroken;
         LevelFlowController.OnAnyHazardContacted -= HandleAnyHazardContacted;
         PowerUpController.OnAnyPowerUpUsed -= HandleAnyPowerUpUsed;
+        PowerUpController.OnAnyShieldBlocked -= HandleShieldBlocked;
+        PowerUpController.OnAnyEchoReturned -= HandleEchoReturned;
         Collectible.OnAnyStarCollected -= HandleStarCollected;
         Collectible.OnAnyCoinCollected -= HandleCoinCollected;
         MazeTile.OnAnyPlayerInteracted -= HandleTileInteracted;
+        PlayerInteractableEvents.OnAnyInteracted -= HandleAnyInteractable;
+        HazardActivation.OnAnyPhaseChanged -= HandleHazardPhaseChanged;
+        BreachSequencer.OnAnyBreachFired -= HandleBreachFired;
+        MazeRunnerService.OnAnyRoomChanged -= HandleRunnerRoomChanged;
+        LevelEvents.OnPlayerRevived -= HandlePlayerRevived;
     }
 
     public void ResetStreakState()
@@ -96,6 +113,9 @@ public class EntityAudio : MonoBehaviour
         hasCollectedCoin = false;
         nextCoinArpeggioTime = 0f;
         hasScheduledArpeggio = false;
+        lastVectorPadDeflectFrame = -1;
+        lastEchoReturnFrame = -1;
+        lastShieldBlockFrame = -1;
     }
 
     private void SubscribeReferences()
@@ -184,6 +204,9 @@ public class EntityAudio : MonoBehaviour
         if (playerMovement != null && playerMovement.IsPhasing)
             return;
 
+        if (Time.frameCount == lastVectorPadDeflectFrame)
+            return;
+
         SoundConfig cfg = ActiveConfig;
         if (cfg == null)
             return;
@@ -196,12 +219,98 @@ public class EntityAudio : MonoBehaviour
 
     private void HandleTileInteracted(MazeTile tile, InteractionContext context)
     {
+        SoundConfig cfg = ActiveConfig;
+        if (cfg == null)
+            return;
+
         if ((tile is BrakeTile || tile is GravityBlock) && context.Kind == InteractionKind.Brake)
+        {
+            PlayEntry(cfg.brakeAnchor);
+            return;
+        }
+
+        if (tile is BrittleFloor)
+        {
+            if (context.Kind == InteractionKind.Crack)
+                PlayEntry(cfg.brittleCrack);
+            else if (context.Kind == InteractionKind.Break)
+                PlayEntry(cfg.brittleShatter);
+            return;
+        }
+
+        if (tile is FailingTile)
+        {
+            if (context.Kind == InteractionKind.Crack)
+                PlayEntry(cfg.failingTileArm);
+            else if (context.Kind == InteractionKind.Break)
+                PlayEntry(cfg.brittleShatter);
+            return;
+        }
+
+        if (tile is CircuitSwitch && context.Kind == InteractionKind.Switch)
+        {
+            PlayEntry(cfg.circuitSwitchToggle);
+            return;
+        }
+
+        if (tile is VectorLauncher && context.Kind == InteractionKind.Launch)
+        {
+            PlayEntry(cfg.vectorLauncherFire);
+            return;
+        }
+
+        if (tile is VectorPad && context.Kind == InteractionKind.Deflect)
+        {
+            lastVectorPadDeflectFrame = Time.frameCount;
+            float pitch = 1f + 0.07f * Mathf.Min(redirectChain, MaxRedirectChain);
+            redirectChain++;
+            if (SoundManager.Instance != null)
+                SoundManager.Instance.PlaySFXWithPitch(cfg.vectorPadRedirect, pitch);
+        }
+    }
+
+    private void HandleAnyInteractable(Component source, InteractionContext context)
+    {
+        if (source is EnergyGate gate && context.Kind == InteractionKind.Switch)
         {
             SoundConfig cfg = ActiveConfig;
             if (cfg != null)
-                PlayEntry(cfg.brakeAnchor);
+                PlayEntry(gate.IsLogicalOpen ? cfg.energyGateOpen : cfg.energyGateClose);
         }
+    }
+
+    private void HandleHazardPhaseChanged(HazardActivation source, HazardCyclePhase phase)
+    {
+        if (phase != HazardCyclePhase.Active)
+            return;
+
+        SoundConfig cfg = ActiveConfig;
+        if (cfg != null)
+            PlayEntry(cfg.hazardPulseActivate);
+    }
+
+    private void HandleBreachFired(BreachSequencer source, int index, BreachTimelineEvent ev)
+    {
+        SoundConfig cfg = ActiveConfig;
+        if (cfg != null)
+            PlayEntry(cfg.breachAlarm);
+    }
+
+    private void HandleRunnerRoomChanged(int roomNumber)
+    {
+        if (roomNumber <= 1)
+            return;
+
+        SoundConfig cfg = ActiveConfig;
+        if (cfg != null)
+            PlayEntry(cfg.runnerRoomClear);
+    }
+
+    private void HandlePlayerRevived(LevelFlowController controller)
+    {
+        SoundConfig cfg = ActiveConfig;
+        if (cfg != null)
+            PlayEntry(cfg.playerRevive);
     }
 
     private void HandleCrackedBlockBroken(CrackedBlock block)
@@ -242,9 +351,15 @@ public class EntityAudio : MonoBehaviour
 
     private void HandlePowerUpActivated(PowerUpType type)
     {
+        if (type == PowerUpType.Echo && Time.frameCount == lastEchoReturnFrame)
+            return;
+
+        if (type == PowerUpType.Shield && Time.frameCount == lastShieldBlockFrame)
+            return;
+
         SoundConfig cfg = ActiveConfig;
         if (cfg != null)
-            PlayEntry(cfg.powerUpActivated);
+            PlayEntry(cfg.GetPowerUpActivateEntry(type));
     }
 
     private void HandleAnyPowerUpUsed(PowerUpType type)
@@ -252,9 +367,28 @@ public class EntityAudio : MonoBehaviour
         if (powerUpSubscribed)
             return;
 
+        if (type == PowerUpType.Shield && Time.frameCount == lastShieldBlockFrame)
+            return;
+
         SoundConfig cfg = ActiveConfig;
         if (cfg != null)
-            PlayEntry(cfg.powerUpActivated);
+            PlayEntry(cfg.GetPowerUpActivateEntry(type));
+    }
+
+    private void HandleShieldBlocked()
+    {
+        lastShieldBlockFrame = Time.frameCount;
+        SoundConfig cfg = ActiveConfig;
+        if (cfg != null)
+            PlayEntry(cfg.powerUpShieldBlock);
+    }
+
+    private void HandleEchoReturned()
+    {
+        lastEchoReturnFrame = Time.frameCount;
+        SoundConfig cfg = ActiveConfig;
+        if (cfg != null)
+            PlayEntry(cfg.powerUpEchoReturn);
     }
 
     private void HandleStarCollected(Collectible star)

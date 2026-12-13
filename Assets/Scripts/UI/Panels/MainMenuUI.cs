@@ -144,6 +144,16 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
         if (buttonsBound) return;
         buttonsBound = true;
 
+        SuppressDuplicateUIAudio(shopTabButton);
+        SuppressDuplicateUIAudio(powerupsTabButton);
+        SuppressDuplicateUIAudio(mapTabButton);
+        SuppressDuplicateUIAudio(runnerTabButton);
+        SuppressDuplicateUIAudio(eventsTabButton);
+        SuppressDuplicateUIAudio(settingButton);
+        SuppressDuplicateUIAudio(missionButton);
+        SuppressDuplicateUIAudio(blindBoxButton);
+        SuppressDuplicateUIAudio(achievementButton);
+
         if (shopTabButton != null) shopTabButton.onClick.AddListener(OnShopTabClicked);
         if (powerupsTabButton != null) powerupsTabButton.onClick.AddListener(OnPowerupsTabClicked);
         if (mapTabButton != null) mapTabButton.onClick.AddListener(OnMapTabClicked);
@@ -153,6 +163,12 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
         if (missionButton != null) missionButton.onClick.AddListener(OnMissionClicked);
         if (blindBoxButton != null) blindBoxButton.onClick.AddListener(OnBlindBoxClicked);
         if (achievementButton != null) achievementButton.onClick.AddListener(OnAchievementClicked);
+    }
+
+    private static void SuppressDuplicateUIAudio(Button button)
+    {
+        if (button != null && button.TryGetComponent(out UIAudio uiAudio))
+            uiAudio.SuppressButtonClickSound(true);
     }
 
     private void UnbindButtons()

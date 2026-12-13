@@ -394,6 +394,13 @@ public class ResultPanelUI : MonoBehaviour, IUIPanel
                     .SetEase(Ease.OutBack)
                     .SetUpdate(true)
                     .SetLink(starImage.gameObject);
+
+                if (Application.isPlaying)
+                {
+                    float delay = 0.25f + i * 0.16f;
+                    float pitch = 1f + i * 0.12f;
+                    UIAudio.PlayWithPitch(UISoundType.ResultStarPop, pitch, delay);
+                }
             }
             else
             {

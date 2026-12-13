@@ -55,6 +55,17 @@ public class PowerUpController : MonoBehaviour
     public event Action OnPowerUpStateChanged;
 
     /// <summary>
+    /// Static event fired when Shield / Inertia Core absorbs a hazard impact.
+    /// </summary>
+    public static event Action OnAnyShieldBlocked;
+
+    /// <summary>
+    /// Static event fired when Echo returns the player to the stored Echo anchor
+    /// (manual second press or automatic hazard rescue).
+    /// </summary>
+    public static event Action OnAnyEchoReturned;
+
+    /// <summary>
     /// Static analytics & telemetry event fired on every skill activation attempt (GDD §13):
     /// (skillType, succeeded, reasonCode).
     /// </summary>
@@ -119,6 +130,8 @@ public class PowerUpController : MonoBehaviour
     {
         Instance = null;
         OnAnyPowerUpUsed = null;
+        OnAnyShieldBlocked = null;
+        OnAnyEchoReturned = null;
         OnSkillActivationAttempted = null;
         ResetSharedCatalogCache();
     }
@@ -911,6 +924,8 @@ public class PowerUpController : MonoBehaviour
                 StartSkillCooldown(PowerUpType.Shield);
         }
 
+        OnAnyShieldBlocked?.Invoke();
+
         if (triggeredAuto)
         {
             usesThisLevel[PowerUpType.Shield] = (usesThisLevel.TryGetValue(PowerUpType.Shield, out int used) ? used : 0) + 1;
@@ -1226,6 +1241,7 @@ public class PowerUpController : MonoBehaviour
         playerMovement.Unfreeze();
         Physics2D.SyncTransforms();
 
+        OnAnyEchoReturned?.Invoke();
         Debug.Log($"[PowerUpController] Player returned to Echo position {resolvedDestination} (Rescue: {isAutomaticRescue}).");
         return true;
     }

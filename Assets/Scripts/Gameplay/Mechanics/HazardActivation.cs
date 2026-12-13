@@ -32,7 +32,14 @@ public enum HazardCyclePhase
 [RequireComponent(typeof(Hazard))]
 public class HazardActivation : MonoBehaviour, IHazardActivation, ISwitchable, ILevelClockListener
 {
+    public static event Action<HazardActivation, HazardCyclePhase> OnAnyPhaseChanged;
     public event Action<HazardCyclePhase> OnPhaseChanged;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        OnAnyPhaseChanged = null;
+    }
 
     [Header("Mode")]
     [SerializeField] private HazardActivationMode mode = HazardActivationMode.TimedCycle;
@@ -305,7 +312,11 @@ public class HazardActivation : MonoBehaviour, IHazardActivation, ISwitchable, I
         {
             ApplyVisualState(next);
             if (phaseChanged)
+            {
                 OnPhaseChanged?.Invoke(next);
+                if (clockTime > 0f)
+                    OnAnyPhaseChanged?.Invoke(this, next);
+            }
         }
 
         if (checkOverlapOnActivate && hazard != null && !hazard.IsFrozen)

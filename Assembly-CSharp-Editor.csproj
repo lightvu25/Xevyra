@@ -67,6 +67,7 @@
     <Compile Include="Assets\Scripts\Editor\Tests\Economy\PowerSkillEconomyTests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\Economy\GeneratedProjectDataTests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\SystemFixesVerificationTests.cs" />
+    <Compile Include="Assets\Scripts\Editor\AgentScripts\CyberAudioTrimmerTool.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\MazeGen\MazeTemplateLevelTests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\SceneSplitArchitectureTests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\GravitaNewSystemsVerificationTests.cs" />
@@ -80,6 +81,7 @@
     <Compile Include="Assets\MOST_HapticFeedback\Editor\MOST_HapticFeedback_iOS-PostProcess.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\SceneSplitPlayModeIntegrationTests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\GameFeelPhaseATests.cs" />
+    <Compile Include="Assets\Scripts\Editor\Tests\AudioSystemVerificationTests.cs" />
     <Compile Include="Assets\Scripts\Editor\RunnerAssetBootstrap.cs" />
     <Compile Include="Assets\Scripts\Editor\PlayGamesAssetBootstrap.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\MazeGen\MazeScorerTests.cs" />
@@ -87,6 +89,7 @@
     <Compile Include="Assets\Scripts\Editor\Tests\MazeGen\MazePreviewStateTests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\MazeGen\MazeValidatorTests.cs" />
     <Compile Include="Assets\Scripts\Editor\PersistentRootPrefabBuilder.cs" />
+    <Compile Include="Assets\Scripts\Editor\AgentScripts\CyberAudioSetupTool.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\SceneSplitPhase1ContractTests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\Economy\CampaignEconomyTests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\GameplayPerformanceOptimizationTests.cs" />

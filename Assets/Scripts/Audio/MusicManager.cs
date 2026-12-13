@@ -50,10 +50,19 @@ public class MusicManager : MonoBehaviour, IPersistentManagedService
     [Header("Scene Music (assign clips per scene — no code needed!)")]
     [SerializeField] private SceneMusicEntry[] sceneMusicEntries;
 
+    [Header("Ambient Balance")]
+    [SerializeField, Range(0f, 1f)] private float ambientTargetVolume = 0.25f;
+
+    [Header("Mode Music Overrides (Maze Runner)")]
+    [SerializeField] private AudioClip runnerMusicClip;
+    [SerializeField] private AudioClip runnerAmbientClip;
+    [SerializeField, Min(0.05f)] private float modeFadeDuration = 0.8f;
+
     private Coroutine musicCrossfadeCoroutine;
     private Coroutine ambientCrossfadeCoroutine;
     private bool isInitializing;
     private bool isSubscribed;
+    private bool isRunnerMusicActive;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     public static void ResetStaticState()
@@ -139,6 +148,8 @@ public class MusicManager : MonoBehaviour, IPersistentManagedService
             return;
 
         SceneManager.sceneLoaded += OnSceneLoaded;
+        MazeRunnerService.OnAnyRunStarted += HandleRunnerRunStarted;
+        LevelEvents.OnLevelStarted += HandleLevelStarted;
         isSubscribed = true;
     }
 
@@ -148,6 +159,8 @@ public class MusicManager : MonoBehaviour, IPersistentManagedService
             return;
 
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        MazeRunnerService.OnAnyRunStarted -= HandleRunnerRunStarted;
+        LevelEvents.OnLevelStarted -= HandleLevelStarted;
         isSubscribed = false;
     }
 
@@ -169,6 +182,12 @@ public class MusicManager : MonoBehaviour, IPersistentManagedService
             if (musicSource != null) musicSource.outputAudioMixerGroup = musicMixerGroup;
             if (ambientSource != null) ambientSource.outputAudioMixerGroup = musicMixerGroup;
         }
+
+        if (runnerMusicClip == null && donor.runnerMusicClip != null)
+            runnerMusicClip = donor.runnerMusicClip;
+
+        if (runnerAmbientClip == null && donor.runnerAmbientClip != null)
+            runnerAmbientClip = donor.runnerAmbientClip;
 
         if (string.IsNullOrWhiteSpace(musicVolumeParam) && !string.IsNullOrWhiteSpace(donor.musicVolumeParam))
         {
@@ -256,14 +275,20 @@ public class MusicManager : MonoBehaviour, IPersistentManagedService
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        isRunnerMusicActive = false;
+        ApplySceneMusicEntry(scene.name);
+    }
+
+    private void ApplySceneMusicEntry(string sceneName, float? overrideFadeDuration = null)
+    {
         if (sceneMusicEntries == null)
             return;
 
         foreach (var entry in sceneMusicEntries)
         {
-            if (entry.sceneName != scene.name) continue;
+            if (entry.sceneName != sceneName) continue;
 
-            float fade = entry.fadeDuration > 0f ? entry.fadeDuration : 0.5f;
+            float fade = overrideFadeDuration ?? (entry.fadeDuration > 0f ? entry.fadeDuration : 0.5f);
 
             if (entry.musicClip != null)
                 PlayMusicClip(entry.musicClip, fade);
@@ -279,6 +304,35 @@ public class MusicManager : MonoBehaviour, IPersistentManagedService
         }
     }
 
+    private void HandleRunnerRunStarted(RunnerSessionState _)
+    {
+        PlayRunnerMusic(modeFadeDuration);
+    }
+
+    private void HandleLevelStarted(LevelFlowController controller)
+    {
+        if (controller != null && controller.IsRunnerModeActive)
+            return;
+
+        if (isRunnerMusicActive)
+            RestoreActiveSceneMusic(modeFadeDuration);
+    }
+
+    public void PlayRunnerMusic(float fadeDuration = 0.8f)
+    {
+        isRunnerMusicActive = true;
+        if (runnerMusicClip != null)
+            PlayMusicClip(runnerMusicClip, fadeDuration);
+        if (runnerAmbientClip != null)
+            PlayAmbientClip(runnerAmbientClip, fadeDuration);
+    }
+
+    public void RestoreActiveSceneMusic(float fadeDuration = 0.8f)
+    {
+        isRunnerMusicActive = false;
+        ApplySceneMusicEntry(SceneManager.GetActiveScene().name, fadeDuration);
+    }
+
     private void Start()
     {
         if (!IsInitialized)
@@ -290,7 +344,7 @@ public class MusicManager : MonoBehaviour, IPersistentManagedService
             musicSource.volume = 1f;
 
         if (ambientCrossfadeCoroutine == null && ambientSource != null)
-            ambientSource.volume = 1f;
+            ambientSource.volume = Mathf.Clamp01(ambientTargetVolume);
 
         if (Application.isPlaying)
             OnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
@@ -355,8 +409,9 @@ public class MusicManager : MonoBehaviour, IPersistentManagedService
         if (source == null)
             yield break;
 
-        float halfDuration = fadeDuration / 2f;
+        float halfDuration = Mathf.Max(0.01f, fadeDuration / 2f);
         float startVolume = source.volume;
+        float targetVolume = isMusic ? 1f : Mathf.Clamp01(ambientTargetVolume);
         float elapsed = 0f;
 
         while (elapsed < halfDuration)
@@ -375,10 +430,10 @@ public class MusicManager : MonoBehaviour, IPersistentManagedService
         while (elapsed < halfDuration)
         {
             elapsed += Time.deltaTime;
-            source.volume = Mathf.Lerp(0f, 1f, elapsed / halfDuration);
+            source.volume = Mathf.Lerp(0f, targetVolume, elapsed / halfDuration);
             yield return null;
         }
-        source.volume = 1f;
+        source.volume = targetVolume;
 
         if (isMusic) musicCrossfadeCoroutine = null;
         else ambientCrossfadeCoroutine = null;
@@ -450,11 +505,19 @@ public class MusicManager : MonoBehaviour, IPersistentManagedService
 
     public void DuckMusic(bool isDucking)
     {
-        if (musicSource == null)
-            return;
+        if (musicSource != null)
+        {
+            float targetVolume = isDucking ? 0.3f : 1f;
+            musicSource.DOKill();
+            musicSource.DOFade(targetVolume, 0.5f).SetUpdate(true).SetLink(gameObject);
+        }
 
-        float targetVolume = isDucking ? 0.3f : 1f;
-        musicSource.DOKill();
-        musicSource.DOFade(targetVolume, 0.5f).SetUpdate(true).SetLink(gameObject);
+        if (ambientSource != null)
+        {
+            float baseAmbient = Mathf.Clamp01(ambientTargetVolume);
+            float targetAmbient = isDucking ? baseAmbient * 0.3f : baseAmbient;
+            ambientSource.DOKill();
+            ambientSource.DOFade(targetAmbient, 0.5f).SetUpdate(true).SetLink(gameObject);
+        }
     }
 }

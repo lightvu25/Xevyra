@@ -34,7 +34,14 @@ public class BreachTimelineEvent
 /// </summary>
 public class BreachSequencer : MonoBehaviour, ILevelClockListener
 {
+    public static event Action<BreachSequencer, int, BreachTimelineEvent> OnAnyBreachFired;
     public event Action<int, BreachTimelineEvent> OnBreachFired;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        OnAnyBreachFired = null;
+    }
 
     [SerializeField] private BreachTimelineEvent[] timelineEvents;
 
@@ -113,6 +120,7 @@ public class BreachSequencer : MonoBehaviour, ILevelClockListener
             CinemachineCameraShake2D.Instance.ShakeCamera(ev.cameraShakeForce);
 
         OnBreachFired?.Invoke(index, ev);
+        OnAnyBreachFired?.Invoke(this, index, ev);
     }
 }
 

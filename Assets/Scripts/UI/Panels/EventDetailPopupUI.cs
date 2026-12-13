@@ -47,13 +47,33 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
     [Header("Optional Animation")]
     [SerializeField] private UIPanelAnimator panelAnimator;
 
+    [Header("Card Expand & Content Reveal Animation")]
+    [SerializeField] private bool useCardExpandTransition = true;
+    [SerializeField] private RectTransform backdropLayer;
+    [SerializeField] private RectTransform frameLayer;
+    [SerializeField, Min(0.01f)] private float backdropFadeDuration = 0.16f;
+    [SerializeField, Min(0.01f)] private float revealItemDuration = 0.24f;
+    [SerializeField, Min(0f)] private float revealStaggerInterval = 0.045f;
+    [SerializeField, Min(0.01f)] private float hideItemDuration = 0.16f;
+    [SerializeField, Min(0f)] private float hideStaggerInterval = 0.02f;
+    [SerializeField] private float revealSlideOffsetY = 28f;
+    [SerializeField, Range(0.5f, 1f)] private float revealPopFromScale = 0.88f;
+
     private readonly List<MissionRowWidget> spawnedRows = new List<MissionRowWidget>();
     private readonly List<EventLeaderboardRowWidget> spawnedLeaderboardRows = new List<EventLeaderboardRowWidget>();
+    private readonly Dictionary<RectTransform, Vector2> baseAnchoredPositions = new Dictionary<RectTransform, Vector2>();
+    private readonly Dictionary<RectTransform, Vector3> baseLocalScales = new Dictionary<RectTransform, Vector3>();
+    private readonly List<(RectTransform rect, bool usePop)> revealItemsScratch = new List<(RectTransform rect, bool usePop)>();
+    private readonly HashSet<RectTransform> revealItemSetScratch = new HashSet<RectTransform>();
+    private readonly List<RectTransform> animatedRowsScratch = new List<RectTransform>();
     private GameEventDefinition boundEvent;
     private bool buttonsBound;
     private bool subscribed;
     private bool isAnimatingRowClaim;
     private int leaderboardRequestVersion;
+    private Sequence contentSequence;
+    private bool isClosingTransition;
+    private bool suppressExternalHideNotification;
 
     public GameEventDefinition BoundEvent => boundEvent;
     public IReadOnlyList<MissionRowWidget> SpawnedRows => spawnedRows;
@@ -67,6 +87,7 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
 
     private void Awake()
     {
+        SuppressLegacyPanelAnimatorIfNeeded();
         ConfigureNonBlockingSlider();
         if (topRewardChestButton != null)
             MissionMilestoneWidget.EnsureOpaqueButtonColors(topRewardChestButton);
@@ -75,6 +96,7 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
 
     private void OnEnable()
     {
+        SuppressLegacyPanelAnimatorIfNeeded();
         ConfigureNonBlockingSlider();
         BindButtons();
         Subscribe();
@@ -83,6 +105,9 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
 
     private void OnDisable()
     {
+        KillContentSequence();
+        RestoreAllAnimatedElementsImmediate();
+        isClosingTransition = false;
         isAnimatingRowClaim = false;
         leaderboardRequestVersion++;
         Unsubscribe();
@@ -90,6 +115,8 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
 
     private void OnDestroy()
     {
+        KillContentSequence();
+        isClosingTransition = false;
         isAnimatingRowClaim = false;
         leaderboardRequestVersion++;
         ClearSpawnedLeaderboardRows();
@@ -104,23 +131,61 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
             RefreshAll();
     }
 
+    public void PrepareImmediateCloseFromHeroTransition()
+    {
+        suppressExternalHideNotification = true;
+    }
+
     public void Show()
     {
+        SuppressLegacyPanelAnimatorIfNeeded();
+        isClosingTransition = false;
         BindButtons();
-        if (panelAnimator != null)
+
+        if (useCardExpandTransition)
+        {
+            if (!gameObject.activeSelf)
+                gameObject.SetActive(true);
+        }
+        else if (panelAnimator != null)
+        {
             panelAnimator.PlayIn();
+        }
         else
+        {
             gameObject.SetActive(true);
+        }
 
         RefreshAll();
+
+        if (useCardExpandTransition)
+            PlayContentRevealAnimation();
     }
 
     public void Hide()
     {
-        if (panelAnimator != null && gameObject.activeInHierarchy)
-            panelAnimator.PlayOut(() => gameObject.SetActive(false));
-        else
+        KillContentSequence();
+        RestoreAllAnimatedElementsImmediate();
+        isClosingTransition = false;
+
+        bool notifyExternal = !suppressExternalHideNotification;
+        suppressExternalHideNotification = false;
+
+        if (useCardExpandTransition)
+        {
             gameObject.SetActive(false);
+        }
+        else if (panelAnimator != null && gameObject.activeInHierarchy)
+        {
+            panelAnimator.PlayOut(() => gameObject.SetActive(false));
+        }
+        else
+        {
+            gameObject.SetActive(false);
+        }
+
+        if (notifyExternal)
+            ResolveEventPanel()?.NotifyDetailPopupHiddenExternally();
     }
 
     public void RefreshAll()
@@ -722,7 +787,10 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
             if (useInSceneLaunch)
             {
                 if (flow.StartEventLevel(boundEvent, nextStage))
+                {
+                    ResolveEventPanel()?.CancelHeroTransitionImmediate();
                     CloseSelf();
+                }
                 return;
             }
 
@@ -743,6 +811,7 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
                 return;
             }
 
+            ResolveEventPanel()?.CancelHeroTransitionImmediate();
             CloseSelf();
             return;
         }
@@ -762,18 +831,42 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
             }
 
             if (ExecuteEventAction(action, targetPanel, runnerMode, originatingEvent: boundEvent))
+            {
+                ResolveEventPanel()?.CancelHeroTransitionImmediate();
                 CloseSelf();
+            }
             return;
         }
 
+        ResolveEventPanel()?.CancelHeroTransitionImmediate();
         CloseSelf();
         ExecuteEventAction(action, targetPanel, runnerMode, originatingEvent: boundEvent);
     }
 
     private void OnCloseClicked()
     {
+        if (isClosingTransition)
+            return;
+
         GameHaptics.Play(HapticEvent.UISelect);
         UIAudio.Play(UISoundType.ButtonClick);
+
+        EventPanelUI eventPanel = ResolveEventPanel();
+        if (useCardExpandTransition && eventPanel != null && eventPanel.TryCloseDetailWithCardCollapse(this))
+            return;
+
+        if (useCardExpandTransition && ShouldAnimateContentNow)
+        {
+            isClosingTransition = true;
+            PlayContentHideAnimation(() =>
+            {
+                isClosingTransition = false;
+                CloseSelf();
+                ReturnToEventMainScreen();
+            });
+            return;
+        }
+
         CloseSelf();
         ReturnToEventMainScreen();
     }
@@ -784,6 +877,424 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
             UIManager.Instance.ClosePanelIfOpen(UIPanelType.EventDetail);
         else
             Hide();
+    }
+
+    private bool ShouldAnimateContentNow =>
+        Application.isPlaying || EventCardHeroTransition.ForceAnimatedInEditModeForTesting;
+
+    private void SuppressLegacyPanelAnimatorIfNeeded()
+    {
+        if (!useCardExpandTransition || panelAnimator == null)
+            return;
+
+        panelAnimator.SnapShown();
+        if (panelAnimator.enabled)
+            panelAnimator.enabled = false;
+
+        CanvasGroup rootCg = GetComponent<CanvasGroup>();
+        if (rootCg != null)
+        {
+            rootCg.alpha = 1f;
+            rootCg.interactable = true;
+            rootCg.blocksRaycasts = true;
+        }
+    }
+
+    private EventPanelUI ResolveEventPanel()
+    {
+        if (UIManager.Instance != null)
+        {
+            EventPanelUI registered = UIManager.Instance.GetPanel<EventPanelUI>(UIPanelType.Event);
+            if (registered != null)
+                return registered;
+        }
+
+        EventPanelUI parentPanel = transform.parent != null
+            ? transform.parent.GetComponentInParent<EventPanelUI>(true)
+            : null;
+        if (parentPanel != null)
+            return parentPanel;
+
+        return FindAnyObjectByType<EventPanelUI>(FindObjectsInactive.Include);
+    }
+
+    private void ResolveLayerRefs()
+    {
+        if (backdropLayer == null)
+            backdropLayer = transform.Find("Background") as RectTransform;
+        if (frameLayer == null)
+            frameLayer = transform.Find("Frame") as RectTransform;
+    }
+
+    private void CollectRevealItems(List<(RectTransform rect, bool usePop)> items)
+    {
+        items.Clear();
+        revealItemSetScratch.Clear();
+
+        void TryAddItem(Component comp, bool usePop)
+        {
+            if (comp == null)
+                return;
+
+            RectTransform directChild = ResolveDirectChild(comp.transform);
+            if (directChild == null || !directChild.gameObject.activeSelf)
+                return;
+
+            if (directChild == backdropLayer || directChild == frameLayer)
+                return;
+
+            if (revealItemSetScratch.Add(directChild))
+                items.Add((directChild, usePop));
+        }
+
+        TryAddItem(closeButton, usePop: true);
+        TryAddItem(heroBannerImage, usePop: true);
+        TryAddItem(titleText, usePop: false);
+        TryAddItem(stageStatusText, usePop: false);
+        TryAddItem(rulesDescriptionText, usePop: false);
+        TryAddItem(daysLeftText, usePop: false);
+
+        if (progressSectionRoot != null)
+        {
+            TryAddItem(progressSectionRoot.transform, usePop: false);
+        }
+        else
+        {
+            TryAddItem(eventProgressSlider, usePop: false);
+            TryAddItem(topRewardChestButton, usePop: false);
+        }
+
+        if (taskListSectionRoot != null)
+            TryAddItem(taskListSectionRoot.transform, usePop: false);
+        else
+            TryAddItem(taskRowContainer, usePop: false);
+
+        if (leaderboardSectionRoot != null)
+            TryAddItem(leaderboardSectionRoot.transform, usePop: false);
+        else
+            TryAddItem(leaderboardRowContainer, usePop: false);
+
+        TryAddItem(ctaActionButton, usePop: true);
+
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            if (transform.GetChild(i) is RectTransform childRect)
+                TryAddItem(childRect, usePop: false);
+        }
+    }
+
+    private RectTransform ResolveDirectChild(Transform target)
+    {
+        Transform current = target;
+        while (current != null && current.parent != transform)
+            current = current.parent;
+
+        return current != null && current.parent == transform ? current as RectTransform : null;
+    }
+
+    private void CacheAndRestoreElementRestState(RectTransform rect)
+    {
+        if (rect == null)
+            return;
+
+        if (baseAnchoredPositions.TryGetValue(rect, out Vector2 savedPos))
+            rect.anchoredPosition = savedPos;
+        else
+            baseAnchoredPositions[rect] = rect.anchoredPosition;
+
+        if (baseLocalScales.TryGetValue(rect, out Vector3 savedScale))
+            rect.localScale = savedScale;
+        else
+            baseLocalScales[rect] = rect.localScale;
+    }
+
+    private static CanvasGroup GetOrAddCanvasGroup(RectTransform rect)
+    {
+        if (rect == null)
+            return null;
+
+        CanvasGroup cg = rect.GetComponent<CanvasGroup>();
+        return cg != null ? cg : rect.gameObject.AddComponent<CanvasGroup>();
+    }
+
+    private void CollectVisibleRowRectsForReveal(List<RectTransform> results, int maxCount = 6)
+    {
+        results.Clear();
+        if (boundEvent == null)
+            return;
+
+        if (boundEvent.GameplayMode == EventGameplayMode.TaskChecklist)
+        {
+            for (int i = 0; i < spawnedRows.Count && results.Count < maxCount; i++)
+            {
+                if (spawnedRows[i] != null && spawnedRows[i].gameObject.activeSelf && spawnedRows[i].transform is RectTransform r)
+                    results.Add(r);
+            }
+        }
+        else if (boundEvent.EnableLeaderboard)
+        {
+            for (int i = 0; i < spawnedLeaderboardRows.Count && results.Count < maxCount; i++)
+            {
+                if (spawnedLeaderboardRows[i] != null && spawnedLeaderboardRows[i].gameObject.activeSelf && spawnedLeaderboardRows[i].transform is RectTransform r)
+                    results.Add(r);
+            }
+        }
+    }
+
+    public void PlayContentRevealAnimation()
+    {
+        KillContentSequence();
+        ResolveLayerRefs();
+        CollectRevealItems(revealItemsScratch);
+        CollectVisibleRowRectsForReveal(animatedRowsScratch);
+
+        CacheAndRestoreElementRestState(backdropLayer);
+        CacheAndRestoreElementRestState(frameLayer);
+        for (int i = 0; i < revealItemsScratch.Count; i++)
+            CacheAndRestoreElementRestState(revealItemsScratch[i].rect);
+
+        if (!ShouldAnimateContentNow)
+        {
+            RestoreAllAnimatedElementsImmediate();
+            return;
+        }
+
+        CanvasGroup rootCg = GetComponent<CanvasGroup>();
+        if (rootCg != null)
+        {
+            rootCg.alpha = 1f;
+            rootCg.interactable = false;
+            rootCg.blocksRaycasts = true;
+        }
+
+        float safeBackdropDur = Mathf.Max(0.01f, backdropFadeDuration);
+        float safeItemDur = Mathf.Max(0.01f, revealItemDuration);
+        float safeStagger = Mathf.Max(0f, revealStaggerInterval);
+
+        contentSequence = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+
+        if (backdropLayer != null && backdropLayer.gameObject.activeSelf)
+        {
+            CanvasGroup bgCg = GetOrAddCanvasGroup(backdropLayer);
+            bgCg.DOKill();
+            bgCg.alpha = 0f;
+            contentSequence.Insert(0f, bgCg.DOFade(1f, safeBackdropDur).SetEase(Ease.OutQuad).SetUpdate(true));
+        }
+
+        if (frameLayer != null && frameLayer.gameObject.activeSelf)
+        {
+            CanvasGroup frameCg = GetOrAddCanvasGroup(frameLayer);
+            frameCg.DOKill();
+            frameCg.alpha = 0f;
+            contentSequence.Insert(0f, frameCg.DOFade(1f, safeBackdropDur * 0.75f).SetEase(Ease.OutQuad).SetUpdate(true));
+        }
+
+        for (int i = 0; i < revealItemsScratch.Count; i++)
+        {
+            (RectTransform rect, bool usePop) = revealItemsScratch[i];
+            CanvasGroup itemCg = GetOrAddCanvasGroup(rect);
+            itemCg.DOKill();
+            rect.DOKill();
+            itemCg.alpha = 0f;
+
+            float delay = i * safeStagger;
+            contentSequence.Insert(delay, itemCg.DOFade(1f, safeItemDur).SetEase(Ease.OutQuad).SetUpdate(true));
+
+            if (usePop)
+            {
+                Vector3 baseScale = baseLocalScales[rect];
+                rect.localScale = baseScale * revealPopFromScale;
+                contentSequence.Insert(delay, rect.DOScale(baseScale, safeItemDur).SetEase(Ease.OutBack).SetUpdate(true));
+            }
+            else
+            {
+                Vector2 basePos = baseAnchoredPositions[rect];
+                rect.anchoredPosition = basePos - new Vector2(0f, revealSlideOffsetY);
+                contentSequence.Insert(delay, rect.DOAnchorPos(basePos, safeItemDur).SetEase(Ease.OutCubic).SetUpdate(true));
+            }
+        }
+
+        // Row children live inside a VerticalLayoutGroup, so animate alpha + localScale only.
+        float rowBaseDelay = Mathf.Min(0.18f, revealItemsScratch.Count * safeStagger * 0.5f);
+        for (int i = 0; i < animatedRowsScratch.Count; i++)
+        {
+            RectTransform rowRect = animatedRowsScratch[i];
+            CanvasGroup rowCg = GetOrAddCanvasGroup(rowRect);
+            rowCg.DOKill();
+            rowRect.DOKill();
+            rowCg.alpha = 0f;
+            rowRect.localScale = Vector3.one * 0.95f;
+
+            float rowDelay = rowBaseDelay + i * 0.03f;
+            contentSequence.Insert(rowDelay, rowCg.DOFade(1f, safeItemDur * 0.85f).SetEase(Ease.OutQuad).SetUpdate(true));
+            contentSequence.Insert(rowDelay, rowRect.DOScale(Vector3.one, safeItemDur * 0.85f).SetEase(Ease.OutCubic).SetUpdate(true));
+        }
+
+        contentSequence.OnComplete(() =>
+        {
+            contentSequence = null;
+            if (rootCg != null)
+            {
+                rootCg.alpha = 1f;
+                rootCg.interactable = true;
+                rootCg.blocksRaycasts = true;
+            }
+        });
+    }
+
+    public void PlayContentHideAnimation(Action onComplete)
+    {
+        KillContentSequence();
+        ResolveLayerRefs();
+        CollectRevealItems(revealItemsScratch);
+
+        if (!gameObject.activeInHierarchy || !ShouldAnimateContentNow)
+        {
+            RestoreAllAnimatedElementsImmediate();
+            onComplete?.Invoke();
+            return;
+        }
+
+        CanvasGroup rootCg = GetComponent<CanvasGroup>();
+        if (rootCg != null)
+        {
+            rootCg.interactable = false;
+            rootCg.blocksRaycasts = true;
+        }
+
+        float safeHideDur = Mathf.Max(0.01f, hideItemDuration);
+        float safeStagger = Mathf.Max(0f, hideStaggerInterval);
+
+        contentSequence = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+
+        int reverseIdx = 0;
+        for (int i = revealItemsScratch.Count - 1; i >= 0; i--)
+        {
+            (RectTransform rect, bool usePop) = revealItemsScratch[i];
+            if (rect == null || !rect.gameObject.activeSelf)
+                continue;
+
+            CacheAndRestoreElementRestState(rect);
+            CanvasGroup itemCg = GetOrAddCanvasGroup(rect);
+            itemCg.DOKill();
+            rect.DOKill();
+
+            float delay = reverseIdx * safeStagger;
+            reverseIdx++;
+
+            contentSequence.Insert(delay, itemCg.DOFade(0f, safeHideDur).SetEase(Ease.InQuad).SetUpdate(true));
+
+            if (usePop)
+            {
+                Vector3 targetScale = baseLocalScales[rect] * revealPopFromScale;
+                contentSequence.Insert(delay, rect.DOScale(targetScale, safeHideDur).SetEase(Ease.InQuad).SetUpdate(true));
+            }
+            else
+            {
+                Vector2 targetPos = baseAnchoredPositions[rect] - new Vector2(0f, revealSlideOffsetY * 0.65f);
+                contentSequence.Insert(delay, rect.DOAnchorPos(targetPos, safeHideDur).SetEase(Ease.InQuad).SetUpdate(true));
+            }
+        }
+
+        if (backdropLayer != null && backdropLayer.gameObject.activeSelf)
+        {
+            CanvasGroup bgCg = GetOrAddCanvasGroup(backdropLayer);
+            bgCg.DOKill();
+            contentSequence.Insert(0f, bgCg.DOFade(0f, safeHideDur).SetEase(Ease.InQuad).SetUpdate(true));
+        }
+
+        if (frameLayer != null && frameLayer.gameObject.activeSelf)
+        {
+            CanvasGroup frameCg = GetOrAddCanvasGroup(frameLayer);
+            frameCg.DOKill();
+            contentSequence.Insert(0f, frameCg.DOFade(0f, safeHideDur).SetEase(Ease.InQuad).SetUpdate(true));
+        }
+
+        contentSequence.OnComplete(() =>
+        {
+            contentSequence = null;
+            onComplete?.Invoke();
+        });
+    }
+
+    private void KillContentSequence()
+    {
+        if (contentSequence != null)
+        {
+            contentSequence.Kill();
+            contentSequence = null;
+        }
+    }
+
+    private void RestoreAllAnimatedElementsImmediate()
+    {
+        RestoreLayerImmediate(backdropLayer);
+        RestoreLayerImmediate(frameLayer);
+
+        foreach (KeyValuePair<RectTransform, Vector2> kvp in baseAnchoredPositions)
+        {
+            RectTransform rect = kvp.Key;
+            if (rect == null)
+                continue;
+
+            rect.DOKill();
+            rect.anchoredPosition = kvp.Value;
+            if (baseLocalScales.TryGetValue(rect, out Vector3 savedScale))
+                rect.localScale = savedScale;
+
+            CanvasGroup cg = rect.GetComponent<CanvasGroup>();
+            if (cg != null)
+            {
+                cg.DOKill();
+                cg.alpha = 1f;
+            }
+        }
+
+        for (int i = 0; i < spawnedRows.Count; i++)
+            ResetRowVisualImmediate(spawnedRows[i]);
+
+        for (int i = 0; i < spawnedLeaderboardRows.Count; i++)
+            ResetRowVisualImmediate(spawnedLeaderboardRows[i]);
+
+        CanvasGroup rootCg = GetComponent<CanvasGroup>();
+        if (rootCg != null)
+        {
+            rootCg.alpha = 1f;
+            rootCg.interactable = true;
+            rootCg.blocksRaycasts = true;
+        }
+    }
+
+    private static void RestoreLayerImmediate(RectTransform layer)
+    {
+        if (layer == null)
+            return;
+
+        layer.DOKill();
+        CanvasGroup cg = layer.GetComponent<CanvasGroup>();
+        if (cg != null)
+        {
+            cg.DOKill();
+            cg.alpha = 1f;
+        }
+    }
+
+    private static void ResetRowVisualImmediate(Component row)
+    {
+        if (row == null)
+            return;
+
+        if (row.transform is RectTransform rowRect)
+        {
+            rowRect.DOKill();
+            rowRect.localScale = Vector3.one;
+            CanvasGroup cg = rowRect.GetComponent<CanvasGroup>();
+            if (cg != null)
+            {
+                cg.DOKill();
+                cg.alpha = 1f;
+            }
+        }
     }
 
     private void ReturnToEventMainScreen()

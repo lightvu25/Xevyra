@@ -29,6 +29,8 @@ public class UIAudio : MonoBehaviour
     [SerializeField] private DailyRewardService dailyRewardService;
     [SerializeField] private CoinBonusService coinBonusService;
 
+    private bool suppressButtonClickSound;
+
     private void Awake()
     {
         if (bindButtonOnAwake && targetButton == null)
@@ -94,7 +96,19 @@ public class UIAudio : MonoBehaviour
 
     private void HandleButtonClicked()
     {
+        if (suppressButtonClickSound)
+            return;
+
         PlaySound(clickSoundType);
+    }
+
+    /// <summary>
+    /// Suppresses automatic Button click sound when a parent controller (e.g. MainMenuUI)
+    /// already triggers a semantic sound for the same button.
+    /// </summary>
+    public void SuppressButtonClickSound(bool suppress = true)
+    {
+        suppressButtonClickSound = suppress;
     }
 
     private void HandleDailyRewardClaimed(int day, RewardBundle bundle)
@@ -135,6 +149,14 @@ public class UIAudio : MonoBehaviour
         if (SoundManager.Instance != null)
         {
             SoundManager.Instance.PlayUISound(soundType);
+        }
+    }
+
+    public static void PlayWithPitch(UISoundType soundType, float pitch, float scheduledDspDelay = 0f)
+    {
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayUISoundWithPitch(soundType, pitch, scheduledDspDelay);
         }
     }
 

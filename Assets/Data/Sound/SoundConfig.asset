@@ -14,32 +14,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundConfig
   moveStart:
     clips:
-    - {fileID: 8300000, guid: 71988cbd111e9c74ebff69c31c9d44f5, type: 3}
-    - {fileID: 8300000, guid: 3d2e01d8bb0d7354ab02a89cd78781ad, type: 3}
+    - {fileID: 8300000, guid: e756f0ae076636e46be4f11fc121a258, type: 3}
+    - {fileID: 8300000, guid: d942f5cbdb972de478d87399bf28a8a8, type: 3}
     volume: 0.65
     randomizePitch: 1
     pitchVariance: 0.08
     minInterval: 0.04
   wallImpactDrift:
     clips:
-    - {fileID: 8300000, guid: a1466f2e4d4c5b349bfb93b6cb5064f6, type: 3}
-    - {fileID: 8300000, guid: ccdaee34d322b9242a329fbaf497d0d7, type: 3}
+    - {fileID: 8300000, guid: d6facb8d1f613364985dffa7cf0ab494, type: 3}
+    - {fileID: 8300000, guid: 3d999981a38b1a742a20b8e9b40ed4c2, type: 3}
     volume: 0.6
     randomizePitch: 1
     pitchVariance: 0.08
     minInterval: 0.04
   wallImpactCruise:
     clips:
-    - {fileID: 8300000, guid: 857e1555cae49c04c9b9a685ff270690, type: 3}
-    - {fileID: 8300000, guid: 4f6bfdf69132feb409c49e2f881beb07, type: 3}
+    - {fileID: 8300000, guid: 886fe5d341714004d921cc8d4e1379d3, type: 3}
+    - {fileID: 8300000, guid: 46e0110a58f9e764a9720d45273721e1, type: 3}
     volume: 0.75
     randomizePitch: 1
     pitchVariance: 0.08
     minInterval: 0.04
   wallImpactKinetic:
     clips:
-    - {fileID: 8300000, guid: c1e8766a774b3f941bd81dde18a32b66, type: 3}
-    - {fileID: 8300000, guid: 3b8dfd418774fbb4896f3f194f8cd4b2, type: 3}
+    - {fileID: 8300000, guid: e6385ea6cfe54ea4db47dccb46c45be6, type: 3}
+    - {fileID: 8300000, guid: ee018247b0803f34f88f52d7ef53e245, type: 3}
     volume: 0.9
     randomizePitch: 1
     pitchVariance: 0.06
@@ -47,54 +47,149 @@ MonoBehaviour:
   wedgeRedirect:
     clips:
     - {fileID: 8300000, guid: 3893578bdadb568478169c85a0f6dff4, type: 3}
-    - {fileID: 8300000, guid: 8cef3241fd235b146ac20649e1ce0bee, type: 3}
+    - {fileID: 8300000, guid: b18ec7bc56da8b5498b0926971cfc306, type: 3}
     volume: 0.75
     randomizePitch: 1
     pitchVariance: 0.08
     minInterval: 0.03
+  vectorPadRedirect:
+    clips:
+    - {fileID: 8300000, guid: 437da444a8902b54a81945678c7656a2, type: 3}
+    - {fileID: 8300000, guid: 2fbf74e0d5111f146afd3a4a35ae9327, type: 3}
+    volume: 0.75
+    randomizePitch: 1
+    pitchVariance: 0.06
+    minInterval: 0.03
+  vectorLauncherFire:
+    clips:
+    - {fileID: 8300000, guid: acf108c4312484245b28bc23cadf0de6, type: 3}
+    - {fileID: 8300000, guid: a7ae9bcd066c28f48a031fd314323080, type: 3}
+    volume: 0.85
+    randomizePitch: 1
+    pitchVariance: 0.05
+    minInterval: 0.05
   tileTick:
     clips:
-    - {fileID: 8300000, guid: 93a171d3736d92044a46b7856d0dd602, type: 3}
+    - {fileID: 8300000, guid: 6f236cba8824bfe41aab9d7df097d2be, type: 3}
+    - {fileID: 8300000, guid: 7d95246ca64332d40b9abb525b9b4a97, type: 3}
     volume: 0.35
     randomizePitch: 0
     pitchVariance: 0
     minInterval: 0.01
   tierUpCruise:
     clips:
-    - {fileID: 8300000, guid: 09cdbdff97f1b6148b109c2f6d8e12ee, type: 3}
+    - {fileID: 8300000, guid: 6102318b11a66f44394f781b2b7dc31b, type: 3}
     volume: 0.55
     randomizePitch: 0
     pitchVariance: 0
     minInterval: 0.08
   tierUpKinetic:
     clips:
-    - {fileID: 8300000, guid: adc0758c24d1aaa4ba7645cfd3f67bb3, type: 3}
+    - {fileID: 8300000, guid: e2a012a48869f1a478f329f1af149fea, type: 3}
     volume: 0.7
     randomizePitch: 0
     pitchVariance: 0
     minInterval: 0.08
   brakeAnchor:
     clips:
-    - {fileID: 8300000, guid: 3d0f6fc7858fa224bbce4d1b9b307967, type: 3}
-    volume: 0.55
+    - {fileID: 8300000, guid: c5799d20a417f8741a483912ef3e809d, type: 3}
+    - {fileID: 8300000, guid: a63d888b7bbdec4489a8a48157250e46, type: 3}
+    volume: 0.6
     randomizePitch: 1
     pitchVariance: 0.05
     minInterval: 0.04
   closeCallChime:
     clips:
-    - {fileID: 8300000, guid: 9353113a3fafded499db764a1da081ec, type: 3}
+    - {fileID: 8300000, guid: c2c7ec93ac8fdb84ea568be52f21b25d, type: 3}
+    - {fileID: 8300000, guid: 3321b60cad934744597fe48b3e069059, type: 3}
     volume: 0.75
     randomizePitch: 0
     pitchVariance: 0
     minInterval: 0.08
   crackedWallBreak:
     clips:
+    - {fileID: 8300000, guid: efb7e5f2d55630c47abbdd3f65b78d5d, type: 3}
     - {fileID: 8300000, guid: 268a63d5ec66952429a348ad329ef74a, type: 3}
-    - {fileID: 8300000, guid: 9bc35752fffd4b145945886b8d84ee5f, type: 3}
     volume: 0.9
     randomizePitch: 1
     pitchVariance: 0.08
     minInterval: 0.03
+  brittleCrack:
+    clips:
+    - {fileID: 8300000, guid: 36f3c6166d7773041a5e0c713db6cdc4, type: 3}
+    - {fileID: 8300000, guid: 8bbb0c7584279c2468f8ac50f02a3dab, type: 3}
+    volume: 0.65
+    randomizePitch: 1
+    pitchVariance: 0.08
+    minInterval: 0.04
+  brittleShatter:
+    clips:
+    - {fileID: 8300000, guid: 99dfd77f232bfeb40a06c204f98f5ca1, type: 3}
+    - {fileID: 8300000, guid: 8dc2d9dd6daa24348960b2fac9a177f2, type: 3}
+    volume: 0.8
+    randomizePitch: 1
+    pitchVariance: 0.08
+    minInterval: 0.03
+  failingTileArm:
+    clips:
+    - {fileID: 8300000, guid: 2b7ae13ee7df71842b3c7ba57eedecb5, type: 3}
+    volume: 0.65
+    randomizePitch: 1
+    pitchVariance: 0.05
+    minInterval: 0.05
+  circuitSwitchToggle:
+    clips:
+    - {fileID: 8300000, guid: 8d2e0a6f538c23946826ada5f8ea17bc, type: 3}
+    - {fileID: 8300000, guid: 3be7d572b407a5b45b9f24c99e2082ce, type: 3}
+    volume: 0.8
+    randomizePitch: 1
+    pitchVariance: 0.05
+    minInterval: 0.04
+  energyGateOpen:
+    clips:
+    - {fileID: 8300000, guid: 063a07f36334f1b409ed7cefd0261958, type: 3}
+    - {fileID: 8300000, guid: ea3ac567fb0e82445b89fab701a4d812, type: 3}
+    volume: 0.75
+    randomizePitch: 1
+    pitchVariance: 0.04
+    minInterval: 0.06
+  energyGateClose:
+    clips:
+    - {fileID: 8300000, guid: ac9d2ad18d58c6d45a463b9c256777bd, type: 3}
+    - {fileID: 8300000, guid: b4514cb96f9c0c44ebc8db071454560d, type: 3}
+    volume: 0.75
+    randomizePitch: 1
+    pitchVariance: 0.04
+    minInterval: 0.06
+  hazardPulseActivate:
+    clips:
+    - {fileID: 8300000, guid: 347b134d613b7884d82bffd718a637a0, type: 3}
+    - {fileID: 8300000, guid: c3bd58b5dd22d884a8374886ccbace17, type: 3}
+    volume: 0.45
+    randomizePitch: 1
+    pitchVariance: 0.06
+    minInterval: 0.12
+  breachAlarm:
+    clips:
+    - {fileID: 8300000, guid: 38b93ed0afad93247ba5fc8290fe6e54, type: 3}
+    volume: 0.75
+    randomizePitch: 0
+    pitchVariance: 0
+    minInterval: 0.25
+  runnerRoomClear:
+    clips:
+    - {fileID: 8300000, guid: 391ad82bb2baa4445a07038598aba56a, type: 3}
+    volume: 0.8
+    randomizePitch: 0
+    pitchVariance: 0
+    minInterval: 0.15
+  playerRevive:
+    clips:
+    - {fileID: 8300000, guid: 6cd00a1357b085a448a6ea201b431760, type: 3}
+    volume: 0.85
+    randomizePitch: 0
+    pitchVariance: 0
+    minInterval: 0.15
   levelStart:
     clips:
     - {fileID: 8300000, guid: e9065a3c4af1a8443b023d5f9c802c10, type: 3}
@@ -111,7 +206,7 @@ MonoBehaviour:
     minInterval: 0.1
   hazardHit:
     clips:
-    - {fileID: 8300000, guid: a3cc7c1e692ea3a4f8306fe791fa05b0, type: 3}
+    - {fileID: 8300000, guid: a8de617d67e612c4bbcff25b4411cfff, type: 3}
     - {fileID: 8300000, guid: c0f9afb9b11ef3146988f7ba1e06204e, type: 3}
     volume: 0.85
     randomizePitch: 1
@@ -126,50 +221,107 @@ MonoBehaviour:
     minInterval: 0.1
   powerUpActivated:
     clips:
-    - {fileID: 8300000, guid: 5736003acecdae04caef46849fc04242, type: 3}
+    - {fileID: 8300000, guid: 7f31b13c0b12af04eb08a6771e2209e7, type: 3}
     volume: 0.85
     randomizePitch: 1
     pitchVariance: 0.06
     minInterval: 0.04
+  powerUpShield:
+    clips:
+    - {fileID: 8300000, guid: bee0330c19e050745b00f1c9430d7886, type: 3}
+    volume: 0.85
+    randomizePitch: 1
+    pitchVariance: 0.05
+    minInterval: 0.05
+  powerUpShieldBlock:
+    clips:
+    - {fileID: 8300000, guid: 164b0909bad30164daf47e6942828f16, type: 3}
+    volume: 0.85
+    randomizePitch: 1
+    pitchVariance: 0.06
+    minInterval: 0.05
+  powerUpMagnet:
+    clips:
+    - {fileID: 8300000, guid: e940d99ad67814544bc0e22ad14c83ed, type: 3}
+    volume: 0.8
+    randomizePitch: 1
+    pitchVariance: 0.05
+    minInterval: 0.05
+  powerUpBreaker:
+    clips:
+    - {fileID: 8300000, guid: be133cff90774464b81e6f30d888660c, type: 3}
+    volume: 0.9
+    randomizePitch: 1
+    pitchVariance: 0.05
+    minInterval: 0.05
+  powerUpEchoPlace:
+    clips:
+    - {fileID: 8300000, guid: 607855c9609161c4ba13d9a552c34b30, type: 3}
+    volume: 0.8
+    randomizePitch: 1
+    pitchVariance: 0.05
+    minInterval: 0.05
+  powerUpEchoReturn:
+    clips:
+    - {fileID: 8300000, guid: e89cd37b50157a34b8db6a2ac26cf29e, type: 3}
+    volume: 0.85
+    randomizePitch: 1
+    pitchVariance: 0.04
+    minInterval: 0.05
+  powerUpTeleport:
+    clips:
+    - {fileID: 8300000, guid: a7ae9bcd066c28f48a031fd314323080, type: 3}
+    volume: 0.85
+    randomizePitch: 1
+    pitchVariance: 0.05
+    minInterval: 0.05
+  powerUpFreeze:
+    clips:
+    - {fileID: 8300000, guid: 895089c2a64d829418534980dbeae13a, type: 3}
+    volume: 0.85
+    randomizePitch: 0
+    pitchVariance: 0
+    minInterval: 0.05
   coinCollect:
     clips:
-    - {fileID: 8300000, guid: de69f4e261f45bf4cbae410cf65aa351, type: 3}
+    - {fileID: 8300000, guid: 41ff459458a416c4583d35d9e332cb6d, type: 3}
     volume: 0.85
     randomizePitch: 1
     pitchVariance: 0.08
     minInterval: 0.02
   starCollect:
     clips:
-    - {fileID: 8300000, guid: 949ca484d5c9ee943a9dcd63fc7d07f2, type: 3}
+    - {fileID: 8300000, guid: f68bedb800c90a1488f5f8157789f5f5, type: 3}
     volume: 0.85
     randomizePitch: 1
     pitchVariance: 0.08
     minInterval: 0.02
   buttonClick:
     clips:
-    - {fileID: 8300000, guid: f44ad4aff284681418424c58d55bb00d, type: 3}
-    - {fileID: 8300000, guid: 9e23a41b5b668e04b8174f3fde38617e, type: 3}
-    volume: 0.75
+    - {fileID: 8300000, guid: 3c753e1ec37a30a44975a2f91877507f, type: 3}
+    - {fileID: 8300000, guid: 2929e52813268c440af52c95719f7955, type: 3}
+    volume: 0.7
     randomizePitch: 1
     pitchVariance: 0.05
     minInterval: 0.03
   tabSwitch:
     clips:
-    - {fileID: 8300000, guid: cde6ca0ffbbed1149b325166dae3e50e, type: 3}
-    volume: 0.75
+    - {fileID: 8300000, guid: 754cba49113d63644b9ec067d4a7e9b8, type: 3}
+    - {fileID: 8300000, guid: d949abef137ecc14ea50792fcc78f7a7, type: 3}
+    volume: 0.7
     randomizePitch: 1
     pitchVariance: 0.05
     minInterval: 0.03
   panelOpen:
     clips:
-    - {fileID: 8300000, guid: d90552cfe94c8d04fa968a1d023114a1, type: 3}
+    - {fileID: 8300000, guid: b19f5b88ffa204a419002e1cd081fa1a, type: 3}
     volume: 0.7
     randomizePitch: 0
     pitchVariance: 0
     minInterval: 0.05
   panelClose:
     clips:
-    - {fileID: 8300000, guid: d15cee605cbf61f4584fee5f1ceb4928, type: 3}
+    - {fileID: 8300000, guid: 48d49f491ed48554cb63b55cc54c6085, type: 3}
     volume: 0.65
     randomizePitch: 0
     pitchVariance: 0
@@ -190,7 +342,8 @@ MonoBehaviour:
     minInterval: 0.05
   errorOrLocked:
     clips:
-    - {fileID: 8300000, guid: 2711441cfaf51054d8bcbfb3ae5588ac, type: 3}
+    - {fileID: 8300000, guid: c2c03e65d76871a47b954feb52506106, type: 3}
+    - {fileID: 8300000, guid: ef672e9f07b006d468a3abe267040c4b, type: 3}
     volume: 0.8
     randomizePitch: 0
     pitchVariance: 0
@@ -218,8 +371,38 @@ MonoBehaviour:
     minInterval: 0.1
   currencyCountTick:
     clips:
-    - {fileID: 8300000, guid: 3d46490f656b40a49889495ddb3389fb, type: 3}
-    volume: 0.65
+    - {fileID: 8300000, guid: 27e0ed22cff8f5342bf04c8d619a5b97, type: 3}
+    volume: 0.6
     randomizePitch: 1
     pitchVariance: 0.06
     minInterval: 0.045
+  powerUpUpgrade:
+    clips:
+    - {fileID: 8300000, guid: 654b189f682bf3d4fa3cf14c5da457eb, type: 3}
+    volume: 0.85
+    randomizePitch: 0
+    pitchVariance: 0
+    minInterval: 0.05
+  equipItem:
+    clips:
+    - {fileID: 8300000, guid: 1a244c0639a11694885b528c24f516d3, type: 3}
+    - {fileID: 8300000, guid: db5badfda13b25240a2feab2478432f6, type: 3}
+    volume: 0.75
+    randomizePitch: 1
+    pitchVariance: 0.04
+    minInterval: 0.04
+  resultStarPop:
+    clips:
+    - {fileID: 8300000, guid: ca4b02798f52c62478f52f37b86ad119, type: 3}
+    volume: 0.8
+    randomizePitch: 0
+    pitchVariance: 0
+    minInterval: 0.04
+  glitchTransition:
+    clips:
+    - {fileID: 8300000, guid: 7f1257336228f9143bc2c142ed57751e, type: 3}
+    - {fileID: 8300000, guid: d75fc8c2711d2584f9c4fa589a3da139, type: 3}
+    volume: 0.55
+    randomizePitch: 1
+    pitchVariance: 0.06
+    minInterval: 0.08

@@ -143,6 +143,11 @@ public class PooledGlitchTransitionEffect : MonoBehaviour
         activeDuration = ResolvePlaybackDuration(durationOverride, anim);
         isPlaying = true;
 
+        if (Application.isPlaying)
+        {
+            UIAudio.Play(UISoundType.GlitchTransition);
+        }
+
         if (!Application.isPlaying && autoCompleteInEditMode)
         {
             CompleteAndReturnToPool();

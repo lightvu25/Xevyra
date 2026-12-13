@@ -17,7 +17,11 @@ public enum UISoundType
     BlindBoxOpen = 8,
     VictoryPopup = 9,
     DefeatPopup = 10,
-    CurrencyCountTick = 11
+    CurrencyCountTick = 11,
+    PowerUpUpgrade = 12,
+    EquipItem = 13,
+    ResultStarPop = 14,
+    GlitchTransition = 15
 }
 
 /// <summary>
@@ -134,6 +138,12 @@ public class SoundConfig : ScriptableObject
     [Tooltip("Played when the player is deflected by an angled wedge.")]
     public SoundEntry wedgeRedirect = SoundEntry.CreateDefault(0.75f, true, 0.08f, 0.03f);
 
+    [Tooltip("Played when the player is redirected by a VectorPad.")]
+    public SoundEntry vectorPadRedirect = SoundEntry.CreateDefault(0.75f, true, 0.06f, 0.03f);
+
+    [Tooltip("Played when a VectorLauncher fires the player in phase-launch transit.")]
+    public SoundEntry vectorLauncherFire = SoundEntry.CreateDefault(0.85f, true, 0.05f, 0.05f);
+
     [Header("Gameplay — Kinetic Runway & Overclock")]
     [Tooltip("Short harmonic tick played on each crossed grid tile while sliding (minInterval = 0.01s for 30 u/s).")]
     public SoundEntry tileTick = SoundEntry.CreateDefault(0.35f, false, 0f, 0.01f);
@@ -154,6 +164,36 @@ public class SoundConfig : ScriptableObject
     [Tooltip("Played when a CrackedBlock is smashed.")]
     public SoundEntry crackedWallBreak = SoundEntry.CreateDefault(0.90f, true, 0.08f, 0.03f);
 
+    [Tooltip("Played when a BrittleFloor cracks under Drift velocity.")]
+    public SoundEntry brittleCrack = SoundEntry.CreateDefault(0.65f, true, 0.08f, 0.04f);
+
+    [Tooltip("Played when a BrittleFloor or FailingTile shatters/collapses.")]
+    public SoundEntry brittleShatter = SoundEntry.CreateDefault(0.80f, true, 0.08f, 0.03f);
+
+    [Tooltip("Played when a FailingTile arms its collapse timer.")]
+    public SoundEntry failingTileArm = SoundEntry.CreateDefault(0.65f, true, 0.05f, 0.05f);
+
+    [Tooltip("Played when a CircuitSwitch toggles state.")]
+    public SoundEntry circuitSwitchToggle = SoundEntry.CreateDefault(0.80f, true, 0.05f, 0.04f);
+
+    [Tooltip("Played when an EnergyGate opens.")]
+    public SoundEntry energyGateOpen = SoundEntry.CreateDefault(0.75f, true, 0.04f, 0.06f);
+
+    [Tooltip("Played when an EnergyGate closes.")]
+    public SoundEntry energyGateClose = SoundEntry.CreateDefault(0.75f, true, 0.04f, 0.06f);
+
+    [Tooltip("Played when a PulseLaser or OverloadedFloor enters its Active phase.")]
+    public SoundEntry hazardPulseActivate = SoundEntry.CreateDefault(0.45f, true, 0.06f, 0.12f);
+
+    [Tooltip("Played when a BreachSequencer timeline event fires.")]
+    public SoundEntry breachAlarm = SoundEntry.CreateDefault(0.75f, false, 0f, 0.25f);
+
+    [Tooltip("Played when entering a new room in Maze Runner mode.")]
+    public SoundEntry runnerRoomClear = SoundEntry.CreateDefault(0.80f, false, 0f, 0.15f);
+
+    [Tooltip("Played when the player revives mid-run.")]
+    public SoundEntry playerRevive = SoundEntry.CreateDefault(0.85f, false, 0f, 0.15f);
+
     [Tooltip("Played when a level starts / player enters the level.")]
     public SoundEntry levelStart = SoundEntry.CreateDefault(0.75f, false, 0f, 0.10f);
 
@@ -167,8 +207,32 @@ public class SoundConfig : ScriptableObject
     public SoundEntry levelFailed = SoundEntry.CreateDefault(0.80f, false, 0f, 0.10f);
 
     [Header("Gameplay — Power-Ups & Pickups")]
-    [Tooltip("Played when any power-up is activated.")]
+    [Tooltip("Fallback sound when any power-up is activated without a dedicated entry.")]
     public SoundEntry powerUpActivated = SoundEntry.CreateDefault(0.85f, true, 0.06f, 0.04f);
+
+    [Tooltip("Played when Shield (Inertia Core) activates.")]
+    public SoundEntry powerUpShield = SoundEntry.CreateDefault(0.85f, true, 0.05f, 0.05f);
+
+    [Tooltip("Played when Shield absorbs a hazard impact.")]
+    public SoundEntry powerUpShieldBlock = SoundEntry.CreateDefault(0.85f, true, 0.06f, 0.05f);
+
+    [Tooltip("Played when Magnet (Gravity Lens) activates.")]
+    public SoundEntry powerUpMagnet = SoundEntry.CreateDefault(0.80f, true, 0.05f, 0.05f);
+
+    [Tooltip("Played when Breaker (Kinetic Surge) activates.")]
+    public SoundEntry powerUpBreaker = SoundEntry.CreateDefault(0.90f, true, 0.05f, 0.05f);
+
+    [Tooltip("Played when Echo (Temporal Anchor) places an anchor.")]
+    public SoundEntry powerUpEchoPlace = SoundEntry.CreateDefault(0.80f, true, 0.05f, 0.05f);
+
+    [Tooltip("Played when Echo returns/rescues the player to the anchor.")]
+    public SoundEntry powerUpEchoReturn = SoundEntry.CreateDefault(0.85f, true, 0.04f, 0.05f);
+
+    [Tooltip("Played when Teleport (Phase Blink) warps the player.")]
+    public SoundEntry powerUpTeleport = SoundEntry.CreateDefault(0.85f, true, 0.05f, 0.05f);
+
+    [Tooltip("Played when Freeze (Time Dilation) activates.")]
+    public SoundEntry powerUpFreeze = SoundEntry.CreateDefault(0.85f, false, 0f, 0.05f);
 
     [Tooltip("Fallback sound when a Coin collectible has no custom collectSfx assigned.")]
     public SoundEntry coinCollect = SoundEntry.CreateDefault(0.85f, true, 0.08f, 0.02f);
@@ -189,6 +253,30 @@ public class SoundConfig : ScriptableObject
     public SoundEntry defeatPopup = SoundEntry.CreateDefault(0.85f, false, 0f, 0.10f);
     [Tooltip("Tick sound played repeatedly while Coin/Gem counters animate from current value to the new total.")]
     public SoundEntry currencyCountTick = SoundEntry.CreateDefault(0.65f, true, 0.06f, 0.045f);
+    public SoundEntry powerUpUpgrade = SoundEntry.CreateDefault(0.85f, false, 0f, 0.05f);
+    public SoundEntry equipItem = SoundEntry.CreateDefault(0.75f, true, 0.04f, 0.04f);
+    public SoundEntry resultStarPop = SoundEntry.CreateDefault(0.80f, false, 0f, 0.04f);
+    public SoundEntry glitchTransition = SoundEntry.CreateDefault(0.55f, true, 0.06f, 0.08f);
+
+    /// <summary>
+    /// Resolves the dedicated activation <see cref="SoundEntry"/> for <paramref name="type"/>,
+    /// falling back to <see cref="powerUpActivated"/> if unassigned.
+    /// </summary>
+    public SoundEntry GetPowerUpActivateEntry(PowerUpType type)
+    {
+        SoundEntry dedicated = type switch
+        {
+            PowerUpType.Shield => powerUpShield,
+            PowerUpType.Magnet => powerUpMagnet,
+            PowerUpType.Breaker => powerUpBreaker,
+            PowerUpType.Echo => powerUpEchoPlace,
+            PowerUpType.Teleport => powerUpTeleport,
+            PowerUpType.Freeze => powerUpFreeze,
+            _ => powerUpActivated
+        };
+
+        return dedicated.HasClips ? dedicated : powerUpActivated;
+    }
 
     /// <summary>
     /// Resolves the appropriate wall impact <see cref="SoundEntry"/> for the given <see cref="VelocityTier"/>,
@@ -264,6 +352,24 @@ public class SoundConfig : ScriptableObject
 
             case UISoundType.CurrencyCountTick:
                 entry = currencyCountTick.HasClips ? currencyCountTick : coinCollect;
+                return entry.HasClips;
+
+            case UISoundType.PowerUpUpgrade:
+                entry = powerUpUpgrade.HasClips
+                    ? powerUpUpgrade
+                    : (purchaseSuccess.HasClips ? purchaseSuccess : rewardClaim);
+                return entry.HasClips;
+
+            case UISoundType.EquipItem:
+                entry = equipItem.HasClips ? equipItem : buttonClick;
+                return entry.HasClips;
+
+            case UISoundType.ResultStarPop:
+                entry = resultStarPop.HasClips ? resultStarPop : starCollect;
+                return entry.HasClips;
+
+            case UISoundType.GlitchTransition:
+                entry = glitchTransition;
                 return entry.HasClips;
 
             default:

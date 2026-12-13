@@ -29,6 +29,7 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
     [TearDown]
     public override void BaseTearDown()
     {
+        EventCardHeroTransition.ForceAnimatedInEditModeForTesting = false;
         Time.timeScale = 1f;
         PlayGamesConfig.SetActiveConfig(null);
         base.BaseTearDown();
@@ -252,7 +253,7 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         card.BannerButton.onClick.Invoke();
         Assert.IsTrue(uiMgr.IsPanelOpen(UIPanelType.EventDetail));
         Assert.IsTrue(detailGo.activeSelf);
-        Assert.IsTrue(backdropGo.activeSelf, "EventDetailPopup is a modal Popup and must activate GlitchBackdrop.");
+        Assert.IsFalse(backdropGo.activeSelf, "EventDetailPopup uses the card-stretch hero transition and must not activate GlitchBackdrop.");
         Assert.AreEqual("NEON RUSH", detailTitle.text);
         Assert.AreEqual("2D 11H LEFT", detailDaysLeft.text);
         Assert.AreEqual("0/2", detailProgText.text);
@@ -813,6 +814,285 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         EventService.SettleEventStageCompletion(clearAllEvent, 1, 3, 7);
         Assert.AreEqual(20, economy.Coins);
         Assert.AreEqual(15, economy.Gems);
+    }
+
+    [Test]
+    public void EventCardHeroTransition_ExpandsCardBackgroundFullScreen_HidesEventPanelUI_AndCollapsesBackOnExit()
+    {
+        LocalClock.Provider = new FixedLocalClockProvider(new DateTime(2026, 11, 16, 0, 0, 0));
+
+        GameObject canvasGo = CreateTestGameObject("HeroTestCanvas");
+        RectTransform canvasRect = canvasGo.AddComponent<RectTransform>();
+        canvasRect.sizeDelta = new Vector2(1080f, 1920f);
+        Canvas canvas = canvasGo.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvasGo.AddComponent<CanvasScaler>();
+
+        GameObject overlaysGo = CreateTestGameObject("Overlays", canvasGo.transform);
+        RectTransform overlaysRect = overlaysGo.AddComponent<RectTransform>();
+        overlaysRect.anchorMin = Vector2.zero;
+        overlaysRect.anchorMax = Vector2.one;
+        overlaysRect.sizeDelta = Vector2.zero;
+
+        GameObject popupsGo = CreateTestGameObject("Popups", canvasGo.transform);
+        RectTransform popupsRect = popupsGo.AddComponent<RectTransform>();
+        popupsRect.anchorMin = Vector2.zero;
+        popupsRect.anchorMax = Vector2.one;
+        popupsRect.sizeDelta = Vector2.zero;
+
+        GameObject uiMgrGo = CreateTestGameObject("UIManager", canvasGo.transform);
+        UIManager uiMgr = uiMgrGo.AddComponent<UIManager>();
+        GameObject backdropGo = CreateTestGameObject("GlitchBackdrop", popupsGo.transform);
+        backdropGo.AddComponent<RectTransform>();
+        backdropGo.SetActive(false);
+        SetPrivateField(uiMgr, "glitchBackdrop", backdropGo.GetComponent<RectTransform>());
+
+        // EventOverlay mirroring MainMenu.unity hierarchy
+        GameObject eventGo = CreateTestGameObject("EventOverlay", overlaysGo.transform);
+        RectTransform eventRect = eventGo.AddComponent<RectTransform>();
+        eventRect.anchorMin = Vector2.zero;
+        eventRect.anchorMax = Vector2.one;
+        eventRect.sizeDelta = new Vector2(0f, -600f);
+        EventPanelUI eventPanel = eventGo.AddComponent<EventPanelUI>();
+
+        TMP_Text panelTitle = CreateTestText("Title", eventGo.transform);
+        panelTitle.text = "EVENTS";
+
+        GameObject scrollGo = CreateTestGameObject("EventScrollView", eventGo.transform);
+        RectTransform scrollRectTransform = scrollGo.AddComponent<RectTransform>();
+        scrollRectTransform.anchorMin = Vector2.zero;
+        scrollRectTransform.anchorMax = Vector2.one;
+        scrollRectTransform.sizeDelta = Vector2.zero;
+        ScrollRect scrollRect = scrollGo.AddComponent<ScrollRect>();
+
+        GameObject viewportGo = CreateTestGameObject("Viewport", scrollGo.transform);
+        RectTransform viewportRect = viewportGo.AddComponent<RectTransform>();
+        viewportRect.anchorMin = Vector2.zero;
+        viewportRect.anchorMax = Vector2.one;
+        viewportRect.sizeDelta = Vector2.zero;
+        viewportGo.AddComponent<RectMask2D>();
+
+        GameObject bannerContainerGo = CreateTestGameObject("BannerContainer", viewportGo.transform);
+        RectTransform bannerContainerRect = bannerContainerGo.AddComponent<RectTransform>();
+        bannerContainerRect.anchorMin = new Vector2(0f, 1f);
+        bannerContainerRect.anchorMax = new Vector2(1f, 1f);
+        bannerContainerRect.pivot = new Vector2(0.5f, 1f);
+        bannerContainerRect.sizeDelta = new Vector2(0f, 900f);
+        bannerContainerGo.AddComponent<VerticalLayoutGroup>();
+
+        scrollRect.viewport = viewportRect;
+        scrollRect.content = bannerContainerRect;
+
+        // Card prefab matching EventRow.prefab (Background is child GameObject of card)
+        GameObject prefabGo = CreateTestGameObject("EventRowHeroPrefab");
+        RectTransform prefabRect = prefabGo.AddComponent<RectTransform>();
+        prefabRect.sizeDelta = new Vector2(1080f, 400f);
+        Button prefabBtn = prefabGo.AddComponent<Button>();
+
+        GameObject prefabBgGo = CreateTestGameObject("Background", prefabGo.transform);
+        RectTransform prefabBgRect = prefabBgGo.AddComponent<RectTransform>();
+        prefabBgRect.anchorMin = Vector2.zero;
+        prefabBgRect.anchorMax = Vector2.one;
+        prefabBgRect.offsetMin = Vector2.zero;
+        prefabBgRect.offsetMax = Vector2.zero;
+        Image prefabBgImg = prefabBgGo.AddComponent<Image>();
+        prefabBtn.targetGraphic = prefabBgImg;
+
+        GameObject prefabIconGo = CreateTestGameObject("EventBanner", prefabGo.transform);
+        prefabIconGo.AddComponent<RectTransform>();
+        Image prefabIconImg = prefabIconGo.AddComponent<Image>();
+        TMP_Text prefabTitle = CreateTestText("TitleText", prefabGo.transform);
+        TMP_Text prefabDate = CreateTestText("Date", prefabGo.transform);
+        TMP_Text prefabRewardNum = CreateTestText("RewardNumber", prefabGo.transform);
+        GameObject prefabRewardIconGo = CreateTestGameObject("RewardIcon", prefabGo.transform);
+        prefabRewardIconGo.AddComponent<RectTransform>();
+        Image prefabRewardIcon = prefabRewardIconGo.AddComponent<Image>();
+
+        EventBannerCardWidget prefabWidget = prefabGo.AddComponent<EventBannerCardWidget>();
+        SetPrivateField(prefabWidget, "backgroundImage", prefabBgImg);
+        SetPrivateField(prefabWidget, "iconImage", prefabIconImg);
+        SetPrivateField(prefabWidget, "titleText", prefabTitle);
+        SetPrivateField(prefabWidget, "dateText", prefabDate);
+        SetPrivateField(prefabWidget, "rewardNumberText", prefabRewardNum);
+        SetPrivateField(prefabWidget, "rewardIconImage", prefabRewardIcon);
+        SetPrivateField(prefabWidget, "bannerButton", prefabBtn);
+        prefabGo.SetActive(false);
+
+        // EventPopup mirroring MainMenu.unity with UIPanelAnimator (FadeAndZoom, playOnEnable = true)
+        GameObject detailGo = CreateTestGameObject("EventPopup", popupsGo.transform);
+        RectTransform detailRect = detailGo.AddComponent<RectTransform>();
+        detailRect.anchorMin = Vector2.zero;
+        detailRect.anchorMax = Vector2.one;
+        detailRect.sizeDelta = Vector2.zero;
+        CanvasGroup detailCg = detailGo.AddComponent<CanvasGroup>();
+        UIPanelAnimator legacyAnimator = detailGo.AddComponent<UIPanelAnimator>();
+        SetPrivateField(legacyAnimator, "mode", UIPanelAnimator.AnimationMode.FadeAndZoom);
+        SetPrivateField(legacyAnimator, "playOnEnable", true);
+        SetPrivateField(legacyAnimator, "canvasGroup", detailCg);
+
+        EventDetailPopupUI detailPopup = detailGo.AddComponent<EventDetailPopupUI>();
+        GameObject detailBgGo = CreateTestGameObject("Background", detailGo.transform);
+        detailBgGo.AddComponent<RectTransform>();
+        detailBgGo.AddComponent<Image>();
+        GameObject detailFrameGo = CreateTestGameObject("Frame", detailGo.transform);
+        detailFrameGo.AddComponent<RectTransform>();
+        detailFrameGo.AddComponent<Image>();
+        Button exitBtn = CreateTestButton("ExitBtn", detailGo.transform);
+        GameObject heroGo = CreateTestGameObject("HeroBanner", detailGo.transform);
+        heroGo.AddComponent<RectTransform>();
+        Image heroImg = heroGo.AddComponent<Image>();
+        TMP_Text detailTitle = CreateTestText("Title", detailGo.transform);
+        TMP_Text detailRules = CreateTestText("Description", detailGo.transform);
+        TMP_Text detailDaysLeft = CreateTestText("DayLeft", detailGo.transform);
+        Button ctaBtn = CreateTestButton("Play", detailGo.transform);
+
+        SetPrivateField(detailPopup, "closeButton", exitBtn);
+        SetPrivateField(detailPopup, "heroBannerImage", heroImg);
+        SetPrivateField(detailPopup, "titleText", detailTitle);
+        SetPrivateField(detailPopup, "rulesDescriptionText", detailRules);
+        SetPrivateField(detailPopup, "daysLeftText", detailDaysLeft);
+        SetPrivateField(detailPopup, "ctaActionButton", ctaBtn);
+        SetPrivateField(detailPopup, "panelAnimator", legacyAnimator);
+        InvokeLifecycleIfPresent(detailPopup, "Awake");
+
+        // Database with 2 events
+        EventDatabase db = TrackAsset(ScriptableObject.CreateInstance<EventDatabase>());
+        GameEventDefinition ev1 = TrackAsset(ScriptableObject.CreateInstance<GameEventDefinition>());
+        ev1.Configure("ev_hero_1", "HERO ONE", "Rules 1", false, string.Empty, 7, false,
+            EventBannerActionType.OpenEventDetailPopup, "PLAY", EventBannerActionType.JumpToPanel, UIPanelType.Map, RunnerModeKind.Endless, null);
+        GameEventDefinition ev2 = TrackAsset(ScriptableObject.CreateInstance<GameEventDefinition>());
+        ev2.Configure("ev_hero_2", "HERO TWO", "Rules 2", false, string.Empty, 7, false,
+            EventBannerActionType.OpenEventDetailPopup, "PLAY", EventBannerActionType.JumpToPanel, UIPanelType.Map, RunnerModeKind.Endless, null);
+        db.SetEvents(new[] { ev1, ev2 });
+
+        SetPrivateField(eventPanel, "eventDatabase", db);
+        SetPrivateField(eventPanel, "bannerContainer", bannerContainerGo.transform);
+        SetPrivateField(eventPanel, "bannerCardPrefab", prefabGo);
+        SetPrivateField(eventPanel, "eventDetailPopup", detailPopup);
+        InvokeLifecycleIfPresent(eventPanel, "Awake");
+
+        SetPrivateField(uiMgr, "panelMappings", new List<UIManager.UIPanelMapping>
+        {
+            new UIManager.UIPanelMapping { panelType = UIPanelType.Event, panelObject = eventGo, layer = UILayer.Screen },
+            new UIManager.UIPanelMapping { panelType = UIPanelType.EventDetail, panelObject = detailGo, layer = UILayer.Popup },
+        });
+        InvokeLifecycleIfPresent(uiMgr, "Awake");
+
+        uiMgr.ShowScreen(UIPanelType.Event);
+        Assert.AreEqual(2, eventPanel.SpawnedCards.Count);
+
+        EventBannerCardWidget card0 = eventPanel.SpawnedCards[0];
+        EventBannerCardWidget card1 = eventPanel.SpawnedCards[1];
+        RectTransform card0BgRect = card0.BackgroundImage.rectTransform;
+        Transform originalBgParent = card0BgRect.parent;
+        int originalBgSibling = card0BgRect.GetSiblingIndex();
+
+        // 1. Click Card 0 -> Background detaches to Popups, stretches full screen, hides EventPanelUI & Card 0 children
+        card0.BannerButton.onClick.Invoke();
+
+        Assert.AreEqual(EventCardHeroTransition.TransitionState.Expanded, eventPanel.HeroTransition.State);
+        Assert.AreSame(popupsGo.transform, card0BgRect.parent, "Selected Background must reparent out of RectMask2D into Popups.");
+        Assert.GreaterOrEqual(card0BgRect.sizeDelta.x, popupsRect.rect.width - 1f);
+        Assert.GreaterOrEqual(card0BgRect.sizeDelta.y, popupsRect.rect.height - 1f);
+        Assert.IsFalse(scrollRect.enabled, "ScrollRect must be locked while expanded.");
+        Assert.IsFalse(backdropGo.activeSelf, "GlitchBackdrop must stay disabled for EventDetail.");
+
+        Assert.AreEqual(0f, panelTitle.GetComponent<CanvasGroup>().alpha, 0.001f, "EventPanelUI Title must hide.");
+        Assert.AreEqual(0f, card1.GetComponent<CanvasGroup>().alpha, 0.001f, "Other event cards must hide.");
+        Assert.AreEqual(0f, card0.TitleText.GetComponent<CanvasGroup>().alpha, 0.001f, "Selected card inner text must hide.");
+        Assert.AreEqual(0f, card0.IconImage.GetComponent<CanvasGroup>().alpha, 0.001f, "Selected card inner icon must hide.");
+
+        Assert.IsTrue(uiMgr.IsPanelOpen(UIPanelType.EventDetail));
+        Assert.IsTrue(detailGo.activeSelf);
+        Assert.IsFalse(legacyAnimator.enabled, "Legacy UIPanelAnimator must be suppressed to avoid FadeAndZoom conflict.");
+        Assert.IsTrue(detailTitle.gameObject.activeInHierarchy);
+        Assert.IsTrue(heroImg.gameObject.activeInHierarchy);
+        Assert.AreEqual(1f, detailCg.alpha, 0.001f);
+
+        // 2. RefreshBanners while expanded must preserve the card & detached hero Background in-place
+        eventPanel.RefreshBanners();
+        Assert.AreSame(card0, eventPanel.SpawnedCards[0]);
+        Assert.AreSame(popupsGo.transform, card0BgRect.parent);
+
+        // 3. Click ExitBtn on EventDetailPopup -> closes popup, collapses Background back to Card 0, restores EventPanelUI
+        exitBtn.onClick.Invoke();
+
+        Assert.IsFalse(uiMgr.IsPanelOpen(UIPanelType.EventDetail));
+        Assert.IsFalse(detailGo.activeSelf);
+        Assert.AreEqual(EventCardHeroTransition.TransitionState.Idle, eventPanel.HeroTransition.State);
+        Assert.AreSame(originalBgParent, card0BgRect.parent, "Card 0 Background must return to its original card parent.");
+        Assert.AreEqual(originalBgSibling, card0BgRect.GetSiblingIndex());
+        Assert.AreEqual(Vector2.zero, card0BgRect.anchorMin);
+        Assert.AreEqual(Vector2.one, card0BgRect.anchorMax);
+        Assert.AreEqual(Vector2.zero, card0BgRect.sizeDelta);
+        Assert.IsTrue(scrollRect.enabled, "ScrollRect must re-enable after collapse.");
+
+        Assert.AreEqual(1f, panelTitle.GetComponent<CanvasGroup>().alpha, 0.001f, "EventPanelUI Title must restore.");
+        Assert.AreEqual(1f, card1.GetComponent<CanvasGroup>().alpha, 0.001f, "Other event cards must restore.");
+        Assert.AreEqual(1f, card0.TitleText.GetComponent<CanvasGroup>().alpha, 0.001f, "Selected card inner text must restore.");
+        Assert.AreEqual(1f, card0.IconImage.GetComponent<CanvasGroup>().alpha, 0.001f, "Selected card inner icon must restore.");
+        Assert.IsTrue(card0.BannerButton.interactable);
+
+        // 4. Re-open and close externally (simulating CTA navigation / external popup close) -> cleanly restores everything
+        card0.BannerButton.onClick.Invoke();
+        Assert.AreEqual(EventCardHeroTransition.TransitionState.Expanded, eventPanel.HeroTransition.State);
+        uiMgr.ClosePanelIfOpen(UIPanelType.EventDetail);
+        Assert.IsFalse(detailGo.activeSelf);
+        Assert.AreEqual(EventCardHeroTransition.TransitionState.Idle, eventPanel.HeroTransition.State);
+        Assert.AreSame(originalBgParent, card0BgRect.parent);
+        Assert.AreEqual(1f, panelTitle.GetComponent<CanvasGroup>().alpha, 0.001f);
+        Assert.AreEqual(1f, card1.GetComponent<CanvasGroup>().alpha, 0.001f);
+        Assert.AreEqual(1f, card0.TitleText.GetComponent<CanvasGroup>().alpha, 0.001f);
+
+        // 5. Verify full animated DOTween sequence stages in EditMode via ForceAnimatedInEditModeForTesting
+        EventCardHeroTransition.ForceAnimatedInEditModeForTesting = true;
+        try
+        {
+            card0.BannerButton.onClick.Invoke();
+            Assert.AreEqual(EventCardHeroTransition.TransitionState.Expanding, eventPanel.HeroTransition.State);
+            Assert.IsFalse(detailGo.activeSelf, "Detail popup waits until Background finishes expanding.");
+
+            // Complete expand sequence -> transitions to Expanded and triggers PlayContentRevealAnimation
+            DG.Tweening.DOTween.CompleteAll(true);
+
+            Assert.AreEqual(EventCardHeroTransition.TransitionState.Expanded, eventPanel.HeroTransition.State);
+            Assert.IsTrue(detailGo.activeSelf);
+            CanvasGroup titleCg = detailTitle.GetComponent<CanvasGroup>();
+            CanvasGroup heroCg = heroImg.GetComponent<CanvasGroup>();
+            Assert.IsNotNull(titleCg);
+            Assert.IsNotNull(heroCg);
+            Assert.AreEqual(0f, titleCg.alpha, 0.001f, "Staggered reveal should start detail elements hidden.");
+            Assert.AreEqual(0f, heroCg.alpha, 0.001f, "Staggered reveal should start detail hero banner hidden.");
+
+            // Complete staggered reveal sequence -> detail elements settle at alpha == 1
+            DG.Tweening.DOTween.CompleteAll(true);
+
+            Assert.AreEqual(1f, titleCg.alpha, 0.001f);
+            Assert.AreEqual(1f, heroCg.alpha, 0.001f);
+
+            exitBtn.onClick.Invoke();
+            Assert.AreEqual(EventCardHeroTransition.TransitionState.Collapsing, eventPanel.HeroTransition.State);
+            Assert.IsTrue(detailGo.activeSelf, "Detail popup plays hide animation before closing.");
+
+            // Complete detail content hide -> closes popup and starts card collapse + EventPanelUI restore
+            DG.Tweening.DOTween.CompleteAll(true);
+            Assert.IsFalse(detailGo.activeSelf);
+
+            // Complete card collapse + EventPanelUI restore -> settles back to Idle
+            DG.Tweening.DOTween.CompleteAll(true);
+
+            Assert.AreEqual(EventCardHeroTransition.TransitionState.Idle, eventPanel.HeroTransition.State);
+            Assert.IsFalse(detailGo.activeSelf);
+            Assert.AreSame(originalBgParent, card0BgRect.parent);
+            Assert.AreEqual(1f, panelTitle.GetComponent<CanvasGroup>().alpha, 0.001f);
+            Assert.AreEqual(1f, card1.GetComponent<CanvasGroup>().alpha, 0.001f);
+            Assert.AreEqual(1f, card0.TitleText.GetComponent<CanvasGroup>().alpha, 0.001f);
+        }
+        finally
+        {
+            EventCardHeroTransition.ForceAnimatedInEditModeForTesting = false;
+            DG.Tweening.DOTween.KillAll();
+        }
     }
 
     private sealed class TestEventPlayGamesBackend : IPlayGamesBackend

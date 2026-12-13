@@ -351,6 +351,33 @@ public class SoundManager : MonoBehaviour, IPersistentManagedService
     }
 
     /// <summary>
+    /// Plays a semantic UI sound with explicit pitch and optional DSP delay (e.g. staggered star pop).
+    /// </summary>
+    public void PlayUISoundWithPitch(
+        UISoundType soundType,
+        float pitch,
+        float scheduledDspDelay = 0f,
+        SoundConfig overrideConfig = null)
+    {
+        if (soundType == UISoundType.None)
+            return;
+
+        SoundConfig activeConfig = overrideConfig != null ? overrideConfig : soundConfig;
+        if (activeConfig == null)
+            return;
+
+        if (activeConfig.TryGetUISound(soundType, out SoundEntry entry))
+        {
+            PlaySFXWithPitch(
+                entry,
+                pitch,
+                volumeScale: 1f,
+                bypassCooldown: scheduledDspDelay > 0f,
+                scheduledDspDelay: scheduledDspDelay);
+        }
+    }
+
+    /// <summary>
     /// Plays a global 2D SFX clip directly (e.g., world items, hazards, or custom clip references).
     /// </summary>
     public void PlaySFX(AudioClip clip, float volume = 1f, bool randomPitch = true)

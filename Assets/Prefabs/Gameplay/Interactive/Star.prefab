@@ -184,7 +184,7 @@ MonoBehaviour:
   pickupId: 
   value: 1
   visualRenderer: {fileID: 6787468349214917308}
-  collectSfx: {fileID: 8300000, guid: 13db4d7be8fd0564db7a862d800b8d82, type: 3}
+  collectSfx: {fileID: 0}
   collectSfxVolume: 1
 --- !u!114 &5526681562828486506
 MonoBehaviour:

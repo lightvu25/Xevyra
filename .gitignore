@@ -9,6 +9,7 @@ user.keystore
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
+/[Pp]rofiler[Cc]aptures/
 /[Rr]ecordings/
 /[Ll]ocal[Ff]iles/
 /[Uu]nused[Cc]ode/
@@ -37,11 +38,14 @@ crashlytics-build.properties
 .vscode/
 .fleet/
 .consulo/
+.vsconfig
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.tmp
+*.tmp_trim
 *.user
 *.userprefs
 *.pidb
@@ -53,6 +57,8 @@ crashlytics-build.properties
 *.VC.db
 *.sln.DotSettings.user
 *.json
+!Packages/manifest.json
+!Packages/packages-lock.json
 *.log
 
 # Unity3D generated meta files
@@ -65,7 +71,8 @@ crashlytics-build.properties
 .opencode/
 .ai/
 .claude/
-.vs/
+.arena/
+AssetSmith/
 AgentScripts/
 graphify-out/
 **/graphify-out/

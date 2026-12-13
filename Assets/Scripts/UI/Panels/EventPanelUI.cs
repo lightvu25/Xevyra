@@ -25,13 +25,20 @@ public class EventPanelUI : MonoBehaviour, IUIPanel
     [Header("Optional Animation (Leave Empty for No Panel Animation)")]
     [SerializeField] private UIPanelAnimator panelAnimator;
 
+    [Header("Card Expand Transition (DOTween)")]
+    [SerializeField] private bool enableCardExpandTransition = true;
+    [SerializeField] private EventCardHeroTransition.Settings transitionSettings = EventCardHeroTransition.Settings.Default;
+
     private readonly List<EventBannerCardWidget> spawnedCards = new List<EventBannerCardWidget>();
     private readonly List<GameEventDefinition> visibleEventsScratch = new List<GameEventDefinition>();
+    private readonly EventCardHeroTransition heroTransition = new EventCardHeroTransition();
     private bool buttonsBound;
     private bool subscribed;
+    private bool pendingBannerRebuildAfterTransition;
 
     public EventDatabase EventDatabase => eventDatabase;
     public IReadOnlyList<EventBannerCardWidget> SpawnedCards => spawnedCards;
+    public EventCardHeroTransition HeroTransition => heroTransition;
 
     private void Awake()
     {
@@ -47,11 +54,15 @@ public class EventPanelUI : MonoBehaviour, IUIPanel
 
     private void OnDisable()
     {
+        heroTransition.ForceResetImmediate();
+        pendingBannerRebuildAfterTransition = false;
         Unsubscribe();
     }
 
     private void OnDestroy()
     {
+        heroTransition.ForceResetImmediate();
+        pendingBannerRebuildAfterTransition = false;
         Unsubscribe();
         UnbindButtons();
     }
@@ -76,6 +87,9 @@ public class EventPanelUI : MonoBehaviour, IUIPanel
 
     public void Hide()
     {
+        heroTransition.ForceResetImmediate();
+        pendingBannerRebuildAfterTransition = false;
+
         if (panelAnimator != null && gameObject.activeInHierarchy)
             panelAnimator.PlayOut(() => gameObject.SetActive(false));
         else
@@ -86,6 +100,19 @@ public class EventPanelUI : MonoBehaviour, IUIPanel
     {
         if (bannerContainer == null || bannerCardPrefab == null)
             return;
+
+        if (heroTransition.HasActiveHero || heroTransition.IsBusy)
+        {
+            if (DoesSpawnedListMatchVisibleEvents())
+            {
+                RefreshExistingCardsInPlace();
+                return;
+            }
+
+            RefreshExistingCardsInPlace();
+            pendingBannerRebuildAfterTransition = true;
+            return;
+        }
 
         for (int i = 0; i < spawnedCards.Count; i++)
         {
@@ -143,24 +170,31 @@ public class EventPanelUI : MonoBehaviour, IUIPanel
         if (SceneLoader.State != SceneTransitionState.Idle)
             return;
 
+        if (heroTransition.IsBusy)
+            return;
+
         GameHaptics.Play(HapticEvent.UISelect);
         UIAudio.Play(UISoundType.ButtonClick);
 
         GameEventDefinition def = card.EventDefinition;
         if (def.BannerAction == EventBannerActionType.OpenEventDetailPopup)
         {
-            EventDetailPopupUI popup = eventDetailPopup != null
-                ? eventDetailPopup
-                : UIManager.Instance?.GetPanel<EventDetailPopupUI>(UIPanelType.EventDetail);
+            EventDetailPopupUI popup = ResolveDetailPopup();
 
-            if (popup != null)
-                popup.BindEvent(def);
+            if (enableCardExpandTransition && popup != null && card.BackgroundImage != null)
+            {
+                heroTransition.BeginExpand(
+                    this,
+                    bannerContainer,
+                    spawnedCards,
+                    card,
+                    popup,
+                    transitionSettings,
+                    onExpandComplete: () => OpenDetailPopupAfterExpand(popup, def));
+                return;
+            }
 
-            if (UIManager.Instance != null && UIManager.Instance.IsPanelRegistered(UIPanelType.EventDetail))
-                UIManager.Instance.PushPopup(UIPanelType.EventDetail);
-            else if (popup != null)
-                popup.Show();
-
+            OpenDetailPopupAfterExpand(popup, def);
             return;
         }
 
@@ -173,6 +207,140 @@ public class EventPanelUI : MonoBehaviour, IUIPanel
         }
 
         EventDetailPopupUI.ExecuteEventAction(def.BannerAction, def.CtaTargetPanel, def.CtaRunnerMode, originatingEvent: def);
+    }
+
+    private EventDetailPopupUI ResolveDetailPopup()
+    {
+        return eventDetailPopup != null
+            ? eventDetailPopup
+            : UIManager.Instance?.GetPanel<EventDetailPopupUI>(UIPanelType.EventDetail);
+    }
+
+    private static void OpenDetailPopupAfterExpand(EventDetailPopupUI popup, GameEventDefinition def)
+    {
+        if (popup != null)
+            popup.BindEvent(def);
+
+        if (UIManager.Instance != null && UIManager.Instance.IsPanelRegistered(UIPanelType.EventDetail))
+            UIManager.Instance.PushPopup(UIPanelType.EventDetail);
+        else if (popup != null)
+            popup.Show();
+    }
+
+    public bool TryCloseDetailWithCardCollapse(EventDetailPopupUI popup)
+    {
+        if (!enableCardExpandTransition || popup == null || !gameObject.activeInHierarchy)
+            return false;
+
+        if (heroTransition.State == EventCardHeroTransition.TransitionState.Collapsing)
+            return true;
+
+        if (!heroTransition.HasActiveHero)
+        {
+            EventBannerCardWidget matchingCard = FindCardForEvent(popup.BoundEvent);
+            if (matchingCard == null || matchingCard.BackgroundImage == null)
+                return false;
+
+            if (!heroTransition.EnsureExpandedStateForExistingPopup(
+                    this,
+                    bannerContainer,
+                    spawnedCards,
+                    matchingCard,
+                    popup,
+                    transitionSettings))
+            {
+                return false;
+            }
+        }
+
+        return heroTransition.BeginCollapse(
+            popup,
+            transitionSettings,
+            onPopupReadyToClose: () => CloseDetailPopupImmediately(popup),
+            onCollapseComplete: HandleAfterDetailCollapseComplete);
+    }
+
+    public void CancelHeroTransitionImmediate()
+    {
+        heroTransition.ForceResetImmediate();
+        if (pendingBannerRebuildAfterTransition && gameObject.activeInHierarchy)
+        {
+            pendingBannerRebuildAfterTransition = false;
+            RefreshBanners();
+        }
+    }
+
+    public void NotifyDetailPopupHiddenExternally()
+    {
+        if (heroTransition.HasActiveHero && heroTransition.State != EventCardHeroTransition.TransitionState.Collapsing)
+            CancelHeroTransitionImmediate();
+    }
+
+    private static void CloseDetailPopupImmediately(EventDetailPopupUI popup)
+    {
+        if (popup != null)
+            popup.PrepareImmediateCloseFromHeroTransition();
+
+        if (UIManager.Instance != null && UIManager.Instance.IsPanelOpen(UIPanelType.EventDetail))
+            UIManager.Instance.ClosePanelIfOpen(UIPanelType.EventDetail);
+        else if (popup != null)
+            popup.Hide();
+    }
+
+    private void HandleAfterDetailCollapseComplete()
+    {
+        if (pendingBannerRebuildAfterTransition)
+        {
+            pendingBannerRebuildAfterTransition = false;
+            RefreshBanners();
+        }
+        else
+        {
+            RefreshExistingCardsInPlace();
+        }
+    }
+
+    private bool DoesSpawnedListMatchVisibleEvents()
+    {
+        if (eventDatabase == null)
+            return spawnedCards.Count == 0;
+
+        eventDatabase.GetVisibleEvents(visibleEventsScratch);
+        if (visibleEventsScratch.Count != spawnedCards.Count)
+            return false;
+
+        for (int i = 0; i < spawnedCards.Count; i++)
+        {
+            EventBannerCardWidget card = spawnedCards[i];
+            if (card == null || card.EventDefinition != visibleEventsScratch[i])
+                return false;
+        }
+
+        return true;
+    }
+
+    private void RefreshExistingCardsInPlace()
+    {
+        for (int i = 0; i < spawnedCards.Count; i++)
+        {
+            if (spawnedCards[i] != null)
+                spawnedCards[i].RefreshState();
+        }
+    }
+
+    private EventBannerCardWidget FindCardForEvent(GameEventDefinition def)
+    {
+        if (def == null)
+            return null;
+
+        for (int i = 0; i < spawnedCards.Count; i++)
+        {
+            EventBannerCardWidget card = spawnedCards[i];
+            if (card != null && card.EventDefinition == def)
+                return card;
+        }
+
+        return null;
     }
 
     private bool IsDetailPopupCloseButton(Button candidate)
@@ -201,10 +369,14 @@ public class EventPanelUI : MonoBehaviour, IUIPanel
 
         if (IsDetailPopupOpen())
         {
+            EventDetailPopupUI popup = ResolveDetailPopup();
+            if (TryCloseDetailWithCardCollapse(popup))
+                return;
+
             if (UIManager.Instance != null && UIManager.Instance.IsPanelOpen(UIPanelType.EventDetail))
                 UIManager.Instance.ClosePanelIfOpen(UIPanelType.EventDetail);
-            else if (eventDetailPopup != null)
-                eventDetailPopup.Hide();
+            else if (popup != null)
+                popup.Hide();
 
             RefreshBanners();
             return;

@@ -599,7 +599,7 @@ public class PowerupPanelUI : MonoBehaviour, IUIPanel
     private void OnUpgradeClicked(string id, PowerUpData data)
     {
         if (PM != null && PM.TryUpgradePowerUp(id, data, out string _))
-            UIAudio.Play(UISoundType.PurchaseSuccess);
+            UIAudio.Play(UISoundType.PowerUpUpgrade);
         else
             UIAudio.Play(UISoundType.ErrorOrLocked);
 
@@ -650,7 +650,7 @@ public class PowerupPanelUI : MonoBehaviour, IUIPanel
         next[a] = sb;
         next[b] = sa;
         bool ok = PM != null && PM.TrySetLoadout(next);
-        if (ok) UIAudio.Play(UISoundType.ButtonClick);
+        if (ok) UIAudio.Play(UISoundType.EquipItem);
         RefreshAll();
         return ok;
     }
@@ -658,7 +658,7 @@ public class PowerupPanelUI : MonoBehaviour, IUIPanel
     private bool Assign(int slot, string id)
     {
         bool ok = PM != null && PM.TryAssignLoadoutSlot(slot, id);
-        UIAudio.Play(ok ? UISoundType.ButtonClick : UISoundType.ErrorOrLocked);
+        UIAudio.Play(ok ? UISoundType.EquipItem : UISoundType.ErrorOrLocked);
         RefreshAll();
         return ok;
     }

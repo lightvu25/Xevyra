@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -106,6 +107,33 @@ public class EventBannerCardWidget : MonoBehaviour
         {
             rewardIconImage.sprite = eventDefinition.BannerRewardIcon;
             rewardIconImage.color = Color.white;
+        }
+    }
+
+    public void SetBannerInteractable(bool interactable)
+    {
+        if (bannerButton != null)
+            bannerButton.interactable = interactable;
+    }
+
+    public void CollectNonBackgroundVisualChildren(List<RectTransform> results)
+    {
+        if (results == null)
+            return;
+
+        results.Clear();
+        Transform bgTransform = backgroundImage != null && backgroundImage.transform != transform
+            ? backgroundImage.transform
+            : null;
+
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            Transform child = transform.GetChild(i);
+            if (child == null || child == bgTransform || !child.gameObject.activeSelf)
+                continue;
+
+            if (child is RectTransform childRect)
+                results.Add(childRect);
         }
     }
 

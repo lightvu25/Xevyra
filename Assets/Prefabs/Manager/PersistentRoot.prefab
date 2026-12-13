@@ -344,17 +344,21 @@ MonoBehaviour:
   musicVolumeParam: MusicVolume
   sceneMusicEntries:
   - sceneName: Bootstrap
-    musicClip: {fileID: 8300000, guid: eea9ab07b7ad40f439595b3d2e80332b, type: 3}
+    musicClip: {fileID: 8300000, guid: 593124e8e1dd9934590bf8d3e893a60f, type: 3}
     ambientClip: {fileID: 0}
     fadeDuration: 1
   - sceneName: MainMenu
-    musicClip: {fileID: 8300000, guid: eea9ab07b7ad40f439595b3d2e80332b, type: 3}
-    ambientClip: {fileID: 0}
+    musicClip: {fileID: 8300000, guid: 593124e8e1dd9934590bf8d3e893a60f, type: 3}
+    ambientClip: {fileID: 8300000, guid: 5791ca86c3ce1be429feeaac8e8a3c34, type: 3}
     fadeDuration: 1
   - sceneName: Gameplay
-    musicClip: {fileID: 8300000, guid: 3325b1db4e1420c4e94c7454dd7871e0, type: 3}
-    ambientClip: {fileID: 8300000, guid: 757d1d0622f152540800fa4368bc88dd, type: 3}
+    musicClip: {fileID: 8300000, guid: dc6484b64c39b9849a2894039245abee, type: 3}
+    ambientClip: {fileID: 8300000, guid: 27180611467385b458edf22a39bda457, type: 3}
     fadeDuration: 1
+  ambientTargetVolume: 0.25
+  runnerMusicClip: {fileID: 8300000, guid: 7326becd79b027b4e8bfe0fa05803297, type: 3}
+  runnerAmbientClip: {fileID: 8300000, guid: 845f0b6760d70794bb0c9fdd521d6d14, type: 3}
+  modeFadeDuration: 0.8
 --- !u!1 &1925089888226598184
 GameObject:
   m_ObjectHideFlags: 0

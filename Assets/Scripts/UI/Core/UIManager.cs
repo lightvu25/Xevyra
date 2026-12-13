@@ -117,6 +117,11 @@ public class UIManager : MonoBehaviour
                 mapping.layer = UILayer.Popup;
                 mapping.disableGlitchBackdrop = false;
             }
+            else if (mapping.panelType == UIPanelType.EventDetail)
+            {
+                mapping.layer = UILayer.Popup;
+                mapping.disableGlitchBackdrop = true;
+            }
 
             panelsDict[mapping.panelType] = panel;
             mappingsDict[mapping.panelType] = mapping;
@@ -481,7 +486,10 @@ public class UIManager : MonoBehaviour
 
     private bool ShouldShowGlitchBackdropForPopup(UIPanelType popupType)
     {
-        if (popupType == UIPanelType.None || IsTabOrShellPanel(popupType))
+        if (popupType == UIPanelType.None || IsTabOrShellPanel(popupType) || popupType == UIPanelType.EventDetail)
+            return false;
+
+        if (mappingsDict.TryGetValue(popupType, out UIPanelMapping mapping) && mapping.disableGlitchBackdrop)
             return false;
 
         return GetEffectiveLayer(popupType) == UILayer.Popup;
