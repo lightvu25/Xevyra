@@ -498,7 +498,7 @@ public class ShopUI : MonoBehaviour, IUIPanel
             {
                 UIAudio.Play(UISoundType.PurchaseSuccess);
                 RebuildItemCards();
-                CoinUI.TryShowShopPurchaseReward(item, shopManager.LastPurchasedRewardBundle);
+                RewardUI.TryShowShopPurchaseReward(item, shopManager.LastPurchasedRewardBundle);
             }
             else
             {

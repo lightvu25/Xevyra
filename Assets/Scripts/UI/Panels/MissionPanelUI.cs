@@ -286,7 +286,7 @@ public class MissionPanelUI : MonoBehaviour, IUIPanel
             RefreshAll();
             if (chestMilestoneDefinition.RewardType == MissionRewardType.Coins && chestMilestoneDefinition.RewardAmount > 0)
             {
-                CoinUI.TryShowCoinRewardPopup(chestMilestoneDefinition.RewardAmount, alreadyGrantedBase: true);
+                RewardUI.TryShowCoinRewardPopup(chestMilestoneDefinition.RewardAmount, alreadyGrantedBase: true);
             }
             return;
         }
@@ -298,7 +298,7 @@ public class MissionPanelUI : MonoBehaviour, IUIPanel
             RefreshAll();
             if (nextClaimable.RewardType == MissionRewardType.Coins && nextClaimable.RewardAmount > 0)
             {
-                CoinUI.TryShowCoinRewardPopup(nextClaimable.RewardAmount, alreadyGrantedBase: true);
+                RewardUI.TryShowCoinRewardPopup(nextClaimable.RewardAmount, alreadyGrantedBase: true);
             }
             return;
         }
@@ -310,7 +310,7 @@ public class MissionPanelUI : MonoBehaviour, IUIPanel
             RefreshAll();
             if (legacyClaimable.rewardType == MissionRewardType.Coins && legacyClaimable.rewardAmount > 0)
             {
-                CoinUI.TryShowCoinRewardPopup(legacyClaimable.rewardAmount, alreadyGrantedBase: true);
+                RewardUI.TryShowCoinRewardPopup(legacyClaimable.rewardAmount, alreadyGrantedBase: true);
             }
             return;
         }

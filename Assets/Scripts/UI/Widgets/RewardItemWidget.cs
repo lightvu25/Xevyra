@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Single reward item entry displayed inside <see cref="CoinUI"/> (RewardPopup).
+/// Single reward item entry displayed inside <see cref="RewardUI"/> (RewardPopup).
 /// Shows the item sprite at native size with pure numeric amount (or icon-only for non-stackables).
 /// </summary>
 public class RewardItemWidget : MonoBehaviour

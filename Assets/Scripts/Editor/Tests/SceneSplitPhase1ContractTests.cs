@@ -89,6 +89,7 @@ public class SceneSplitPhase1ContractTests : EconomyTestHarnessBase
         AdPolicyCoordinator.ResetStaticState();
         GoogleMobileAdsController.ResetStaticState();
         MusicManager.ResetStaticState();
+        MainMenuUI.ForceSceneEntryFadeInInEditModeForTesting = false;
     }
 
     private LevelData CreateValidLevelData(string id = "test_level_01")
@@ -256,6 +257,117 @@ public class SceneSplitPhase1ContractTests : EconomyTestHarnessBase
         transition.FadeOut(0.5f, (_, res) => destroyResult = res);
         InvokeLifecycleIfPresent(transition, "OnDestroy");
         Assert.AreEqual(ScreenTransition.FadeResult.Destroyed, destroyResult);
+    }
+
+    [Test]
+    public void ScreenTransition_FadeInWithWaitFrames_InEditModeStartsImmediatelyAndPreservesTokenContract()
+    {
+        ScreenTransition transition = ScreenTransition.GetOrCreate();
+        TrackAsset(transition.gameObject);
+
+        transition.InstantCover();
+        Assert.IsTrue(transition.IsCovering);
+
+        int fadeToken = -1;
+        ScreenTransition.FadeResult? fadeResult = null;
+        fadeToken = transition.FadeIn(0.45f, (tok, res) =>
+        {
+            Assert.AreEqual(fadeToken, tok);
+            fadeResult = res;
+        }, waitFrames: 1);
+
+        Assert.Greater(fadeToken, 0);
+        Assert.IsTrue(transition.IsFading);
+        Assert.IsTrue(transition.IsBlockingRaycasts);
+        Assert.IsFalse(transition.TryOverridePendingDuration(fadeToken, 0.25f),
+            "EditMode starts the fade tween immediately rather than holding a pending delay coroutine.");
+
+        transition.InstantReveal();
+        Assert.AreEqual(ScreenTransition.FadeResult.Superseded, fadeResult);
+        Assert.AreEqual(0f, transition.CurrentAlpha, 0.0001f);
+        Assert.IsFalse(transition.IsBlockingRaycasts);
+    }
+
+    [Test]
+    public void MainMenuUI_SceneEntryFadeIn_CoversInAwake_SuppressesLegacyZoomAnimator_AndFadesInOnStart()
+    {
+        MainMenuUI.ForceSceneEntryFadeInInEditModeForTesting = true;
+        try
+        {
+            // 1. Direct MainMenu entry (SceneLoader.State == Idle)
+            GameObject menuGo = CreateTestGameObject("MainMenuScreen_EntryTest");
+            menuGo.SetActive(false);
+            menuGo.AddComponent<RectTransform>();
+            CanvasGroup cg = menuGo.AddComponent<CanvasGroup>();
+            UIPanelAnimator legacyAnimator = menuGo.AddComponent<UIPanelAnimator>();
+
+            var animSo = new SerializedObject(legacyAnimator);
+            animSo.FindProperty("mode").enumValueIndex = (int)UIPanelAnimator.AnimationMode.FadeAndZoom;
+            animSo.FindProperty("playOnEnable").boolValue = true;
+            animSo.FindProperty("zoomFromScale").floatValue = 0.7f;
+            animSo.FindProperty("canvasGroup").objectReferenceValue = cg;
+            animSo.ApplyModifiedPropertiesWithoutUndo();
+
+            MainMenuUI mainMenu = menuGo.AddComponent<MainMenuUI>();
+            var menuSo = new SerializedObject(mainMenu);
+            menuSo.FindProperty("panelAnimator").objectReferenceValue = legacyAnimator;
+            menuSo.ApplyModifiedPropertiesWithoutUndo();
+
+            InvokeLifecycleIfPresent(mainMenu, "Awake");
+
+            Assert.IsFalse(legacyAnimator.enabled, "MainMenuUI must suppress legacy FadeAndZoom UIPanelAnimator on scene entry.");
+            Assert.AreEqual(Vector3.one, menuGo.transform.localScale);
+            Assert.IsNotNull(ScreenTransition.Instance);
+            TrackAsset(ScreenTransition.Instance.gameObject);
+            Assert.IsTrue(ScreenTransition.Instance.IsCovering, "Awake must cover screen immediately to prevent a 1-frame flash.");
+            Assert.IsTrue(ScreenTransition.SuppressNextAutoReveal);
+
+            menuGo.SetActive(true);
+            Assert.AreEqual(Vector3.one, menuGo.transform.localScale);
+            Assert.AreEqual(1f, cg.alpha, 0.0001f);
+
+            InvokeLifecycleIfPresent(mainMenu, "Start");
+
+            Assert.IsFalse(ScreenTransition.SuppressNextAutoReveal);
+            Assert.IsTrue(ScreenTransition.Instance.IsFading, "Start must trigger ScreenTransition.FadeIn.");
+            Assert.IsTrue(ScreenTransition.Instance.IsBlockingRaycasts);
+
+            DG.Tweening.DOTween.CompleteAll(true);
+            Assert.AreEqual(0f, ScreenTransition.Instance.CurrentAlpha, 0.0001f);
+            Assert.IsFalse(ScreenTransition.Instance.IsBlockingRaycasts);
+
+            // 2. Zero-fade SceneLoader arrival (e.g. Loading -> MainMenu)
+            var backend = new FakeSceneLoadBackend();
+            SceneLoader.SetBackendForTesting(backend);
+            Assert.IsTrue(SceneLoader.TransitionTo(SceneNames.MainMenu, useLoadingScene: false, fadeDuration: 0f));
+            Assert.AreEqual(SceneTransitionState.LoadingDestination, SceneLoader.State);
+
+            GameObject menuGo2 = CreateTestGameObject("MainMenuScreen_SceneLoaderArrivalTest");
+            menuGo2.SetActive(false);
+            menuGo2.AddComponent<RectTransform>();
+            menuGo2.AddComponent<CanvasGroup>();
+            MainMenuUI mainMenu2 = menuGo2.AddComponent<MainMenuUI>();
+
+            InvokeLifecycleIfPresent(mainMenu2, "Awake");
+            Assert.IsTrue(ScreenTransition.Instance.IsCovering, "Zero-fade SceneLoader arrival must be covered before sceneLoaded.");
+
+            backend.StartedLoads[0].Op.IsDone = true;
+            SceneLoader.SimulateSceneLoadedForTesting(SceneNames.MainMenu);
+            Assert.AreEqual(SceneTransitionState.Revealing, SceneLoader.State);
+            Assert.IsTrue(ScreenTransition.Instance.IsFading);
+
+            menuGo2.SetActive(true);
+            InvokeLifecycleIfPresent(mainMenu2, "Start");
+
+            DG.Tweening.DOTween.CompleteAll(true);
+            Assert.AreEqual(SceneTransitionState.Idle, SceneLoader.State);
+            Assert.AreEqual(0f, ScreenTransition.Instance.CurrentAlpha, 0.0001f);
+        }
+        finally
+        {
+            MainMenuUI.ForceSceneEntryFadeInInEditModeForTesting = false;
+            DG.Tweening.DOTween.KillAll();
+        }
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -568,11 +680,11 @@ public class SceneSplitPhase1ContractTests : EconomyTestHarnessBase
             Assert.AreSame(expectedById[id], data, $"PowerupPanelUI failed to resolve '{id}' from shared catalog.");
         }
 
-        // Verify CoinUI resolves visuals cleanly when powerUpAssets == null.
+        // Verify RewardUI resolves visuals cleanly when powerUpAssets == null.
         GameObject coinGo = CreateTestGameObject("CoinUI_MainMenuTest");
         coinGo.AddComponent<RectTransform>();
-        CoinUI coinUi = coinGo.AddComponent<CoinUI>();
-        MethodInfo visualsMethod = typeof(CoinUI).GetMethod("ResolvePowerUpVisuals", BindingFlags.Instance | BindingFlags.NonPublic);
+        RewardUI coinUi = coinGo.AddComponent<RewardUI>();
+        MethodInfo visualsMethod = typeof(RewardUI).GetMethod("ResolvePowerUpVisuals", BindingFlags.Instance | BindingFlags.NonPublic);
         Assert.IsNotNull(visualsMethod);
 
         foreach (string id in allSixIds)

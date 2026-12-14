@@ -744,7 +744,7 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
             UIAudio.Play(UISoundType.RewardClaim);
             RefreshAll();
             if (granted != null && !granted.IsEmpty)
-                CoinUI.TryShowRewardPopup(granted, alreadyGrantedBase: true);
+                RewardUI.TryShowRewardPopup(granted, alreadyGrantedBase: true);
         }
         else
         {

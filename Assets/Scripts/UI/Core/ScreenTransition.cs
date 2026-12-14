@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -35,6 +36,8 @@ public class ScreenTransition : MonoBehaviour
 
     private CanvasGroup canvasGroup;
     private Tween activeFade;
+    private Coroutine pendingDelayCoroutine;
+    private float activeFadeDuration;
     private Action onFadeComplete;
     private Action<int, FadeResult> onTokenFinished;
     private int activeFadeToken;
@@ -56,8 +59,8 @@ public class ScreenTransition : MonoBehaviour
     /// <summary>True while the screen is fully covered.</summary>
     public bool IsCovering => canvasGroup != null && canvasGroup.alpha >= 0.999f;
 
-    /// <summary>True while a fade is animating.</summary>
-    public bool IsFading => isFadeInProgress && activeFade != null && activeFade.IsActive();
+    /// <summary>True while a fade (or its pre-tween frame hold) is active.</summary>
+    public bool IsFading => isFadeInProgress && ((activeFade != null && activeFade.IsActive()) || pendingDelayCoroutine != null);
 
     /// <summary>Existing instance, or lazily creates the overlay. Never null.</summary>
     public static ScreenTransition GetOrCreate()
@@ -171,10 +174,35 @@ public class ScreenTransition : MonoBehaviour
         FadeTo(0f, duration < 0f ? defaultFadeDuration : duration, onComplete, null);
     }
 
+    /// <summary>Animate back to transparent after waiting <paramref name="waitFrames"/> rendered frames.</summary>
+    public void FadeIn(float duration, int waitFrames, Action onComplete = null)
+    {
+        FadeTo(0f, duration < 0f ? defaultFadeDuration : duration, onComplete, null, waitFrames);
+    }
+
     /// <summary>Animate back to transparent with a monotonic token callback fired on completion, supersession, or destruction.</summary>
     public int FadeIn(float duration, Action<int, FadeResult> onFinished)
     {
         return FadeTo(0f, duration < 0f ? defaultFadeDuration : duration, null, onFinished);
+    }
+
+    /// <summary>Animate back to transparent after waiting <paramref name="waitFrames"/> rendered frames, with a monotonic token callback.</summary>
+    public int FadeIn(float duration, Action<int, FadeResult> onFinished, int waitFrames)
+    {
+        return FadeTo(0f, duration < 0f ? defaultFadeDuration : duration, null, onFinished, waitFrames);
+    }
+
+    /// <summary>
+    /// Updates the duration of a fade that is still in its pre-tween frame-delay hold
+    /// without superseding its token or restarting the curtain.
+    /// </summary>
+    public bool TryOverridePendingDuration(int token, float newDuration)
+    {
+        if (!isFadeInProgress || activeFadeToken != token || pendingDelayCoroutine == null)
+            return false;
+
+        activeFadeDuration = Mathf.Max(0f, newDuration);
+        return true;
     }
 
     /// <summary>Snap to fully covered without animating.</summary>
@@ -193,7 +221,7 @@ public class ScreenTransition : MonoBehaviour
             supersededCb?.Invoke(supersededToken, FadeResult.Superseded);
     }
 
-    private int FadeTo(float target, float duration, Action onComplete, Action<int, FadeResult> onFinished)
+    private int FadeTo(float target, float duration, Action onComplete, Action<int, FadeResult> onFinished, int waitFrames = 0)
     {
         if (canvasGroup == null)
             BuildOverlay();
@@ -207,12 +235,13 @@ public class ScreenTransition : MonoBehaviour
 
         activeFadeToken = token;
         isFadeInProgress = true;
+        activeFadeDuration = Mathf.Max(0f, duration);
         onFadeComplete = onComplete;
         onTokenFinished = onFinished;
 
         // Keep raycasts blocked continuously whenever the curtain is visible OR actively animating (including FadeIn).
         bool animating = duration > 0f && !Mathf.Approximately(canvasGroup.alpha, target);
-        bool blocking = animating || canvasGroup.alpha > 0.001f || target > 0.001f;
+        bool blocking = animating || (waitFrames > 0 && duration > 0f) || canvasGroup.alpha > 0.001f || target > 0.001f;
         canvasGroup.blocksRaycasts = blocking;
         canvasGroup.interactable = blocking;
 
@@ -224,6 +253,42 @@ public class ScreenTransition : MonoBehaviour
             return token;
         }
 
+        if (waitFrames > 0 && Application.isPlaying && isActiveAndEnabled && !Mathf.Approximately(canvasGroup.alpha, target))
+        {
+            pendingDelayCoroutine = StartCoroutine(DelayedFadeRoutine(target, token, waitFrames));
+            if (supersededToken != 0)
+                supersededCb?.Invoke(supersededToken, FadeResult.Superseded);
+            return token;
+        }
+
+        StartFadeTween(target, activeFadeDuration, token);
+
+        if (supersededToken != 0)
+            supersededCb?.Invoke(supersededToken, FadeResult.Superseded);
+
+        return token;
+    }
+
+    private IEnumerator DelayedFadeRoutine(float target, int token, int waitFrames)
+    {
+        for (int i = 0; i < waitFrames; i++)
+            yield return null;
+
+        pendingDelayCoroutine = null;
+        if (!isFadeInProgress || activeFadeToken != token)
+            yield break;
+
+        if (activeFadeDuration <= 0f)
+        {
+            CompleteFade(target, token);
+            yield break;
+        }
+
+        StartFadeTween(target, activeFadeDuration, token);
+    }
+
+    private void StartFadeTween(float target, float duration, int token)
+    {
         canvasGroup.DOKill();
         activeFade = canvasGroup.DOFade(target, duration)
             .SetUpdate(true)
@@ -231,11 +296,6 @@ public class ScreenTransition : MonoBehaviour
             .SetLink(gameObject)
             .OnComplete(() => CompleteFade(target, token))
             .OnKill(() => HandleTweenKilled(token));
-
-        if (supersededToken != 0)
-            supersededCb?.Invoke(supersededToken, FadeResult.Superseded);
-
-        return token;
     }
 
     private void CompleteFade(float target, int token)
@@ -259,6 +319,8 @@ public class ScreenTransition : MonoBehaviour
         isFadeInProgress = false;
         activeFadeToken = 0;
         activeFade = null;
+        pendingDelayCoroutine = null;
+        activeFadeDuration = 0f;
 
         UpdateRaycastBlockingFromAlpha();
         tokenCb?.Invoke(token, FadeResult.Superseded);
@@ -267,15 +329,21 @@ public class ScreenTransition : MonoBehaviour
     private void CaptureAndKillPendingFade(out int token, out Action<int, FadeResult> tokenCb)
     {
         Tween tweenToKill = activeFade;
+        Coroutine delayToStop = pendingDelayCoroutine;
         bool wasInProgress = isFadeInProgress;
         token = wasInProgress ? activeFadeToken : 0;
         tokenCb = wasInProgress ? onTokenFinished : null;
 
         activeFade = null;
+        pendingDelayCoroutine = null;
+        activeFadeDuration = 0f;
         onFadeComplete = null;
         onTokenFinished = null;
         isFadeInProgress = false;
         activeFadeToken = 0;
+
+        if (delayToStop != null)
+            StopCoroutine(delayToStop);
 
         if (tweenToKill != null && tweenToKill.IsActive())
             tweenToKill.Kill(false);
@@ -297,15 +365,21 @@ public class ScreenTransition : MonoBehaviour
         out int prevToken)
     {
         Tween tweenToKill = activeFade;
+        Coroutine delayToStop = pendingDelayCoroutine;
         legacyCb = onFadeComplete;
         tokenCb = onTokenFinished;
         prevToken = isFadeInProgress ? activeFadeToken : 0;
 
         activeFade = null;
+        pendingDelayCoroutine = null;
+        activeFadeDuration = 0f;
         onFadeComplete = null;
         onTokenFinished = null;
         isFadeInProgress = false;
         activeFadeToken = 0;
+
+        if (delayToStop != null)
+            StopCoroutine(delayToStop);
 
         if (tweenToKill != null && tweenToKill.IsActive())
             tweenToKill.Kill(false);

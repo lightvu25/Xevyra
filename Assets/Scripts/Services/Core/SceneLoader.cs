@@ -645,7 +645,25 @@ public static class SceneLoader
 
         State = SceneTransitionState.Revealing;
         arrivedCb?.Invoke();
-        activeRevealToken = curtain.FadeIn(activeRevealDuration, OnRevealFinished);
+        activeRevealToken = curtain.FadeIn(activeRevealDuration, OnRevealFinished, waitFrames: 1);
+    }
+
+    public static bool OverridePendingRevealDuration(float duration)
+    {
+        if (State != SceneTransitionState.Revealing || activeRevealToken == 0 || duration <= 0f)
+            return false;
+
+        ScreenTransition curtain = ScreenTransition.Instance;
+        if (curtain == null)
+            return false;
+
+        if (curtain.TryOverridePendingDuration(activeRevealToken, duration))
+        {
+            activeRevealDuration = duration;
+            return true;
+        }
+
+        return false;
     }
 
     private static void OnRevealFinished(int token, ScreenTransition.FadeResult result)

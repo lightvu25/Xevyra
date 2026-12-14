@@ -770,7 +770,7 @@ public class LevelFlowController : MonoBehaviour
                 }
 
                 if (pendingCompletionReward != null && !pendingCompletionReward.IsEmpty)
-                    CoinUI.TryShowRewardPopup(pendingCompletionReward, alreadyGrantedBase: true);
+                    RewardUI.TryShowRewardPopup(pendingCompletionReward, alreadyGrantedBase: true);
             }
             else if (destination == MenuReturnDestination.Runner && UIManager.Instance.IsPanelRegistered(UIPanelType.Runner))
             {

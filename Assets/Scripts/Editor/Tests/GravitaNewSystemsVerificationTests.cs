@@ -15,7 +15,7 @@ using UnityEngine.UI;
 /// - Hazard death Idle freeze & Time Dilation
 /// - Achievement SkillUnlock rewards (3 starters -> 3 unlockables) & Choice A shard Coin discount
 /// - Modular non-consumable PowerUp cooldowns, auto-trigger (Coins + Stars, CrackedBlock), & color-cycling slot visuals
-/// - BlindBox multi-drop (3-4 items) & CoinUI multi-item summary
+/// - BlindBox multi-drop (3-4 items) & RewardUI multi-item summary
 /// - UI row pooling (MissionPanelUI, AchievementPanelUI, PowerupPanelUI)
 /// - Forward clock tamper guard (L4) & Save HMAC-SHA256 tamper recovery (L5)
 /// </summary>
@@ -295,14 +295,16 @@ public class GravitaNewSystemsVerificationTests : EconomyTestHarnessBase
         Assert.GreaterOrEqual(blindBox.LastRollResults.Count, 3);
         Assert.LessOrEqual(blindBox.LastRollResults.Count, 4);
 
-        // CoinUI simultaneous multi-item display (Coins + Gems + PowerUp all shown at once with numeric-only labels)
+        // RewardUI simultaneous multi-item display (Coins + Gems + PowerUp all shown at once with numeric-only labels)
         GameObject coinGo = CreateTestGameObject("CoinUI");
-        TMP_Text coinText = CreateTestText("CoinAmountText", coinGo.transform);
+        GameObject listGo = CreateTestGameObject("IconResult", coinGo.transform);
+        listGo.AddComponent<RectTransform>();
         GameObject collectBtnGo = CreateTestGameObject("CollectBtn", coinGo.transform);
         collectBtnGo.AddComponent<RectTransform>();
         Button collectBtn = collectBtnGo.AddComponent<Button>();
-        CoinUI coinUi = coinGo.AddComponent<CoinUI>();
-        SetPrivateField(coinUi, "coinsText", coinText);
+        RewardUI coinUi = coinGo.AddComponent<RewardUI>();
+        SetPrivateField(coinUi, "rewardListContainer", listGo.transform);
+        SetPrivateField(coinUi, "rewardItemPrefab", AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/UI/RewardItem.prefab"));
         SetPrivateField(coinUi, "collectButton", collectBtn);
 
         var multiBundle = new RewardBundle();

@@ -203,7 +203,7 @@ public class BlindBoxUI : MonoBehaviour, IUIPanel
         UIAudio.Play(UISoundType.BlindBoxOpen);
 
         bool shownPopup = bundle != null && !bundle.IsEmpty &&
-                          CoinUI.TryShowRewardPopup(bundle, alreadyGrantedBase: true, onClosedCallback: CloseBlindBoxAfterRewardPopup);
+                          RewardUI.TryShowRewardPopup(bundle, alreadyGrantedBase: true, onClosedCallback: CloseBlindBoxAfterRewardPopup);
 
         if (rewardText != null)
         {

@@ -49,6 +49,17 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
     [Header("Optional Animation")]
     [SerializeField] private UIPanelAnimator panelAnimator;
 
+    [Header("Scene Entry Fade-In (ScreenTransition)")]
+    [SerializeField] private bool playSceneEntryFadeIn = true;
+    [SerializeField, Min(0.05f)] private float sceneEntryFadeInDuration = 0.45f;
+    [SerializeField] private bool suppressPanelAnimatorOnSceneEntry = true;
+
+    /// <summary>
+    /// Allows EditMode contract tests to exercise MainMenuUI's scene-entry fade-in lifecycle
+    /// without altering normal EditMode UI tests that instantiate MainMenuUI directly.
+    /// </summary>
+    public static bool ForceSceneEntryFadeInInEditModeForTesting;
+
     private Tab currentTab = Tab.Map;
     private readonly Dictionary<Button, Vector2> defaultTabSizes = new Dictionary<Button, Vector2>();
     private bool buttonsBound;
@@ -57,13 +68,19 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
     private bool progressionSubscribed;
     private bool uiManagerSubscribed;
     private bool blindBoxSubscribed;
+    private bool ownsDirectEntryFadeIn;
 
     private UIPanelAnimator PanelAnimator => panelAnimator;
+    private bool ShouldRunSceneEntryFadeIn =>
+        playSceneEntryFadeIn && (Application.isPlaying || ForceSceneEntryFadeInInEditModeForTesting);
 
     private void Awake()
     {
         if (flowController == null)
             flowController = LevelFlowController.ResolveInstance();
+
+        SuppressLegacyPanelAnimatorIfNeeded();
+        PrepareSceneEntryFadeCover();
 
         BindButtons();
         SubscribeBlindBoxState();
@@ -84,6 +101,7 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
 
     private void OnEnable()
     {
+        SuppressLegacyPanelAnimatorIfNeeded();
         SubscribeBlindBoxState();
         UpdateSideButtonsVisibility();
     }
@@ -103,6 +121,14 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
 
     private void OnDestroy()
     {
+        if (ownsDirectEntryFadeIn)
+        {
+            ownsDirectEntryFadeIn = false;
+            ScreenTransition.SuppressNextAutoReveal = false;
+            if (SceneLoader.State == SceneTransitionState.Idle)
+                ScreenTransition.Instance?.InstantReveal();
+        }
+
         UnbindButtons();
 
         if (runnerUI != null)
@@ -189,8 +215,14 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
 
     public void Show()
     {
-        if (PanelAnimator != null) PanelAnimator.PlayIn();
-        else gameObject.SetActive(true);
+        SuppressLegacyPanelAnimatorIfNeeded();
+
+        if (suppressPanelAnimatorOnSceneEntry)
+            gameObject.SetActive(true);
+        else if (PanelAnimator != null)
+            PanelAnimator.PlayIn();
+        else
+            gameObject.SetActive(true);
 
         if (flowController == null || flowController.CurrentState == LevelState.Idle)
         {
@@ -258,7 +290,76 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
         RefreshHeader();
 
         if (showMenu)
+        {
             BootMetricsRecorder.RecordMilestoneOnce(BootMetricsRecorder.M3_MainMenuInteractive);
+            TriggerSceneEntryFadeInIfNeeded();
+        }
+    }
+
+    private void SuppressLegacyPanelAnimatorIfNeeded()
+    {
+        if (!suppressPanelAnimatorOnSceneEntry || panelAnimator == null)
+            return;
+
+        panelAnimator.SnapShown();
+        if (panelAnimator.enabled)
+            panelAnimator.enabled = false;
+
+        transform.localScale = Vector3.one;
+        CanvasGroup cg = GetComponent<CanvasGroup>();
+        if (cg != null)
+        {
+            cg.alpha = 1f;
+            cg.interactable = true;
+            cg.blocksRaycasts = true;
+        }
+    }
+
+    private void PrepareSceneEntryFadeCover()
+    {
+        if (!ShouldRunSceneEntryFadeIn)
+            return;
+
+        bool showMenu = flowController == null || flowController.CurrentState == LevelState.Idle;
+        if (!showMenu)
+            return;
+
+        ScreenTransition existing = ScreenTransition.Instance;
+        bool alreadyCovered = existing != null && existing.CurrentAlpha > 0.001f;
+        if (alreadyCovered)
+            return;
+
+        if (SceneLoader.State == SceneTransitionState.Idle)
+        {
+            ownsDirectEntryFadeIn = true;
+            ScreenTransition.SuppressNextAutoReveal = true;
+            ScreenTransition.GetOrCreate().InstantCover();
+        }
+        else if (SceneLoader.State == SceneTransitionState.LoadingDestination)
+        {
+            // Covers zero-fade arrivals (e.g. Loading -> MainMenu) so SceneLoader reveals smoothly.
+            ScreenTransition.GetOrCreate().InstantCover();
+        }
+    }
+
+    private void TriggerSceneEntryFadeInIfNeeded()
+    {
+        if (!ShouldRunSceneEntryFadeIn)
+            return;
+
+        if (SceneLoader.State == SceneTransitionState.Revealing)
+        {
+            ownsDirectEntryFadeIn = false;
+            SceneLoader.OverridePendingRevealDuration(sceneEntryFadeInDuration);
+            return;
+        }
+
+        if (ownsDirectEntryFadeIn)
+        {
+            ownsDirectEntryFadeIn = false;
+            ScreenTransition.SuppressNextAutoReveal = false;
+            ScreenTransition.GetOrCreate().FadeIn(sceneEntryFadeInDuration, waitFrames: 1);
+        }
     }
 
     public bool ConsumePendingMenuReturnIfAny()
@@ -290,7 +391,7 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
                 }
 
                 if (returnReq.PendingEventCompletionBonus != null && !returnReq.PendingEventCompletionBonus.IsEmpty)
-                    CoinUI.TryShowRewardPopup(returnReq.PendingEventCompletionBonus, alreadyGrantedBase: true);
+                    RewardUI.TryShowRewardPopup(returnReq.PendingEventCompletionBonus, alreadyGrantedBase: true);
                 break;
 
             default:
