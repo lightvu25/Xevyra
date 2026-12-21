@@ -127,6 +127,52 @@ public class ProductionReadinessTests : EconomyTestHarnessBase
     }
 
     [Test]
+    public void ShopUI_ItchApkMode_HidesEmptyCurrencyTab_AndDefaultsToFirstAvailableTab()
+    {
+        var shopDb = Track(ScriptableObject.CreateInstance<ShopDatabase>());
+        var iapOnlyCurrency = CreateShopItem("iap_gem_only", ShopCostType.RealMoney, ShopTabCategory.Currency, "gem_pack_tier_1");
+        var coinCosmetic = CreateShopItem("skin_cobalt", ShopCostType.Coins, ShopTabCategory.Cosmetic, string.Empty);
+        SetPrivateField(shopDb, "items", new List<ShopItemDefinition> { iapOnlyCurrency, coinCosmetic });
+
+        var cardPrefab = CreateShopCardPrefab();
+        var shopGo = Track(new GameObject("ShopUI_ItchTabs", typeof(RectTransform), typeof(ShopUI)));
+        var containerGo = Track(new GameObject("ItemsContainer", typeof(RectTransform)));
+        containerGo.transform.SetParent(shopGo.transform, false);
+
+        var currencyBtn = CreateButton("CurrencyTabBtn", shopGo.transform);
+        var cosmeticBtn = CreateButton("CosmeticTabBtn", shopGo.transform);
+
+        var shopUI = shopGo.GetComponent<ShopUI>();
+        SetPrivateField(shopUI, "shopDatabase", shopDb);
+        SetPrivateField(shopUI, "itemsContainer", containerGo.transform);
+        SetPrivateField(shopUI, "itemCardPrefab", cardPrefab);
+        SetPrivateField(shopUI, "categoryTabs", new List<ShopUI.ShopCategoryTabBinding>
+        {
+            new ShopUI.ShopCategoryTabBinding { category = ShopTabCategory.Currency, tabButton = currencyBtn },
+            new ShopUI.ShopCategoryTabBinding { category = ShopTabCategory.Cosmetic, tabButton = cosmeticBtn }
+        });
+
+        // In ITCH_APK_BUILD mode, Currency tab has 0 visible items -> auto-hide tab & open Cosmetic directly
+        BuildDistribution.OverrideIsItchApkForTesting = true;
+        shopUI.OpenShop();
+
+        Assert.IsFalse(currencyBtn.gameObject.activeSelf, "Empty IAP-only Currency tab must hide in ITCH_APK_BUILD mode.");
+        Assert.IsTrue(cosmeticBtn.gameObject.activeSelf, "Non-empty Cosmetic tab must stay visible in ITCH_APK_BUILD mode.");
+        Assert.AreEqual(ShopTabCategory.Cosmetic, shopUI.ActiveCategory, "Opening Shop in ITCH_APK_BUILD must auto-select the first available non-empty tab.");
+        Assert.AreEqual(1, shopUI.SpawnedWidgets.Count);
+        Assert.AreEqual("skin_cobalt", shopUI.SpawnedWidgets[0].Item.ItemId);
+
+        // In Google Play mode, Currency tab returns and becomes the default initial tab
+        BuildDistribution.OverrideIsItchApkForTesting = false;
+        shopUI.OpenShop();
+
+        Assert.IsTrue(currencyBtn.gameObject.activeSelf, "Currency tab must stay visible in Google Play mode.");
+        Assert.AreEqual(ShopTabCategory.Currency, shopUI.ActiveCategory);
+        Assert.AreEqual(1, shopUI.SpawnedWidgets.Count);
+        Assert.AreEqual("iap_gem_only", shopUI.SpawnedWidgets[0].Item.ItemId);
+    }
+
+    [Test]
     public void SettingUI_ComplianceControls_WorkInGooglePlayMode_AndHideStoreControlsInItchMode()
     {
         BuildDistribution.OverrideIsItchApkForTesting = false;

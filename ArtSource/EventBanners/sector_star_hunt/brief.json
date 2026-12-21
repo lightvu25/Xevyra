@@ -1,0 +1,25 @@
+{
+  "description": "SECTOR STAR HUNT lineless event banner: deep cosmic teal sector space with cracked bulkheads background (180x100) and radiant golden faceted Star Relic with orbiting cracked shards subject (100x100), 7 colors, no outline",
+  "guidance": {
+    "camera_view": "front",
+    "direction": "south",
+    "outline": "lineless",
+    "detail": "high"
+  },
+  "init_image": "none",
+  "general": {
+    "output": "new_file",
+    "remove_background": "no",
+    "size": "180x100",
+    "palette": "#08131d,#132a3a,#24485c,#467b8f,#b86416,#f7cb2d,#fffce0",
+    "ppu": 100
+  },
+  "animation": {
+    "type": "idle",
+    "style": "limited",
+    "playback": "loop",
+    "frames": 7,
+    "fps": 8,
+    "inbetweens": 0
+  }
+}

@@ -24,17 +24,31 @@ public class UISpriteLoopAnimator : MonoBehaviour
     [SerializeField] private bool resetOnEnable = true;
     [Tooltip("Keep animating smoothly when Time.timeScale == 0 (e.g., Pause or UI overlays).")]
     [SerializeField] private bool useUnscaledTime = true;
+    [Tooltip("Automatically resize the target Image to each sprite's native size.")]
+    [SerializeField] private bool setNativeSize = false;
 
     private readonly List<Sprite> activeFrames = new List<Sprite>();
     private int currentFrameIndex;
     private float elapsedSeconds;
     private bool isPlaying;
+    private bool hasAppliedNativeSize;
+    private Vector2 lastNativeRectSize;
+    private float lastNativePpu;
 
     public Image TargetImage => targetImage != null ? targetImage : (targetImage = GetComponent<Image>());
     public IReadOnlyList<Sprite> Frames => activeFrames;
     public int FrameCount => activeFrames.Count;
     public int CurrentFrameIndex => currentFrameIndex;
     public bool IsPlaying => isPlaying;
+    public bool SetNativeSizeOnApply
+    {
+        get => setNativeSize;
+        set
+        {
+            setNativeSize = value;
+            hasAppliedNativeSize = false;
+        }
+    }
     public float FramesPerSecond
     {
         get => framesPerSecond;
@@ -79,7 +93,8 @@ public class UISpriteLoopAnimator : MonoBehaviour
         Image image,
         IReadOnlyList<Sprite> frameList,
         Sprite staticFallback,
-        float fps = 8f)
+        float fps = 8f,
+        bool useNativeSize = false)
     {
         if (image == null)
             return;
@@ -91,6 +106,7 @@ public class UISpriteLoopAnimator : MonoBehaviour
                 animator = image.gameObject.AddComponent<UISpriteLoopAnimator>();
 
             image.color = Color.white;
+            animator.SetNativeSizeOnApply = useNativeSize;
             animator.SetFrames(frameList, fps, playImmediately: true);
             return;
         }
@@ -101,7 +117,10 @@ public class UISpriteLoopAnimator : MonoBehaviour
         Sprite resolved = staticFallback != null ? staticFallback : firstValid;
         if (resolved != null)
         {
-            image.sprite = resolved;
+            if (useNativeSize)
+                image.SetSpriteNative(resolved);
+            else
+                image.sprite = resolved;
             image.color = Color.white;
         }
     }
@@ -114,6 +133,7 @@ public class UISpriteLoopAnimator : MonoBehaviour
         bool sameSequence = IsSameValidSequence(newFrames);
         if (!sameSequence)
         {
+            hasAppliedNativeSize = false;
             RebuildActiveFrames(newFrames);
             frames.Clear();
             for (int i = 0; i < activeFrames.Count; i++)
@@ -143,6 +163,7 @@ public class UISpriteLoopAnimator : MonoBehaviour
         isPlaying = false;
         elapsedSeconds = 0f;
         currentFrameIndex = 0;
+        hasAppliedNativeSize = false;
         activeFrames.Clear();
         frames.Clear();
     }
@@ -207,6 +228,30 @@ public class UISpriteLoopAnimator : MonoBehaviour
             return;
 
         Sprite next = activeFrames[currentFrameIndex];
+        if (next == null)
+            return;
+
+        if (setNativeSize)
+        {
+            Vector2 rectSize = next.rect.size;
+            bool sizeChanged = !hasAppliedNativeSize
+                || rectSize != lastNativeRectSize
+                || !Mathf.Approximately(next.pixelsPerUnit, lastNativePpu);
+
+            if (sizeChanged)
+            {
+                img.SetSpriteNative(next);
+                hasAppliedNativeSize = true;
+                lastNativeRectSize = rectSize;
+                lastNativePpu = next.pixelsPerUnit;
+            }
+            else if (img.sprite != next)
+            {
+                img.sprite = next;
+            }
+            return;
+        }
+
         if (img.sprite != next)
             img.sprite = next;
     }

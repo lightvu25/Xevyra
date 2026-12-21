@@ -1,6 +1,27 @@
+# ==============================================================================
+# Secrets, Signing & Firebase Credentials (NEVER commit)
+# ==============================================================================
 google-services.json
+google-services.json.meta
+google-services-desktop.json
+google-services-desktop.json.meta
+GoogleService-Info.plist
+GoogleService-Info.plist.meta
+**/res/values/google-services.xml
+**/res/values/google-services.xml.meta
 user.keystore
+*.keystore
+*.jks
+*.pem
+*.p12
+*.p8
+.env
+.env.*
+local.properties
 
+# ==============================================================================
+# Unity Generated Folders & Caches
+# ==============================================================================
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
@@ -13,27 +34,56 @@ user.keystore
 /[Rr]ecordings/
 /[Ll]ocal[Ff]iles/
 /[Uu]nused[Cc]ode/
+/[Cc]ode[Cc]overage/
+/[Tt]est[Rr]esults/
 .utmp/
-pixelsmith-1.4.0/
+ExportedObj/
 
+# Unity crash recovery & test runner temporary scenes
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+InitTestScene*.unity
+InitTestScene*.unity.meta
+
+# Unity crash reports & logs
 sysinfo.txt
 mono_crash.*
 *.crash
+*.log
 crashlytics-build.properties
 
-# Asset Store / third-party tooling
-/[Aa]ssets/Plugins/Editor/JetBrains*
-/Assets/ThirdParty/
-
-# Addressables generated content
+# Unity Addressables generated content
 /[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 /[Aa]ssets/[Ss]treaming[Aa]ssets/aa.meta
 /[Aa]ssets/[Ss]treaming[Aa]ssets/aa/*
 
-# Code coverage / test results
-/[Cc]ode[Cc]overage/
-/[Tt]est[Rr]esults/
+# ==============================================================================
+# Third-Party SDKs, Heavy Installers & Local Generated Assets
+# ==============================================================================
+/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/Editor Default Resources/
+/[Aa]ssets/Editor Default Resources.meta
+/[Aa]ssets/ExternalDependencyManager/
+/[Aa]ssets/ExternalDependencyManager.meta
+/[Aa]ssets/Firebase/
+/[Aa]ssets/Firebase.meta
+/[Aa]ssets/GeneratedLocalRepo/
+/[Aa]ssets/GeneratedLocalRepo.meta
+/[Aa]ssets/GoogleMobileAds/
+/[Aa]ssets/GoogleMobileAds.meta
+/[Aa]ssets/Plugins/
+/[Aa]ssets/Plugins/Editor/JetBrains*
+/[Aa]ssets/StreamingAssets/
+/[Aa]ssets/StreamingAssets.meta
+/[Aa]ssets/ThirdParty/firebase_unity_sdk/
+/[Aa]ssets/ThirdParty/firebase_unity_sdk.meta
 
+# Local/editor-only package caches
+/Packages/Coplay/
+
+# ==============================================================================
+# IDE, Solution & Project Files
+# ==============================================================================
 .vs/
 .idea/
 .vscode/
@@ -41,9 +91,11 @@ crashlytics-build.properties
 .consulo/
 .vsconfig
 *.csproj
+*.csproj.user
 *.unityproj
 *.sln
 *.slnx
+*.slnx.user
 *.suo
 *.tmp
 *.tmp_trim
@@ -57,55 +109,59 @@ crashlytics-build.properties
 *.opendb
 *.VC.db
 *.sln.DotSettings.user
-*.json
-!Packages/manifest.json
-!Packages/packages-lock.json
-*.log
+UpgradeLog*.XML
 
-# Unity3D generated meta files
+# Unity generated meta files for debug symbols
 *.pidb.meta
 *.pdb.meta
 *.mdb.meta
 
-# Agent / AI tooling
+# ==============================================================================
+# AI / Agent Tooling, Scratch Scripts & Local Outputs
+# ==============================================================================
 .agents/
 .opencode/
 .ai/
 .claude/
 .arena/
-AssetSmith/
-AgentScripts/
+/AgentScripts/
+/[Aa]ssets/Scripts/Editor/AgentScripts/
+/[Aa]ssets/Scripts/Editor/AgentScripts.meta
+/AssetSmith/
+/pixelsmith-1.4.0/
 graphify-out/
 **/graphify-out/
+/opencode.json
+/code_refs.json
+/guid_refs.json
+/compile_audit.log
+/docs/
 
-docs/
-Assets/Editor Default Resources
-Assets/ExternalDependencyManager
-Assets/GeneratedLocalRepo
-Assets/GoogleMobileAds
-Assets/Firebase
-Assets/Plugins
-Assets/StreamingAssets
-Assets/ThirdParty
-Assets/Scripts/Firebase
-Packages/Coplay/
-# OS noise
-.DS_Store
-Thumbs.db
-desktop.ini
+# Python bytecode cache
+__pycache__/
+*.py[cod]
 
+# ==============================================================================
+# Build Artifacts & Packages
+# ==============================================================================
 *.apk
+*.apk.meta
 *.aab
+*.aab.meta
 *.unitypackage
+*.unitypackage.meta
 *.app
 *.ipa
-ExportedObj/
 
-# Gradle / Android Studio exported projects
+# Gradle / Android Studio
 .gradle/
-local.properties
 
-*.keystore
-*.jks
-*.pem
-*.p12
+# ==============================================================================
+# OS Noise
+# ==============================================================================
+.DS_Store
+.DS_Store.meta
+Thumbs.db
+Thumbs.db.meta
+desktop.ini
+desktop.ini.meta

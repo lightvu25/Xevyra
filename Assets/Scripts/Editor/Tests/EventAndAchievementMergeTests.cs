@@ -1359,6 +1359,7 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
             SetPrivateField(staticDef, "bannerBackgroundSprite", staticBg);
 
             EventBannerCardWidget card = CreateBannerTemplate("AnimatedEventCard", null);
+            card.IconImage.rectTransform.sizeDelta = new Vector2(12f, 34f);
             card.gameObject.SetActive(true);
             card.Setup(animatedDef, null);
 
@@ -1368,6 +1369,9 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
             Assert.IsNotNull(iconAnim, "IconImage should auto-bind UISpriteLoopAnimator when 2+ frames exist.");
             Assert.IsTrue(bgAnim.IsPlaying);
             Assert.IsTrue(iconAnim.IsPlaying);
+            Assert.IsTrue(iconAnim.SetNativeSizeOnApply, "Banner icon should default to native size.");
+            Assert.AreEqual(new Vector2(4f, 4f), card.IconImage.rectTransform.sizeDelta,
+                "Banner icon should automatically resize to native sprite dimensions.");
             Assert.AreSame(bgFrames[0], card.BackgroundImage.sprite);
             Assert.AreSame(iconFrames[0], card.IconImage.sprite);
 
@@ -1396,6 +1400,66 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
                 if (iconFrames[i] != null) UnityEngine.Object.DestroyImmediate(iconFrames[i]);
             UnityEngine.Object.DestroyImmediate(tex);
         }
+    }
+
+    [Test]
+    public void EventCardHeroTransition_PrefersHeroTransitionFrameImageOverBackground()
+    {
+        GameObject rootCanvasGo = CreateTestGameObject("HeroFrameCanvas");
+        RectTransform rootRect = rootCanvasGo.AddComponent<RectTransform>();
+        rootRect.sizeDelta = new Vector2(1080f, 1920f);
+        rootCanvasGo.AddComponent<Canvas>();
+
+        GameObject panelGo = CreateTestGameObject("EventPanel", rootRect);
+        panelGo.AddComponent<RectTransform>();
+        EventPanelUI panel = panelGo.AddComponent<EventPanelUI>();
+
+        GameObject popupGo = CreateTestGameObject("EventDetailPopup", rootRect);
+        RectTransform popupRect = popupGo.AddComponent<RectTransform>();
+        popupRect.sizeDelta = new Vector2(1080f, 1920f);
+        EventDetailPopupUI popup = popupGo.AddComponent<EventDetailPopupUI>();
+        popupGo.SetActive(false);
+
+        GameObject cardGo = CreateTestGameObject("EventRow", panelGo.transform);
+        RectTransform cardRect = cardGo.AddComponent<RectTransform>();
+        cardRect.sizeDelta = new Vector2(1080f, 400f);
+
+        GameObject bgMaskGo = CreateTestGameObject("BackgroundMask", cardGo.transform);
+        RectTransform bgMaskRect = bgMaskGo.AddComponent<RectTransform>();
+        GameObject bgGo = CreateTestGameObject("Background", bgMaskGo.transform);
+        bgGo.AddComponent<RectTransform>();
+        Image bgImg = bgGo.AddComponent<Image>();
+
+        GameObject frameGo = CreateTestGameObject("FrameBackground", cardGo.transform);
+        RectTransform frameRect = frameGo.AddComponent<RectTransform>();
+        Image frameImg = frameGo.AddComponent<Image>();
+
+        EventBannerCardWidget card = cardGo.AddComponent<EventBannerCardWidget>();
+        SetPrivateField(card, "backgroundImage", bgImg);
+        SetPrivateField(card, "heroTransitionFrameImage", frameImg);
+
+        var nonHeroChildren = new List<RectTransform>();
+        card.CollectNonBackgroundVisualChildren(nonHeroChildren);
+        Assert.Contains(bgMaskRect, nonHeroChildren, "BackgroundMask should fade with card content when FrameBackground expands.");
+        Assert.IsFalse(nonHeroChildren.Contains(frameRect), "FrameBackground should be excluded because it is the expanding hero element.");
+
+        var transition = new EventCardHeroTransition();
+        bool completed = false;
+        transition.BeginExpand(
+            panel,
+            panelGo.transform,
+            new[] { card },
+            card,
+            popup,
+            EventCardHeroTransition.Settings.Default,
+            () => completed = true);
+
+        Assert.IsTrue(completed);
+        Assert.AreSame(frameRect, transition.ActiveMovingRect, "Hero transition should expand FrameBackground instead of Background.");
+        Assert.AreSame(bgMaskRect, bgImg.transform.parent, "Background should stay inside BackgroundMask.");
+
+        transition.ForceResetImmediate();
+        Assert.AreSame(cardRect, frameRect.parent, "FrameBackground should restore cleanly under EventRow.");
     }
 
     // ─────────────────────────────────────────────────────────────

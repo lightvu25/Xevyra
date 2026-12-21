@@ -1,0 +1,78 @@
+{
+  "frames": {
+    "gravity_tower_bg_000": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 180,
+        "h": 100
+      },
+      "duration": 130
+    },
+    "gravity_tower_bg_001": {
+      "frame": {
+        "x": 180,
+        "y": 0,
+        "w": 180,
+        "h": 100
+      },
+      "duration": 130
+    },
+    "gravity_tower_bg_002": {
+      "frame": {
+        "x": 360,
+        "y": 0,
+        "w": 180,
+        "h": 100
+      },
+      "duration": 130
+    },
+    "gravity_tower_bg_003": {
+      "frame": {
+        "x": 0,
+        "y": 100,
+        "w": 180,
+        "h": 100
+      },
+      "duration": 130
+    },
+    "gravity_tower_bg_004": {
+      "frame": {
+        "x": 180,
+        "y": 100,
+        "w": 180,
+        "h": 100
+      },
+      "duration": 130
+    },
+    "gravity_tower_bg_005": {
+      "frame": {
+        "x": 360,
+        "y": 100,
+        "w": 180,
+        "h": 100
+      },
+      "duration": 130
+    },
+    "gravity_tower_bg_006": {
+      "frame": {
+        "x": 0,
+        "y": 200,
+        "w": 180,
+        "h": 100
+      },
+      "duration": 130
+    }
+  },
+  "meta": {
+    "app": "pixelsmith",
+    "image": "gravity_tower_bg_sheet.png",
+    "size": {
+      "w": 540,
+      "h": 300
+    },
+    "frame_count": 7,
+    "loop": true,
+    "direction": "forward"
+  }
+}

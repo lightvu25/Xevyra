@@ -1,0 +1,25 @@
+{
+  "description": "NEON MAZE RUSH lineless event banner: stitched indigo-violet cyber maze corridor background (180x100) and charged electric-cyan Ex01 Speed-Dash Core Orb subject (100x100), 7 colors, no outline",
+  "guidance": {
+    "camera_view": "front",
+    "direction": "south",
+    "outline": "lineless",
+    "detail": "high"
+  },
+  "init_image": "none",
+  "general": {
+    "output": "new_file",
+    "remove_background": "no",
+    "size": "180x100",
+    "palette": "#0d091c,#1e153d,#352366,#6b398f,#147a96,#45e6f0,#eaffff",
+    "ppu": 100
+  },
+  "animation": {
+    "type": "idle",
+    "style": "limited",
+    "playback": "loop",
+    "frames": 7,
+    "fps": 8,
+    "inbetweens": 0
+  }
+}

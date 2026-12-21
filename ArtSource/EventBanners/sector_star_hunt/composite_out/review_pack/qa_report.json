@@ -1,0 +1,1797 @@
+{
+  "schema": "pixelsmith-qa-report/1",
+  "subject": "sector_star_hunt_composite",
+  "tier1_invariants": {
+    "state": "PASS",
+    "count": 0
+  },
+  "tier2_contracts": {
+    "state": "PASS",
+    "count": 0,
+    "indeterminate_count": 0
+  },
+  "tier3_heuristics": {
+    "state": "WARNING",
+    "count": 15,
+    "indeterminate_count": 0
+  },
+  "tier4_artistic": {
+    "state": "PENDING_HUMAN_REVIEW",
+    "code": "pending-human-review",
+    "message": "Automated scene QA enforces deterministic contracts and detects visual anomalies across QA-1..QA-7; AI semantic review and human artistic acceptance are required for Tier-4 sign-off."
+  },
+  "indeterminate_checks": [],
+  "overridden_checks": [],
+  "findings": [
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'background': 55 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "background",
+      "coords": [
+        [
+          14,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          178,
+          18
+        ],
+        [
+          177,
+          20
+        ],
+        [
+          6,
+          21
+        ],
+        [
+          176,
+          21
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          175,
+          22
+        ],
+        [
+          8,
+          23
+        ],
+        [
+          174,
+          23
+        ],
+        [
+          173,
+          24
+        ],
+        [
+          172,
+          25
+        ],
+        [
+          171,
+          27
+        ]
+      ],
+      "count": 55,
+      "bbox": [
+        0,
+        12,
+        180,
+        78
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 55,
+        "opaque_px": 18000,
+        "ratio": 0.0031,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          0
+        ]
+      },
+      "frame": 0,
+      "frames": [
+        0
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "uneven-detail-distribution",
+      "qa_stage": "QA-4",
+      "enforcement_class": "detect",
+      "disposition": "review_required",
+      "severity": "low",
+      "confidence": "low",
+      "category": "spatial_coherence",
+      "detection_method": "regional_edge_density_variance",
+      "message": "layer 'background': stark detail-density contrast within same plane (101 flat vs 3 dense 8x8 cells; max adjacent jump=0.45).",
+      "recommended_action": "Visually confirm whether the low-detail region is intentional negative space or an underdeveloped area needing terrain/form detail.",
+      "layer": "background",
+      "bbox": [
+        0,
+        0,
+        176,
+        96
+      ],
+      "evidence": {
+        "cell_px": 8,
+        "evaluated_cells": 264,
+        "flat_cells": 101,
+        "dense_cells": 3,
+        "max_adjacent_jump": 0.446,
+        "flat_region_bbox": [
+          0,
+          0,
+          176,
+          96
+        ],
+        "dense_region_bbox": [
+          32,
+          24,
+          120,
+          64
+        ],
+        "frames_detected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "correspondence": "contiguous_mask_overlap",
+        "frame_coords_changed": false
+      },
+      "frame": 0,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'subject': 22 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "subject",
+      "coords": [
+        [
+          58,
+          23
+        ],
+        [
+          88,
+          23
+        ],
+        [
+          60,
+          25
+        ],
+        [
+          62,
+          25
+        ],
+        [
+          64,
+          26
+        ],
+        [
+          116,
+          26
+        ],
+        [
+          118,
+          26
+        ],
+        [
+          114,
+          27
+        ],
+        [
+          119,
+          28
+        ],
+        [
+          81,
+          36
+        ],
+        [
+          82,
+          36
+        ],
+        [
+          81,
+          38
+        ],
+        [
+          80,
+          40
+        ],
+        [
+          78,
+          41
+        ],
+        [
+          101,
+          41
+        ],
+        [
+          76,
+          42
+        ]
+      ],
+      "count": 22,
+      "bbox": [
+        58,
+        23,
+        63,
+        50
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 22,
+        "opaque_px": 1736,
+        "ratio": 0.0127,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          0
+        ]
+      },
+      "frame": 0,
+      "frames": [
+        0
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'background': 54 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "background",
+      "coords": [
+        [
+          14,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          178,
+          18
+        ],
+        [
+          177,
+          20
+        ],
+        [
+          6,
+          21
+        ],
+        [
+          176,
+          21
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          175,
+          22
+        ],
+        [
+          8,
+          23
+        ],
+        [
+          174,
+          23
+        ],
+        [
+          173,
+          24
+        ],
+        [
+          172,
+          25
+        ],
+        [
+          30,
+          27
+        ]
+      ],
+      "count": 54,
+      "bbox": [
+        0,
+        12,
+        180,
+        78
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 54,
+        "opaque_px": 18000,
+        "ratio": 0.003,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          1
+        ]
+      },
+      "frame": 1,
+      "frames": [
+        1
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'subject': 32 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "subject",
+      "coords": [
+        [
+          88,
+          21
+        ],
+        [
+          87,
+          23
+        ],
+        [
+          116,
+          24
+        ],
+        [
+          118,
+          24
+        ],
+        [
+          57,
+          25
+        ],
+        [
+          114,
+          25
+        ],
+        [
+          86,
+          26
+        ],
+        [
+          119,
+          26
+        ],
+        [
+          59,
+          27
+        ],
+        [
+          61,
+          27
+        ],
+        [
+          63,
+          28
+        ],
+        [
+          85,
+          28
+        ],
+        [
+          84,
+          30
+        ],
+        [
+          83,
+          33
+        ],
+        [
+          82,
+          35
+        ],
+        [
+          81,
+          37
+        ]
+      ],
+      "count": 32,
+      "bbox": [
+        57,
+        21,
+        64,
+        52
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 32,
+        "opaque_px": 1800,
+        "ratio": 0.0178,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          1
+        ]
+      },
+      "frame": 1,
+      "frames": [
+        1
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'background': 54 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "background",
+      "coords": [
+        [
+          14,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          178,
+          18
+        ],
+        [
+          177,
+          20
+        ],
+        [
+          6,
+          21
+        ],
+        [
+          176,
+          21
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          175,
+          22
+        ],
+        [
+          8,
+          23
+        ],
+        [
+          174,
+          23
+        ],
+        [
+          173,
+          24
+        ],
+        [
+          172,
+          25
+        ],
+        [
+          30,
+          27
+        ]
+      ],
+      "count": 54,
+      "bbox": [
+        0,
+        12,
+        180,
+        78
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 54,
+        "opaque_px": 18000,
+        "ratio": 0.003,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          2
+        ]
+      },
+      "frame": 2,
+      "frames": [
+        2
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'subject': 32 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "subject",
+      "coords": [
+        [
+          88,
+          19
+        ],
+        [
+          87,
+          22
+        ],
+        [
+          116,
+          22
+        ],
+        [
+          118,
+          22
+        ],
+        [
+          114,
+          23
+        ],
+        [
+          56,
+          24
+        ],
+        [
+          86,
+          24
+        ],
+        [
+          119,
+          24
+        ],
+        [
+          58,
+          26
+        ],
+        [
+          60,
+          26
+        ],
+        [
+          62,
+          27
+        ],
+        [
+          85,
+          27
+        ],
+        [
+          84,
+          29
+        ],
+        [
+          83,
+          31
+        ],
+        [
+          82,
+          34
+        ],
+        [
+          81,
+          36
+        ]
+      ],
+      "count": 32,
+      "bbox": [
+        56,
+        19,
+        65,
+        54
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 32,
+        "opaque_px": 1840,
+        "ratio": 0.0174,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          2
+        ]
+      },
+      "frame": 2,
+      "frames": [
+        2
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'background': 55 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "background",
+      "coords": [
+        [
+          14,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          178,
+          18
+        ],
+        [
+          177,
+          20
+        ],
+        [
+          6,
+          21
+        ],
+        [
+          176,
+          21
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          175,
+          22
+        ],
+        [
+          8,
+          23
+        ],
+        [
+          174,
+          23
+        ],
+        [
+          173,
+          24
+        ],
+        [
+          172,
+          25
+        ],
+        [
+          171,
+          27
+        ]
+      ],
+      "count": 55,
+      "bbox": [
+        0,
+        12,
+        180,
+        78
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 55,
+        "opaque_px": 18000,
+        "ratio": 0.0031,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          3
+        ]
+      },
+      "frame": 3,
+      "frames": [
+        3
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'subject': 31 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "subject",
+      "coords": [
+        [
+          117,
+          20
+        ],
+        [
+          119,
+          20
+        ],
+        [
+          88,
+          21
+        ],
+        [
+          115,
+          21
+        ],
+        [
+          55,
+          22
+        ],
+        [
+          120,
+          22
+        ],
+        [
+          87,
+          23
+        ],
+        [
+          57,
+          24
+        ],
+        [
+          59,
+          24
+        ],
+        [
+          61,
+          25
+        ],
+        [
+          86,
+          26
+        ],
+        [
+          85,
+          28
+        ],
+        [
+          84,
+          30
+        ],
+        [
+          83,
+          33
+        ],
+        [
+          82,
+          35
+        ],
+        [
+          81,
+          37
+        ]
+      ],
+      "count": 31,
+      "bbox": [
+        55,
+        20,
+        67,
+        54
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 31,
+        "opaque_px": 1791,
+        "ratio": 0.0173,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          3
+        ]
+      },
+      "frame": 3,
+      "frames": [
+        3
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'background': 56 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "background",
+      "coords": [
+        [
+          15,
+          5
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          178,
+          18
+        ],
+        [
+          177,
+          20
+        ],
+        [
+          6,
+          21
+        ],
+        [
+          176,
+          21
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          175,
+          22
+        ],
+        [
+          8,
+          23
+        ],
+        [
+          174,
+          23
+        ],
+        [
+          173,
+          24
+        ],
+        [
+          172,
+          25
+        ]
+      ],
+      "count": 56,
+      "bbox": [
+        0,
+        5,
+        180,
+        85
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 56,
+        "opaque_px": 18000,
+        "ratio": 0.0031,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          4
+        ]
+      },
+      "frame": 4,
+      "frames": [
+        4
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'subject': 29 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "subject",
+      "coords": [
+        [
+          55,
+          21
+        ],
+        [
+          118,
+          22
+        ],
+        [
+          120,
+          22
+        ],
+        [
+          57,
+          23
+        ],
+        [
+          59,
+          23
+        ],
+        [
+          88,
+          23
+        ],
+        [
+          116,
+          23
+        ],
+        [
+          61,
+          24
+        ],
+        [
+          121,
+          24
+        ],
+        [
+          87,
+          25
+        ],
+        [
+          86,
+          27
+        ],
+        [
+          85,
+          30
+        ],
+        [
+          84,
+          32
+        ],
+        [
+          83,
+          34
+        ],
+        [
+          82,
+          36
+        ],
+        [
+          81,
+          38
+        ]
+      ],
+      "count": 29,
+      "bbox": [
+        55,
+        21,
+        68,
+        55
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 29,
+        "opaque_px": 1728,
+        "ratio": 0.0168,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          4
+        ]
+      },
+      "frame": 4,
+      "frames": [
+        4
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'background': 54 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "background",
+      "coords": [
+        [
+          14,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          178,
+          18
+        ],
+        [
+          177,
+          20
+        ],
+        [
+          6,
+          21
+        ],
+        [
+          176,
+          21
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          175,
+          22
+        ],
+        [
+          8,
+          23
+        ],
+        [
+          174,
+          23
+        ],
+        [
+          173,
+          24
+        ],
+        [
+          172,
+          25
+        ],
+        [
+          171,
+          27
+        ]
+      ],
+      "count": 54,
+      "bbox": [
+        0,
+        12,
+        180,
+        78
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 54,
+        "opaque_px": 18000,
+        "ratio": 0.003,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          5
+        ]
+      },
+      "frame": 5,
+      "frames": [
+        5
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'subject': 30 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "subject",
+      "coords": [
+        [
+          56,
+          21
+        ],
+        [
+          58,
+          23
+        ],
+        [
+          60,
+          23
+        ],
+        [
+          62,
+          24
+        ],
+        [
+          88,
+          24
+        ],
+        [
+          118,
+          25
+        ],
+        [
+          120,
+          25
+        ],
+        [
+          87,
+          26
+        ],
+        [
+          116,
+          26
+        ],
+        [
+          121,
+          27
+        ],
+        [
+          86,
+          28
+        ],
+        [
+          85,
+          31
+        ],
+        [
+          84,
+          33
+        ],
+        [
+          83,
+          35
+        ],
+        [
+          82,
+          37
+        ],
+        [
+          81,
+          39
+        ]
+      ],
+      "count": 30,
+      "bbox": [
+        56,
+        21,
+        67,
+        55
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 30,
+        "opaque_px": 1727,
+        "ratio": 0.0174,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          5
+        ]
+      },
+      "frame": 5,
+      "frames": [
+        5
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'background': 56 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "background",
+      "coords": [
+        [
+          14,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          178,
+          18
+        ],
+        [
+          177,
+          20
+        ],
+        [
+          6,
+          21
+        ],
+        [
+          176,
+          21
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          175,
+          22
+        ],
+        [
+          8,
+          23
+        ],
+        [
+          174,
+          23
+        ],
+        [
+          173,
+          24
+        ],
+        [
+          172,
+          25
+        ],
+        [
+          171,
+          27
+        ]
+      ],
+      "count": 56,
+      "bbox": [
+        0,
+        12,
+        180,
+        78
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 56,
+        "opaque_px": 18000,
+        "ratio": 0.0031,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          6
+        ]
+      },
+      "frame": 6,
+      "frames": [
+        6
+      ]
+    },
+    {
+      "level": "warn",
+      "tier": "tier3_heuristics",
+      "code": "excessive-checkerboard",
+      "qa_stage": "QA-3",
+      "enforcement_class": "detect",
+      "disposition": "suspected_defect",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "texture_dithering",
+      "detection_method": "2x2_checkerboard_density",
+      "message": "layer 'subject': 31 2x2 checkerboard tiles detected (no_dither_layers / material forbids dithering).",
+      "recommended_action": "Replace unintended checkerboard fill with form-following pixel clusters, or declare intentional dithering via layer dither / visual_plan.pixel_grammar.dither_layers.",
+      "layer": "subject",
+      "coords": [
+        [
+          57,
+          22
+        ],
+        [
+          88,
+          22
+        ],
+        [
+          59,
+          24
+        ],
+        [
+          61,
+          24
+        ],
+        [
+          87,
+          24
+        ],
+        [
+          63,
+          25
+        ],
+        [
+          86,
+          27
+        ],
+        [
+          118,
+          27
+        ],
+        [
+          120,
+          27
+        ],
+        [
+          116,
+          28
+        ],
+        [
+          85,
+          29
+        ],
+        [
+          121,
+          29
+        ],
+        [
+          84,
+          31
+        ],
+        [
+          83,
+          34
+        ],
+        [
+          82,
+          36
+        ],
+        [
+          81,
+          38
+        ]
+      ],
+      "count": 31,
+      "bbox": [
+        57,
+        22,
+        66,
+        54
+      ],
+      "evidence": {
+        "checker_2x2_tiles": 31,
+        "opaque_px": 1800,
+        "ratio": 0.0172,
+        "policy": "none",
+        "reason": "no_dither_layers / material forbids dithering",
+        "frames_detected": [
+          6
+        ]
+      },
+      "frame": 6,
+      "frames": [
+        6
+      ]
+    }
+  ],
+  "metrics": {
+    "frames": 7,
+    "asset_kind": "animated",
+    "static_qa": {
+      "layers_inspected": 2,
+      "layer_metrics": {
+        "background": {
+          "kind": "sprite",
+          "opaque_px": 18000,
+          "orphans_8": 10,
+          "interior_orphans_8": 10,
+          "checker_2x2": 55
+        },
+        "subject": {
+          "kind": "sprite",
+          "opaque_px": 1736,
+          "orphans_8": 8,
+          "interior_orphans_8": 1,
+          "checker_2x2": 22
+        }
+      },
+      "static_findings": 15
+    },
+    "frame_coverage": {
+      "strategy": "adaptive_exhaustive",
+      "detector_version": "scene-qa-v3",
+      "total_frames": 7,
+      "frames_inspected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "distinct_composite_states": 7,
+      "composite_cache_hits": 0,
+      "composite_cache_misses": 7,
+      "composite_delta_rescans": 6,
+      "composite_full_scans": 1,
+      "layer_qa_cache_hits": 0,
+      "layer_qa_cache_misses": 14,
+      "hole_occlusion_cache_hits": 0,
+      "hole_occlusion_cache_misses": 0,
+      "region_mat_cache_hits": 0,
+      "region_mat_cache_misses": 0,
+      "attach_cache_hits": 0,
+      "attach_cache_misses": 0,
+      "layers": {
+        "background": {
+          "distinct_states": 7,
+          "cache_hits": 0,
+          "cache_misses": 7,
+          "hole_cache_hits": 6,
+          "hole_cache_misses": 1,
+          "island_cache_hits": 6,
+          "island_cache_misses": 1,
+          "is_static_content": false,
+          "delta_rescans": 6,
+          "full_scans": 1
+        },
+        "subject": {
+          "distinct_states": 7,
+          "cache_hits": 0,
+          "cache_misses": 7,
+          "hole_cache_hits": 0,
+          "hole_cache_misses": 7,
+          "island_cache_hits": 0,
+          "island_cache_misses": 7,
+          "is_static_content": false,
+          "delta_rescans": 6,
+          "full_scans": 1
+        }
+      }
+    },
+    "seam": {
+      "composite_avg_step": 3.0409,
+      "composite_seam": 1.7121
+    },
+    "dither_shimmer": {},
+    "motion_coverage_integrity": {},
+    "temporal_churn": {
+      "report_only": true,
+      "include_seam": true,
+      "composite": {
+        "contract": {
+          "alpha_eps": 0,
+          "alpha_thresh": 0,
+          "color_thresh": 0,
+          "color_representation": "integer_premultiplied_mul_un8",
+          "include_seam": true,
+          "canvas_px": 18000,
+          "ever_opaque_union_px": 18000,
+          "pair_union_mean_px": 18000.0
+        },
+        "screen_space_churn": {
+          "legacy_raw_rgba_mean_px": 872.14,
+          "legacy_raw_rgba_ever_opaque_pct": 4.85,
+          "alpha_churn_mean_px": 0.0,
+          "visible_premul_color_churn_mean_px": 872.14,
+          "visible_combined_churn_mean_px": 872.14,
+          "per_step_visible_combined_px": [
+            989,
+            865,
+            928,
+            1012,
+            790,
+            942,
+            579
+          ]
+        }
+      },
+      "layers": {
+        "background": {
+          "effect_class": "architecture",
+          "contract": {
+            "alpha_eps": 0,
+            "alpha_thresh": 0,
+            "color_thresh": 0,
+            "color_representation": "integer_premultiplied_mul_un8",
+            "include_seam": true,
+            "canvas_px": 18000,
+            "ever_opaque_union_px": 18000,
+            "pair_union_mean_px": 18000.0
+          },
+          "screen_space_churn": {
+            "legacy_raw_rgba_mean_px": 196.0,
+            "legacy_raw_rgba_ever_opaque_pct": 1.09,
+            "alpha_churn_mean_px": 0.0,
+            "visible_premul_color_churn_mean_px": 196.0,
+            "visible_combined_churn_mean_px": 196.0,
+            "per_step_visible_combined_px": [
+              222,
+              199,
+              177,
+              252,
+              109,
+              290,
+              123
+            ]
+          },
+          "cel_opacity_step_changes": 0,
+          "motion_compensation": {
+            "status": "INDETERMINATE",
+            "residual_churn_mean_px": null
+          }
+        },
+        "subject": {
+          "effect_class": "props",
+          "contract": {
+            "alpha_eps": 0,
+            "alpha_thresh": 0,
+            "color_thresh": 0,
+            "color_representation": "integer_premultiplied_mul_un8",
+            "include_seam": true,
+            "canvas_px": 18000,
+            "ever_opaque_union_px": 2303,
+            "pair_union_mean_px": 1920.57
+          },
+          "screen_space_churn": {
+            "legacy_raw_rgba_mean_px": 684.29,
+            "legacy_raw_rgba_ever_opaque_pct": 29.71,
+            "alpha_churn_mean_px": 292.0,
+            "visible_premul_color_churn_mean_px": 684.29,
+            "visible_combined_churn_mean_px": 684.29,
+            "per_step_visible_combined_px": [
+              770,
+              667,
+              761,
+              780,
+              687,
+              653,
+              472
+            ]
+          },
+          "cel_opacity_step_changes": 0,
+          "motion_compensation": {
+            "status": "INDETERMINATE",
+            "residual_churn_mean_px": null
+          }
+        }
+      }
+    },
+    "temporal_aba": {
+      "report_only": true,
+      "include_seam": true,
+      "composite": {
+        "legacy_raw_rgba": {
+          "event_occurrences": 1672,
+          "unique_coords": 1309
+        },
+        "visible_combined": {
+          "event_occurrences": 1672,
+          "unique_coords": 1309
+        },
+        "visible_alpha_only": {
+          "event_occurrences": 0,
+          "unique_coords": 0
+        },
+        "visible_premul_rgb_only": {
+          "event_occurrences": 1672,
+          "unique_coords": 1309
+        }
+      },
+      "layers": {
+        "background": {
+          "effect_class": "architecture",
+          "screen_space_aba": {
+            "legacy_raw_rgba": {
+              "event_occurrences": 183,
+              "unique_coords": 177
+            },
+            "visible_combined": {
+              "event_occurrences": 183,
+              "unique_coords": 177
+            },
+            "visible_alpha_only": {
+              "event_occurrences": 0,
+              "unique_coords": 0
+            },
+            "visible_premul_rgb_only": {
+              "event_occurrences": 183,
+              "unique_coords": 177
+            }
+          },
+          "motion_compensation_status": "INDETERMINATE",
+          "object_space_aba": {
+            "status": "INDETERMINATE",
+            "reason": "no_validated_source_pixel_correspondence"
+          }
+        },
+        "subject": {
+          "effect_class": "props",
+          "screen_space_aba": {
+            "legacy_raw_rgba": {
+              "event_occurrences": 1443,
+              "unique_coords": 1111
+            },
+            "visible_combined": {
+              "event_occurrences": 1443,
+              "unique_coords": 1111
+            },
+            "visible_alpha_only": {
+              "event_occurrences": 583,
+              "unique_coords": 492
+            },
+            "visible_premul_rgb_only": {
+              "event_occurrences": 1443,
+              "unique_coords": 1111
+            }
+          },
+          "motion_compensation_status": "INDETERMINATE",
+          "object_space_aba": {
+            "status": "INDETERMINATE",
+            "reason": "no_validated_source_pixel_correspondence"
+          }
+        }
+      }
+    },
+    "motion_hierarchy": {
+      "focal_layers": [
+        "subject"
+      ],
+      "quiet_layers": [],
+      "quiet_violations": [],
+      "focal_visible_churn_mean_px": 684.29,
+      "non_focal_visible_churn_mean_px": 196.0,
+      "non_focal_to_focal_ratio": 0.29
+    },
+    "patch_diagnostics": {},
+    "qa_stages": {
+      "QA-1_structural": "evaluated",
+      "QA-2_pixel_color": "evaluated",
+      "QA-3_material_texture": "evaluated",
+      "QA-4_spatial": "evaluated",
+      "QA-5_lighting": "evaluated",
+      "QA-6_compositing": "evaluated",
+      "QA-7_temporal": "evaluated"
+    }
+  }
+}

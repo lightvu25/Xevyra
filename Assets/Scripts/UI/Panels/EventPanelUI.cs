@@ -181,7 +181,7 @@ public class EventPanelUI : MonoBehaviour, IUIPanel
         {
             EventDetailPopupUI popup = ResolveDetailPopup();
 
-            if (enableCardExpandTransition && popup != null && card.BackgroundImage != null)
+            if (enableCardExpandTransition && popup != null && card.HeroTransitionTargetImage != null)
             {
                 heroTransition.BeginExpand(
                     this,
@@ -238,7 +238,7 @@ public class EventPanelUI : MonoBehaviour, IUIPanel
         if (!heroTransition.HasActiveHero)
         {
             EventBannerCardWidget matchingCard = FindCardForEvent(popup.BoundEvent);
-            if (matchingCard == null || matchingCard.BackgroundImage == null)
+            if (matchingCard == null || matchingCard.HeroTransitionTargetImage == null)
                 return false;
 
             if (!heroTransition.EnsureExpandedStateForExistingPopup(

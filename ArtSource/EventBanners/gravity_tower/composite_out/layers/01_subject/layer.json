@@ -1,0 +1,69 @@
+{
+  "id": "subject",
+  "name": "Subject",
+  "dir": "layers/01_subject",
+  "role": "layer",
+  "z": 10,
+  "visible": true,
+  "opacity": 255,
+  "blend_mode": "normal",
+  "static": false,
+  "cropped": false,
+  "offset": [
+    40,
+    0
+  ],
+  "canvas_size": [
+    180,
+    100
+  ],
+  "separability": "independent_layer",
+  "frames": [
+    {
+      "frame": 0,
+      "path": "layers/01_subject/frames/000.png",
+      "sha256": "05ce16ff1053fb12c731452bde849c75f59e3e1480d49135142c6d27050439d6",
+      "cel_opacity": 255
+    },
+    {
+      "frame": 1,
+      "path": "layers/01_subject/frames/001.png",
+      "sha256": "be45c862b5babf77a1042b7ab931f4fbc54fa08794ab093c34b4c76e1620502a",
+      "cel_opacity": 255
+    },
+    {
+      "frame": 2,
+      "path": "layers/01_subject/frames/002.png",
+      "sha256": "7565c75619ac7dd9bfaccaac4e589af97a28f198f2fc62064a8ac051f9d8940e",
+      "cel_opacity": 255
+    },
+    {
+      "frame": 3,
+      "path": "layers/01_subject/frames/003.png",
+      "sha256": "bfccec1b06168bde06750a096d967f05d73ff832a4c50b904dbd234a9887710a",
+      "cel_opacity": 255
+    },
+    {
+      "frame": 4,
+      "path": "layers/01_subject/frames/004.png",
+      "sha256": "e26c2259970ee07ff97ff12a6c6d7baa668f9a904f5d5159d2f94547b3c833e3",
+      "cel_opacity": 255
+    },
+    {
+      "frame": 5,
+      "path": "layers/01_subject/frames/005.png",
+      "sha256": "e5b87c34fe17493ff749f0d6b0c334f782e2d3b0ce5376ab242108bc8d8a4b4b",
+      "cel_opacity": 255
+    },
+    {
+      "frame": 6,
+      "path": "layers/01_subject/frames/006.png",
+      "sha256": "c197442966ad3e6da5b362e8241a621cde4e04028d83a84f502eee75974d118e",
+      "cel_opacity": 255
+    }
+  ],
+  "cropped_size": [
+    100,
+    100
+  ]
+}

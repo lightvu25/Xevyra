@@ -13,8 +13,12 @@ public class EventBannerCardWidget : MonoBehaviour
 {
     [Header("Card Visuals")]
     [SerializeField] private Image backgroundImage;
+    [Tooltip("Optional outer frame Image (e.g., FrameBackground) animated during the EventDetailPopup expand/collapse transition. Falls back to Background Image if empty.")]
+    [SerializeField] private Image heroTransitionFrameImage;
     [FormerlySerializedAs("bannerImage")]
     [SerializeField] private Image iconImage;
+    [Tooltip("Automatically apply SetNativeSize() whenever the banner icon sprite/frames update.")]
+    [SerializeField] private bool setIconNativeSize = true;
     [SerializeField] private TMP_Text titleText;
     [FormerlySerializedAs("daysLeftText")]
     [SerializeField] private TMP_Text dateText;
@@ -31,6 +35,8 @@ public class EventBannerCardWidget : MonoBehaviour
     public GameEventDefinition EventDefinition => eventDefinition;
     public Button BannerButton => bannerButton;
     public Image BackgroundImage => backgroundImage;
+    public Image HeroTransitionFrameImage => heroTransitionFrameImage;
+    public Image HeroTransitionTargetImage => heroTransitionFrameImage != null ? heroTransitionFrameImage : backgroundImage;
     public Image IconImage => iconImage;
     public TMP_Text TitleText => titleText;
     public TMP_Text DateText => dateText;
@@ -93,7 +99,8 @@ public class EventBannerCardWidget : MonoBehaviour
             iconImage,
             eventDefinition.BannerIconFrames,
             eventDefinition.BannerIconSprite,
-            eventDefinition.BannerAnimationFps);
+            eventDefinition.BannerAnimationFps,
+            useNativeSize: setIconNativeSize);
 
         if (titleText != null)
             titleText.text = eventDefinition.Title;
@@ -122,14 +129,20 @@ public class EventBannerCardWidget : MonoBehaviour
             return;
 
         results.Clear();
-        Transform bgTransform = backgroundImage != null && backgroundImage.transform != transform
-            ? backgroundImage.transform
-            : null;
+        Image heroTarget = HeroTransitionTargetImage;
+        Transform excludedDirectChild = null;
+        if (heroTarget != null && heroTarget.transform != transform)
+        {
+            Transform cursor = heroTarget.transform;
+            while (cursor != null && cursor.parent != transform)
+                cursor = cursor.parent;
+            excludedDirectChild = cursor;
+        }
 
         for (int i = 0; i < transform.childCount; i++)
         {
             Transform child = transform.GetChild(i);
-            if (child == null || child == bgTransform || !child.gameObject.activeSelf)
+            if (child == null || child == excludedDirectChild || !child.gameObject.activeSelf)
                 continue;
 
             if (child is RectTransform childRect)

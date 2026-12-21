@@ -1,0 +1,230 @@
+{
+  "schema": "pixelsmith-asset-manifest/2",
+  "app": "pixelsmith",
+  "name": "sector_star_hunt_bg",
+  "asset_kind": "animated",
+  "color_mode": "indexed",
+  "canvas_size": [
+    180,
+    100
+  ],
+  "pivot_norm": [
+    0.5,
+    0.0
+  ],
+  "pivot_origin": "bottom_left",
+  "loop": true,
+  "direction": "forward",
+  "palette": [
+    "#08131d",
+    "#132a3a",
+    "#24485c",
+    "#467b8f",
+    "#b86416",
+    "#f7cb2d",
+    "#fffce0"
+  ],
+  "deliverables": {
+    "composite_png": {
+      "path": "sector_star_hunt_bg.png",
+      "role": "poster_frame_0",
+      "sha256": "f147ac1a76f48dc546b92c939fdd3195c67a358f42fc02fa41146c73ff8e61f1"
+    },
+    "composite_frame_000": {
+      "path": "composite_frames/000.png",
+      "sha256": "b9a76c56ce8c807bb6e91bd16874f6656d2325e9952d964148e10b7eb3044048"
+    },
+    "composite_frame_001": {
+      "path": "composite_frames/001.png",
+      "sha256": "880a0c8cdc360172737056309b96d6ecb9f06418d2eb6178ccad7c6db8f5a744"
+    },
+    "composite_frame_002": {
+      "path": "composite_frames/002.png",
+      "sha256": "204466b2c25ec6835712e47da813dcf824d79c8fda74dc9b1c91dac208959fb9"
+    },
+    "composite_frame_003": {
+      "path": "composite_frames/003.png",
+      "sha256": "5158dbe43dbef1d60457b73d85ecbbf884f569d92c425b1f79aadf11a712c76b"
+    },
+    "composite_frame_004": {
+      "path": "composite_frames/004.png",
+      "sha256": "7ea3dc22635e31200c9db0d5f2e8bd09bb2748caab58eb53b7ff168a1a5ae6b3"
+    },
+    "composite_frame_005": {
+      "path": "composite_frames/005.png",
+      "sha256": "dd407e3012785e180a0afb58191bf3a22093c927c1134e39e47685ba0a03ae29"
+    },
+    "composite_frame_006": {
+      "path": "composite_frames/006.png",
+      "sha256": "4e3718e8b2551e8ae02e193a6c19feea459b5f57cc9eda36cf8a99c0fa044f37"
+    },
+    "preview_gif": {
+      "path": "sector_star_hunt_bg.gif",
+      "role": "preview_only",
+      "sha256": "a1d292862b2514a3d172301068090bd2ff76e36f44d82a6b974fd78f6c1970b1"
+    },
+    "preview_apng": {
+      "path": "sector_star_hunt_bg.apng",
+      "role": "lossless_alpha_preview",
+      "sha256": "9ef692ddd96fb97a5cfcb6df9153ade16edc7e3bb8a891c11ca1505f15f1a8ab"
+    },
+    "sprite_sheet_png": {
+      "path": "sector_star_hunt_bg_sheet.png",
+      "sha256": "df8789fa6f3273dc92bc807344d58b0bc77b4669978a0f99bce7184fd62e3a22"
+    },
+    "sprite_sheet_json": {
+      "path": "sector_star_hunt_bg_sheet.json",
+      "sha256": "eceabab944a2e6b9e920eac3aee1ae6e91804799877201392434bde669379958"
+    },
+    "aseprite": {
+      "path": "sector_star_hunt_bg.aseprite",
+      "sha256": "5945911ff871b41a7d8dedc73f82eca9a6c8ca79eab7094d962657992bb1b455"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "name": "Background",
+      "dir": "layers/00_background",
+      "role": "layer",
+      "z": 0,
+      "visible": true,
+      "opacity": 255,
+      "blend_mode": "normal",
+      "static": false,
+      "cropped": false,
+      "offset": [
+        0,
+        0
+      ],
+      "canvas_size": [
+        180,
+        100
+      ],
+      "separability": "independent_layer",
+      "frames": [
+        {
+          "frame": 0,
+          "path": "layers/00_background/frames/000.png",
+          "sha256": "f147ac1a76f48dc546b92c939fdd3195c67a358f42fc02fa41146c73ff8e61f1",
+          "cel_opacity": 255
+        },
+        {
+          "frame": 1,
+          "path": "layers/00_background/frames/001.png",
+          "sha256": "cffab3a5b6e11778d30b2da7ef05fcd0de0c4c035eaac4ea44836404a43487ee",
+          "cel_opacity": 255
+        },
+        {
+          "frame": 2,
+          "path": "layers/00_background/frames/002.png",
+          "sha256": "1968d117b3947d55167ca3136e0bce8dcfdd385f88186436c2b3bdb126f25456",
+          "cel_opacity": 255
+        },
+        {
+          "frame": 3,
+          "path": "layers/00_background/frames/003.png",
+          "sha256": "9e7a2c8b6f1885e8e2ea6438840aaf1a82b78dbf31f71eba419f63b28df38309",
+          "cel_opacity": 255
+        },
+        {
+          "frame": 4,
+          "path": "layers/00_background/frames/004.png",
+          "sha256": "d2ac2efe3396b55a59acea4a23a398eaba291551d6977926d5eb211bb803ec65",
+          "cel_opacity": 255
+        },
+        {
+          "frame": 5,
+          "path": "layers/00_background/frames/005.png",
+          "sha256": "2e20350d3e1995460d0b613ff6ecce07906cce6188ca53a1be2bc099540a7398",
+          "cel_opacity": 255
+        },
+        {
+          "frame": 6,
+          "path": "layers/00_background/frames/006.png",
+          "sha256": "11e1e9fa3ee877af6300e10d1205bdfe985956e8d41b5af6ef2694c3871a91d8",
+          "cel_opacity": 255
+        }
+      ],
+      "cropped_size": [
+        180,
+        100
+      ],
+      "layer_json": "layers/00_background/layer.json",
+      "layer_json_sha256": "bf72b51f71ad231600e4caf2330dae2ffb2fb965a4dc84d19274b01c7f42cf0a"
+    }
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "duration_ms": 130,
+      "events": [],
+      "composite_png": "composite_frames/000.png",
+      "composite_sha256": "b9a76c56ce8c807bb6e91bd16874f6656d2325e9952d964148e10b7eb3044048",
+      "layer_refs": {
+        "background": "layers/00_background/frames/000.png"
+      }
+    },
+    {
+      "index": 1,
+      "duration_ms": 130,
+      "events": [],
+      "composite_png": "composite_frames/001.png",
+      "composite_sha256": "880a0c8cdc360172737056309b96d6ecb9f06418d2eb6178ccad7c6db8f5a744",
+      "layer_refs": {
+        "background": "layers/00_background/frames/001.png"
+      }
+    },
+    {
+      "index": 2,
+      "duration_ms": 130,
+      "events": [],
+      "composite_png": "composite_frames/002.png",
+      "composite_sha256": "204466b2c25ec6835712e47da813dcf824d79c8fda74dc9b1c91dac208959fb9",
+      "layer_refs": {
+        "background": "layers/00_background/frames/002.png"
+      }
+    },
+    {
+      "index": 3,
+      "duration_ms": 130,
+      "events": [],
+      "composite_png": "composite_frames/003.png",
+      "composite_sha256": "5158dbe43dbef1d60457b73d85ecbbf884f569d92c425b1f79aadf11a712c76b",
+      "layer_refs": {
+        "background": "layers/00_background/frames/003.png"
+      }
+    },
+    {
+      "index": 4,
+      "duration_ms": 130,
+      "events": [],
+      "composite_png": "composite_frames/004.png",
+      "composite_sha256": "7ea3dc22635e31200c9db0d5f2e8bd09bb2748caab58eb53b7ff168a1a5ae6b3",
+      "layer_refs": {
+        "background": "layers/00_background/frames/004.png"
+      }
+    },
+    {
+      "index": 5,
+      "duration_ms": 130,
+      "events": [],
+      "composite_png": "composite_frames/005.png",
+      "composite_sha256": "dd407e3012785e180a0afb58191bf3a22093c927c1134e39e47685ba0a03ae29",
+      "layer_refs": {
+        "background": "layers/00_background/frames/005.png"
+      }
+    },
+    {
+      "index": 6,
+      "duration_ms": 130,
+      "events": [],
+      "composite_png": "composite_frames/006.png",
+      "composite_sha256": "4e3718e8b2551e8ae02e193a6c19feea459b5f57cc9eda36cf8a99c0fa044f37",
+      "layer_refs": {
+        "background": "layers/00_background/frames/006.png"
+      }
+    }
+  ],
+  "warnings": []
+}

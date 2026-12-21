@@ -1,0 +1,47 @@
+{
+  "schema": "pixelsmith-scene/1",
+  "name": "neon_maze_rush_bg",
+  "canvas": {
+    "width": 180,
+    "height": 100
+  },
+  "color_mode": "indexed",
+  "palette": [
+    "#0d091c",
+    "#1e153d",
+    "#352366",
+    "#6b398f",
+    "#147a96",
+    "#45e6f0",
+    "#eaffff"
+  ],
+  "frames": 7,
+  "duration_ms": 130,
+  "loop": true,
+  "direction": "forward",
+  "layers": [
+    {
+      "id": "background",
+      "name": "Background",
+      "kind": "sprite",
+      "z": 0,
+      "opacity": 255,
+      "blend_mode": "normal",
+      "sources": [
+        "frames/f00.pgrid",
+        "frames/f01.pgrid",
+        "frames/f02.pgrid",
+        "frames/f03.pgrid",
+        "frames/f04.pgrid",
+        "frames/f05.pgrid",
+        "frames/f06.pgrid"
+      ],
+      "semantic_role": "architecture",
+      "material": "bg_environment",
+      "connectivity_policy": "scatter",
+      "allow_holes": true,
+      "allow_manual_continuous_patches": true,
+      "strict_palette": true
+    }
+  ]
+}

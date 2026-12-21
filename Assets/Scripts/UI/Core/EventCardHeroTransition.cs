@@ -161,7 +161,7 @@ public sealed class EventCardHeroTransition
         if (HasActiveHero)
             ForceResetImmediate();
 
-        if (panel == null || selectedCard == null || selectedCard.BackgroundImage == null)
+        if (panel == null || selectedCard == null || selectedCard.HeroTransitionTargetImage == null)
         {
             onExpandComplete?.Invoke();
             return;
@@ -263,7 +263,7 @@ public sealed class EventCardHeroTransition
         if (HasActiveHero)
             return true;
 
-        if (panel == null || selectedCard == null || selectedCard.BackgroundImage == null)
+        if (panel == null || selectedCard == null || selectedCard.HeroTransitionTargetImage == null)
             return false;
 
         settings = SanitizeSettings(settings);
@@ -478,7 +478,7 @@ public sealed class EventCardHeroTransition
 
     private bool PrepareHeroBackground(EventBannerCardWidget selectedCard, RectTransform host)
     {
-        Image bgImage = selectedCard.BackgroundImage;
+        Image bgImage = selectedCard.HeroTransitionTargetImage;
         if (bgImage == null || !(bgImage.transform is RectTransform bgRect))
             return false;
 

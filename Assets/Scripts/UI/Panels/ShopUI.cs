@@ -81,10 +81,40 @@ public class ShopUI : MonoBehaviour, IUIPanel
         }
     }
 
+    private bool IsCategoryAvailableForDistribution(ShopTabCategory category)
+    {
+        if (BuildDistribution.IapEnabled)
+            return true;
+
+        ShopDatabase db = ResolveDatabase();
+        if (db == null || db.Items == null || db.Items.Count == 0)
+            return true;
+
+        for (int i = 0; i < db.Items.Count; i++)
+        {
+            ShopItemDefinition item = db.Items[i];
+            if (item == null) continue;
+            if (category != ShopTabCategory.All && item.ShopTab != category) continue;
+            if (ShouldDisplayItemInCampaignShop(item))
+                return true;
+        }
+
+        return false;
+    }
+
     private ShopTabCategory ResolveInitialTabCategory()
     {
-        if (categoryTabs != null && categoryTabs.Count > 0 && categoryTabs[0] != null)
-            return categoryTabs[0].category;
+        if (categoryTabs != null && categoryTabs.Count > 0)
+        {
+            for (int i = 0; i < categoryTabs.Count; i++)
+            {
+                if (categoryTabs[i] != null && IsCategoryAvailableForDistribution(categoryTabs[i].category))
+                    return categoryTabs[i].category;
+            }
+
+            if (categoryTabs[0] != null)
+                return categoryTabs[0].category;
+        }
 
         return defaultCategory != ShopTabCategory.All ? defaultCategory : ShopTabCategory.Currency;
     }
@@ -299,6 +329,10 @@ public class ShopUI : MonoBehaviour, IUIPanel
             ShopCategoryTabBinding binding = categoryTabs[i];
             if (binding == null) continue;
 
+            bool isAvailable = IsCategoryAvailableForDistribution(binding.category);
+            if (binding.tabButton != null && binding.tabButton.gameObject.activeSelf != isAvailable)
+                binding.tabButton.gameObject.SetActive(isAvailable);
+
             bool isSelected = binding.category == activeCategory;
             Image targetBg = binding.tabBackground != null
                 ? binding.tabBackground
@@ -333,13 +367,14 @@ public class ShopUI : MonoBehaviour, IUIPanel
 
     public void RefreshAll()
     {
-        if (!categoryInitialized)
+        ResolveReferences();
+
+        if (!categoryInitialized || !IsCategoryAvailableForDistribution(activeCategory))
         {
             activeCategory = ResolveInitialTabCategory();
             categoryInitialized = true;
         }
 
-        ResolveReferences();
         RefreshCategoryTabVisuals();
         RebuildItemCards();
         hasBuiltCurrentCategory = true;

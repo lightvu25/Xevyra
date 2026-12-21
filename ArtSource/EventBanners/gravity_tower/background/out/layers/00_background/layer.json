@@ -1,0 +1,69 @@
+{
+  "id": "background",
+  "name": "Background",
+  "dir": "layers/00_background",
+  "role": "layer",
+  "z": 0,
+  "visible": true,
+  "opacity": 255,
+  "blend_mode": "normal",
+  "static": false,
+  "cropped": false,
+  "offset": [
+    0,
+    0
+  ],
+  "canvas_size": [
+    180,
+    100
+  ],
+  "separability": "independent_layer",
+  "frames": [
+    {
+      "frame": 0,
+      "path": "layers/00_background/frames/000.png",
+      "sha256": "1927e0f6ce07e12b705e4c3ff1a52da5390094a5b3020edbe7f28c08988ce9e9",
+      "cel_opacity": 255
+    },
+    {
+      "frame": 1,
+      "path": "layers/00_background/frames/001.png",
+      "sha256": "a6b3c9badcbdecf5e2fdf003508d162bf7f555ae7b7fa9b2eb78aa527ac94adc",
+      "cel_opacity": 255
+    },
+    {
+      "frame": 2,
+      "path": "layers/00_background/frames/002.png",
+      "sha256": "610777ff07b966b0783b37d335a45ff44a43636c73fa0011857c7a4cd61694bf",
+      "cel_opacity": 255
+    },
+    {
+      "frame": 3,
+      "path": "layers/00_background/frames/003.png",
+      "sha256": "7d5aac1f47d33e2943d3875e472cbe97f681ea5f4dccbef2f3d9a4b37c64b161",
+      "cel_opacity": 255
+    },
+    {
+      "frame": 4,
+      "path": "layers/00_background/frames/004.png",
+      "sha256": "d9d5748bc2ef0f0dc4cc8c0a7f5967da2ac5f69a6e7032d9ef32e6d109ba46ae",
+      "cel_opacity": 255
+    },
+    {
+      "frame": 5,
+      "path": "layers/00_background/frames/005.png",
+      "sha256": "1662b708822ea3662f18eb51c1b191d0d2dfe39382d29f7f256db420ee193ba4",
+      "cel_opacity": 255
+    },
+    {
+      "frame": 6,
+      "path": "layers/00_background/frames/006.png",
+      "sha256": "77699a2bd95c23f3316ecc2ac7e1f1f38f5e1e708c7922bb115dd3b7a6abf8ce",
+      "cel_opacity": 255
+    }
+  ],
+  "cropped_size": [
+    180,
+    100
+  ]
+}

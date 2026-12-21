@@ -1,0 +1,252 @@
+{
+  "schema": "pixelsmith-visual-plan/1",
+  "intent": {
+    "subject": "GRAVITY TOWER Event Banner (Lineless Orbital Gravity Monolith Core + Thick-Wall Shaft)",
+    "role": "ui_event_banner",
+    "viewing_scale": "1x",
+    "canvas": [
+      180,
+      100
+    ],
+    "perspective": "front_2d_parallax_banner",
+    "focal_hierarchy": [
+      "subject",
+      "background"
+    ],
+    "hard_constraints": [
+      "Exact 7-color indexed palette across background and subject combined",
+      "Zero anti-aliasing and zero partial alpha (alpha strictly 0 or 255)",
+      "Background 180x100 full opaque rectangle; Subject cropped 100x100 transparent",
+      "7-frame closed seamless loop at 130ms per frame"
+    ],
+    "acceptance_criteria": [
+      "Subject silhouette reads cleanly at 1x zoom over background",
+      "Background micro-animations feel varied and alive without competing with subject",
+      "Zero loop-seam snap-back between frame 6 and frame 0"
+    ]
+  },
+  "planes": {
+    "mode": "layered",
+    "depth_order": [
+      "background",
+      "subject"
+    ],
+    "depth_density": {
+      "background": "low-to-medium atmospheric contrast, calmer center cradle behind subject",
+      "subject": "focal high-contrast volumetric clusters and crisp specular highlights"
+    },
+    "layer_roles": {
+      "background": "architecture",
+      "subject": "props"
+    }
+  },
+  "anatomy": {
+    "mode": "none",
+    "reason": "Iconic sci-fi banner centerpiece prop/orb rather than skeletal humanoid"
+  },
+  "shape": {
+    "silhouette_goal": "Lineless volumetric hexagonal amber-gold monolith spire with twin stabilizer pods, ion crown beacon, and 2 tilted 3D anti-gravity rings",
+    "proportion_notes": "Subject occupies ~70-80px inside 100x100 transparent frame with >=6px safe motion margin",
+    "negative_space_cues": "Calm dark vertical shaft center behind monolith; lineless thick stepped bulkhead walls framing left and right",
+    "key_readability_features": [
+      "Lineless high-contrast silhouette separated cleanly by value and warm-vs-cool hue contrast",
+      "Warm or neon emissive subject focal palette contrasting cool low-contrast background"
+    ]
+  },
+  "form": {
+    "mode": "volumetric_2d",
+    "primary_masses": [
+      "background_architecture_frame",
+      "centered_hero_subject"
+    ],
+    "plane_breaks": [
+      "top_lit_bevel",
+      "front_face",
+      "side_shadow",
+      "under_core_shadow"
+    ]
+  },
+  "materials": {
+    "bg_environment": {
+      "surface_class": "metal",
+      "palette_hex": [
+        "#0d1424",
+        "#1c2b42",
+        "#314966",
+        "#577894",
+        "#a8551f",
+        "#f09a2b",
+        "#eaf9ff"
+      ],
+      "assigned_layers": [
+        "background"
+      ],
+      "strict_palette": false,
+      "palette_roles": {
+        "shadow": [
+          "#0d1424",
+          "#1c2b42"
+        ],
+        "mid": [
+          "#314966"
+        ],
+        "highlight": [
+          "#577894"
+        ],
+        "micro_emissive": [
+          "#f09a2b",
+          "#eaf9ff"
+        ]
+      },
+      "texture_conventions": {
+        "dither_allowed": false,
+        "cluster_scale": "medium_structural_plates",
+        "allow_repetition": true
+      },
+      "lighting_response": {
+        "response_type": "matte_metallic_low_contrast",
+        "emissive": false,
+        "notes": "Keeps background atmospheric and recessive per VR-005"
+      }
+    },
+    "subject_hero": {
+      "surface_class": "emissive",
+      "palette_hex": [
+        "#0d1424",
+        "#1c2b42",
+        "#314966",
+        "#577894",
+        "#a8551f",
+        "#f09a2b",
+        "#eaf9ff"
+      ],
+      "assigned_layers": [
+        "subject"
+      ],
+      "strict_palette": false,
+      "palette_roles": {
+        "outline": [
+          "#0d1424"
+        ],
+        "shadow": [
+          "#a8551f"
+        ],
+        "mid": [
+          "#f09a2b"
+        ],
+        "highlight": [
+          "#eaf9ff"
+        ]
+      },
+      "texture_conventions": {
+        "dither_allowed": false,
+        "cluster_scale": "crisp_volumetric_clusters",
+        "allow_repetition": false
+      },
+      "lighting_response": {
+        "response_type": "volumetric_with_emissive_core",
+        "emissive": true,
+        "specular": true
+      }
+    }
+  },
+  "palette_light": {
+    "palette_source": "locked_7_color_banner_palette",
+    "light_dir": "top-left",
+    "outline_mode": "lineless",
+    "strict_palette": true,
+    "value_hierarchy": "BG uses cool low-mid values (0..3) + sparse micro-LEDs; Subject dominates vivid focal ramp (4..6) anchored by ink (0)",
+    "hue_shift_notes": "Cool shifted dark shadows into vibrant warm/neon lit faces and crisp near-white specular apex",
+    "lighting": {
+      "sources": [
+        {
+          "id": "key_top_left",
+          "kind": "directional",
+          "role": "primary",
+          "direction": "top-left",
+          "elevation_deg": 45,
+          "intensity": 1.0,
+          "color": "#eaf9ff",
+          "casts_shadow": false,
+          "affects_layers": [
+            "background",
+            "subject"
+          ]
+        },
+        {
+          "id": "subject_emissive_core",
+          "kind": "emissive",
+          "role": "local",
+          "position": [
+            90,
+            50
+          ],
+          "intensity": 1.2,
+          "color": "#f09a2b",
+          "affects_layers": [
+            "subject"
+          ]
+        }
+      ],
+      "ambient": {
+        "color": "#1c2b42",
+        "intensity": 0.35
+      },
+      "atmospheric_perspective": {
+        "enabled": true,
+        "far_tint": "#1c2b42",
+        "contrast_falloff": "far background planes remain low contrast so foreground subject pops"
+      }
+    }
+  },
+  "pixel_grammar": {
+    "cluster_strategy": "Form-following volumetric pixel clusters with crisp bevel highlights and purposeful 1px glints/stars",
+    "dither_policy": "none",
+    "no_dither_layers": [
+      "background",
+      "subject"
+    ],
+    "contour_rules": "Lineless pixel art: clean value/hue plane edges with zero dark ink outer outlines on both subject and background",
+    "intentional_clusters": [
+      {
+        "label": "bg_micro_particles_and_leds",
+        "layer_id": "background",
+        "kind": "particles",
+        "reason": "Deliberate 1-3px ambient motes, stars, indicator LEDs, and speed streaks"
+      },
+      {
+        "label": "subject_orbiting_sparks_and_shards",
+        "layer_id": "subject",
+        "kind": "sparks",
+        "reason": "Deliberate orbiting glints, plasma sparks, and floating cracked shards around subject"
+      }
+    ]
+  },
+  "motion": {
+    "mode": "animated",
+    "action_intent": "Hero subject performs calm idle levitation/pulse while background plays varied low-contrast ambient micro-animations across 7 seamless frames",
+    "motion_hierarchy": {
+      "focal_layers": [
+        "subject"
+      ],
+      "primary_movers": [
+        "subject"
+      ],
+      "ambient_movers": [
+        "background"
+      ],
+      "quiet_layers": [],
+      "exempt_layers": []
+    }
+  },
+  "scene_coherence": {
+    "pixel_scale": "1px canonical native UI banner resolution (180x100 BG, 100x100 Subject)",
+    "perspective": "Front-facing symmetrical sci-fi showcase card",
+    "focal_hierarchy": [
+      "subject",
+      "background"
+    ],
+    "depth_structure": "Far cosmic/shaft void -> Mid bulkhead structures -> Centered foreground subject",
+    "detail_density_rules": "Medium structural detail on outer BG walls; calm cradle behind center subject; rich focal craft on subject"
+  }
+}

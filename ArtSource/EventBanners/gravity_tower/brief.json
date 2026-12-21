@@ -1,0 +1,25 @@
+{
+  "description": "GRAVITY TOWER lineless event banner: thick-wall orbital tower shaft background (180x100) and hovering amber-gold Gravity Monolith Core subject (100x100), 7 colors, no outline",
+  "guidance": {
+    "camera_view": "front",
+    "direction": "south",
+    "outline": "lineless",
+    "detail": "high"
+  },
+  "init_image": "none",
+  "general": {
+    "output": "new_file",
+    "remove_background": "no",
+    "size": "180x100",
+    "palette": "#0d1424,#1c2b42,#314966,#577894,#a8551f,#f09a2b,#eaf9ff",
+    "ppu": 100
+  },
+  "animation": {
+    "type": "idle",
+    "style": "limited",
+    "playback": "loop",
+    "frames": 7,
+    "fps": 8,
+    "inbetweens": 0
+  }
+}
