@@ -372,6 +372,8 @@ public class ShopUI : MonoBehaviour, IUIPanel
     private static bool ShouldDisplayItemInCampaignShop(ShopItemDefinition item)
     {
         if (item == null) return false;
+        if (item.CostType == ShopCostType.RealMoney && !BuildDistribution.IapEnabled)
+            return false;
 
         EconomyBalanceConfig balance = EconomyBalanceConfig.Active;
         if (item.Rewards != null)

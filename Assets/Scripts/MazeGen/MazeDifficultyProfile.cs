@@ -17,9 +17,9 @@ public enum MazeSizePreset
 }
 
 /// <summary>
-/// Initial tunable difficulty profile and quality-scoring configuration for the Gravita Maze Generator.
+/// Initial tunable difficulty profile and quality-scoring configuration for the Xevyra Maze Generator.
 /// </summary>
-[CreateAssetMenu(menuName = "Gravita/Maze/Maze Difficulty Profile", fileName = "Profile_Navigate")]
+[CreateAssetMenu(menuName = "Xevyra/Maze/Maze Difficulty Profile", fileName = "Profile_Navigate")]
 public class MazeDifficultyProfile : ScriptableObject
 {
     [Header("Identity & Default Size")]

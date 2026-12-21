@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a6a1e2691a4ddd4da6ff2423b0b2642, type: 3}
+  m_Name: Area_01_Lab
+  m_EditorClassIdentifier: Assembly-CSharp::MazeAreaConfig
+  worldNumber: 1
+  areaName: Lab
+  themeDescription: 'Station Calibration Sector (Levels 1-20): thick-wall open chambers
+    with Spawn.prefab flush against walls, 3 corner Stars, rich Coin trails, Top-Rim
+    Exit doorways, and progressive Xevyra mechanics.'
+  targetLevelCount: 20
+  sawtoothCadence: 0000000001000000020000000100000002000000030000000100000002000000020000000300000001000000020000000300000001000000020000000200000003000000010000000300000004000000
+  allowedFeatures: 0102030408060709
+  blueprints:
+  - {fileID: 11400000, guid: 24e1ade09fcdaaf4894349682f873627, type: 2}
+  - {fileID: 11400000, guid: 982d92213dc83924792058aeade96edd, type: 2}
+  - {fileID: 11400000, guid: 424581bd2e7748848a6378397ebbdc2c, type: 2}
+  - {fileID: 11400000, guid: 5c76fc3f7d953a14e9a5d70d2410ef0f, type: 2}
+  - {fileID: 11400000, guid: 18ca5079dec65c346b02b6640d441201, type: 2}
+  - {fileID: 11400000, guid: 79c7448d6c12d634aa11c5b3232354dc, type: 2}
+  - {fileID: 11400000, guid: edf9b544005367e459ba08b4a9ebb935, type: 2}
+  - {fileID: 11400000, guid: ea4cad88703fe8442839081d054fbf7f, type: 2}
+  - {fileID: 11400000, guid: e5239952269c3bb429bb4fe1d94e8c79, type: 2}
+  - {fileID: 11400000, guid: d9a87bc5c1d48684b906a9df124524ee, type: 2}
+  - {fileID: 11400000, guid: 099765f6c759cf641acc5c1201922724, type: 2}
+  - {fileID: 11400000, guid: 4f23c1724eb4d9d4c9730fc1038a22ff, type: 2}
+  - {fileID: 11400000, guid: 332fded8bf5e3bf45812bdd31c4b3194, type: 2}
+  - {fileID: 11400000, guid: 9e7c121c7db8f2f42a2108cd6dfb3883, type: 2}
+  - {fileID: 11400000, guid: 5504070ae076b054c82d2ba136c6651f, type: 2}
+  - {fileID: 11400000, guid: 954fdec8f06c2e346b7505a3557fcc8f, type: 2}
+  - {fileID: 11400000, guid: 6b7d60ed4d64bbe4384eaca8370bd34f, type: 2}
+  - {fileID: 11400000, guid: 16493d535e375424db5ed5fe674afab6, type: 2}
+  - {fileID: 11400000, guid: ba0a81c7484ac004cb2a74dcdc729a00, type: 2}
+  - {fileID: 11400000, guid: 9e5c176fa39fbdb40ab4392206f75a8b, type: 2}

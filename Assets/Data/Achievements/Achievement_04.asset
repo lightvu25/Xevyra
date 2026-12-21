@@ -15,10 +15,10 @@ MonoBehaviour:
   achievementId: ach_04
   icon: {fileID: -7709080041201895459, guid: d5d61d96eda6621458a739ca4d2453c6, type: 3}
   title: Maze Veteran
-  description: Complete 30 Campaign levels
+  description: Complete 20 Campaign levels
   requiredUnlockedSector: 1
   type: 0
-  target: 30
+  target: 20
   rewardAmount: 30
   rewardType: 1
   rewardPowerUpId: breaker

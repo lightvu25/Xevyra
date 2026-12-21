@@ -20,7 +20,7 @@ public static class PlayerAnimationAssetBootstrap
 
     private const float ClipFrameRate = 12f;
 
-    [MenuItem("Tools/Gravita/Bootstrap Player Animation Assets")]
+    [MenuItem("Tools/Xevyra/Bootstrap Player Animation Assets")]
     public static void BootstrapMenuCommand()
     {
         EnsurePlayerAnimationAssetsExist(forceRebuildController: true);

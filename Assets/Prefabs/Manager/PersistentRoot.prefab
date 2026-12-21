@@ -1489,7 +1489,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99f6fc7f6bc8e98408084aa80c97ca7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoogleMobileAdsRewardedService
-  androidAdUnitId: ca-app-pub-3940256099942544/5224354917
+  androidAdUnitId: ca-app-pub-2917679498655094/3022369566
   iosAdUnitId: ca-app-pub-3940256099942544/1712485313
   loadRetryDelay: 10
 --- !u!114 &5754155108240756826
@@ -1504,7 +1504,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dde5c21a0a599c4fb97b9446fb0ab5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoogleMobileAdsInterstitialService
-  androidAdUnitId: ca-app-pub-3940256099942544/1033173712
+  androidAdUnitId: ca-app-pub-2917679498655094/3644031142
   iosAdUnitId: ca-app-pub-3940256099942544/4411468910
   showOnReturnToMap: 0
   showAfterRandomLevelCount: 1

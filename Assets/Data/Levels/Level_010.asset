@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_010
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_010
-  displayName: 10
+  displayName: Vault Breaker
   difficulty: 3
   world: 1
   layoutPrefab: {fileID: 5004053460518082865, guid: ae40a4b293ac2a54ab204053e3f4161d, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: 'Wave 2 Boss Maze: High-Precision Loops'
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 35
-  optionalCoinBonus: 5
-  baseExpReward: 105
+  baseCoinReward: 19
+  optionalCoinBonus: 8
+  baseExpReward: 95
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 35

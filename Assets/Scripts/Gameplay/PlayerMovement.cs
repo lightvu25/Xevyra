@@ -15,7 +15,7 @@ public enum MovementState
 }
 
 /// <summary>
-/// Tomb-of-the-Mask / Gravita grid-aligned sliding controller: the sole owner of
+/// Tomb-of-the-Mask / Xevyra grid-aligned sliding controller: the sole owner of
 /// player movement. Slides continuously in cardinal directions, resolves
 /// <see cref="ICellInteraction"/> mechanics deterministically at cell centres,
 /// tracks velocity tiers, enforces fresh-input stops (Gravity Block), and executes

@@ -16,7 +16,7 @@ MonoBehaviour:
   category: 2
   icon: {fileID: 9129518976865312520, guid: 6bb91eb172f65c54db725588800d7c94, type: 3}
   title: Daily Login
-  description: Log in to Gravita today
+  description: Log in to Xevyra today
   requiredUnlockedSector: 1
   dayIndex: 1
   missionPoints: 0

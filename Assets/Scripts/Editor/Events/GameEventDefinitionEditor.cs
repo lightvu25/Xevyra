@@ -14,8 +14,12 @@ public class GameEventDefinitionEditor : Editor
     private SerializedProperty titleProp;
     private SerializedProperty detailRulesTextProp;
     private SerializedProperty bannerBackgroundSpriteProp;
+    private SerializedProperty bannerBackgroundFramesProp;
     private SerializedProperty bannerIconSpriteProp;
+    private SerializedProperty bannerIconFramesProp;
     private SerializedProperty detailBannerSpriteProp;
+    private SerializedProperty detailBannerFramesProp;
+    private SerializedProperty bannerAnimationFpsProp;
     private SerializedProperty bannerRewardAmountProp;
     private SerializedProperty bannerRewardIconProp;
 
@@ -51,8 +55,12 @@ public class GameEventDefinitionEditor : Editor
         titleProp = serializedObject.FindProperty("title");
         detailRulesTextProp = serializedObject.FindProperty("detailRulesText");
         bannerBackgroundSpriteProp = serializedObject.FindProperty("bannerBackgroundSprite");
+        bannerBackgroundFramesProp = serializedObject.FindProperty("bannerBackgroundFrames");
         bannerIconSpriteProp = serializedObject.FindProperty("bannerIconSprite");
+        bannerIconFramesProp = serializedObject.FindProperty("bannerIconFrames");
         detailBannerSpriteProp = serializedObject.FindProperty("detailBannerSprite");
+        detailBannerFramesProp = serializedObject.FindProperty("detailBannerFrames");
+        bannerAnimationFpsProp = serializedObject.FindProperty("bannerAnimationFps");
         bannerRewardAmountProp = serializedObject.FindProperty("bannerRewardAmount");
         bannerRewardIconProp = serializedObject.FindProperty("bannerRewardIcon");
 
@@ -91,8 +99,12 @@ public class GameEventDefinitionEditor : Editor
         EditorGUILayout.PropertyField(titleProp);
         EditorGUILayout.PropertyField(detailRulesTextProp);
         EditorGUILayout.PropertyField(bannerBackgroundSpriteProp);
+        EditorGUILayout.PropertyField(bannerBackgroundFramesProp, true);
         EditorGUILayout.PropertyField(bannerIconSpriteProp);
+        EditorGUILayout.PropertyField(bannerIconFramesProp, true);
         EditorGUILayout.PropertyField(detailBannerSpriteProp);
+        EditorGUILayout.PropertyField(detailBannerFramesProp, true);
+        EditorGUILayout.PropertyField(bannerAnimationFpsProp);
 
         EditorGUILayout.PropertyField(bannerRewardAmountProp);
         EditorGUILayout.PropertyField(bannerRewardIconProp);

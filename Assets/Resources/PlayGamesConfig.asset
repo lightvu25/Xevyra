@@ -43,3 +43,5 @@ MonoBehaviour:
     gpgsLeaderboardId: 
   - leaderboardKey: runner_20rooms_clears
     gpgsLeaderboardId: 
+  - leaderboardKey: event_gravity_tower
+    gpgsLeaderboardId: 

@@ -18,7 +18,7 @@ public abstract class EconomyTestHarnessBase
     [SetUp]
     public virtual void BaseSetUp()
     {
-        IsolatedSaveDir = Path.Combine(Path.GetTempPath(), "GravitaEconomyTests_" + Guid.NewGuid().ToString("N"));
+        IsolatedSaveDir = Path.Combine(Path.GetTempPath(), "XevyraEconomyTests_" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(IsolatedSaveDir);
 
         SaveManager.SimulateSaveFailureForTesting = false;
@@ -26,6 +26,7 @@ public abstract class EconomyTestHarnessBase
         SaveManager.ClearMemoryCacheForTesting();
 
         LocalClock.ResetToSystemClock();
+        BuildDistribution.OverrideIsItchApkForTesting = false;
         AdPolicyCoordinator.ResetRuntimeFlags();
         MissionService.DebugOverrideDayIndex = 0;
         MissionService.DebugUtcNowOverride = null;
@@ -45,6 +46,7 @@ public abstract class EconomyTestHarnessBase
     public virtual void BaseTearDown()
     {
         SaveManager.SimulateSaveFailureForTesting = false;
+        BuildDistribution.OverrideIsItchApkForTesting = null;
         LocalClock.ResetToSystemClock();
         AdPolicyCoordinator.ResetRuntimeFlags();
         MissionService.DebugOverrideDayIndex = 0;

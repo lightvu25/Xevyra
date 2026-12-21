@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_006
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_006
-  displayName: 6
-  difficulty: 1
+  displayName: Split Relay
+  difficulty: 3
   world: 1
   layoutPrefab: {fileID: 3368670675884895299, guid: fb1a04f18fdad0e4c8c12705966b1068, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: 'Intro: Cracked Wall & Breaker Routing'
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 18
-  optionalCoinBonus: 5
-  baseExpReward: 60
+  baseCoinReward: 19
+  optionalCoinBonus: 8
+  baseExpReward: 95
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 35

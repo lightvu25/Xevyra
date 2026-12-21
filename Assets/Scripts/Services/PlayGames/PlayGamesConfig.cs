@@ -20,7 +20,7 @@ public class PlayGamesLeaderboardMap
 /// Centralized ScriptableObject configuring Google Play Games Services behavior,
 /// achievement ID mappings (<c>ach_01..ach_09</c>), and Maze Runner leaderboard IDs.
 /// </summary>
-[CreateAssetMenu(fileName = "PlayGamesConfig", menuName = "Gravita/Services/Play Games Config")]
+[CreateAssetMenu(fileName = "PlayGamesConfig", menuName = "Xevyra/Services/Play Games Config")]
 public class PlayGamesConfig : ScriptableObject
 {
     public const string DefaultResourcePath = "PlayGamesConfig";

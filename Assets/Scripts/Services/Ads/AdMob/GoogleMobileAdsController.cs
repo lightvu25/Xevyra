@@ -21,17 +21,22 @@ namespace GoogleMobileAds.Samples
 
         private bool isServiceInitialized;
         private bool isInitializing;
-        // Always use test ads.
+        // Only register sample/debug test device IDs in Editor or Development builds.
         // https://developers.google.com/admob/unity/test-ads
         internal static List<string> TestDeviceIds = new List<string>()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             AdRequest.TestDeviceSimulator,
 #if UNITY_IPHONE
             "96e23e80653bb28980d3f40beb58915c",
 #elif UNITY_ANDROID
             "702815ACFC14FF222DA1DC767672A573"
 #endif
+#endif
         };
+
+        public bool IsPrivacyOptionsRequired =>
+            BuildDistribution.AdsEnabled && _consentController != null && _consentController.IsPrivacyOptionsRequired;
 
         // The Google Mobile Ads Unity plugin needs to be run only once.
         private static bool? _isInitialized;
@@ -141,6 +146,9 @@ namespace GoogleMobileAds.Samples
 
         private void StartSdkInitializationOnce()
         {
+            if (!BuildDistribution.AdsEnabled)
+                return;
+
             SdkInitializeCallCount++;
 
             if (!Application.isPlaying)
@@ -154,12 +162,14 @@ namespace GoogleMobileAds.Samples
             // This setting makes iOS behave consistently with Android.
             MobileAds.SetiOSAppPauseOnBackground(true);
 
-            // Configure your RequestConfiguration with Child Directed Treatment
-            // and the Test Device Ids.
-            MobileAds.SetRequestConfiguration(new RequestConfiguration
+            // Configure RequestConfiguration (only attach TestDeviceIds when non-empty).
+            if (TestDeviceIds != null && TestDeviceIds.Count > 0)
             {
-                TestDeviceIds = TestDeviceIds
-            });
+                MobileAds.SetRequestConfiguration(new RequestConfiguration
+                {
+                    TestDeviceIds = TestDeviceIds
+                });
+            }
 
             if (_consentController == null)
             {
@@ -287,6 +297,9 @@ namespace GoogleMobileAds.Samples
         /// </remarks>
         public void OpenPrivacyOptions()
         {
+            if (!BuildDistribution.AdsEnabled || _consentController == null)
+                return;
+
             _consentController.ShowPrivacyOptionsForm((string error) =>
             {
                 if (error != null)

@@ -1,11 +1,11 @@
-# Gravita — Critical Architecture Review of Scene Split Migration Plan
+# Xevyra — Critical Architecture Review of Scene Split Migration Plan
 
 **Review Date**: 2026-11-26  
-**Project**: `Puzzle 2D` (*Gravita*) — Unity `6000.4.0f1` (URP 2D)  
+**Project**: `Puzzle 2D` (*Xevyra*) — Unity `6000.4.0f1` (URP 2D)  
 **Documents Reviewed**:
 1. [SCENE_SPLIT_IMPLEMENTATION_PLAN.md](file:///d:/UnityProject/Puzzle%202D/Documentation/Architecture/Plans/SCENE_SPLIT_IMPLEMENTATION_PLAN.md) *(v1 baseline under review)*
 2. [SCENE_SPLIT_SYSTEM_AUDIT.md](file:///d:/UnityProject/Puzzle%202D/Documentation/Architecture/Audit/SCENE_SPLIT_SYSTEM_AUDIT.md) *(preserved untouched)*
-3. `GRAVITA_SCENE_ARCHITECTURE_MIGRATION_PLAN.md` *(authoritative migration requirements)*
+3. `XEVYRA_SCENE_ARCHITECTURE_MIGRATION_PLAN.md` *(authoritative migration requirements)*
 4. [SCENE_FLOW_AUDIT.md](file:///d:/UnityProject/Puzzle%202D/docs/SCENE_FLOW_AUDIT.md) *(historical baseline)*
 
 **Review Verdict**: **REVISE BEFORE IMPLEMENTATION**  

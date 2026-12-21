@@ -15,8 +15,8 @@ MonoBehaviour:
   missionId: new_01
   category: 1
   icon: {fileID: 9129518976865312520, guid: 6bb91eb172f65c54db725588800d7c94, type: 3}
-  title: Welcome to Gravita
-  description: Launch and log into Gravita for the first time
+  title: Welcome to Xevyra
+  description: Launch and log into Xevyra for the first time
   requiredUnlockedSector: 1
   dayIndex: 1
   missionPoints: 0

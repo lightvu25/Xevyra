@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e8f6fccfdff844428e668162b1ad3e3, type: 3}
+  m_Name: Blueprint_GT02
+  m_EditorClassIdentifier: Assembly-CSharp::MazeLevelBlueprintAsset
+  levelNumber: 2
+  levelId: Event_GravityTower_02
+  displayName: Thermal Vent
+  worldNumber: 99
+  difficulty: 2
+  pacingBeat: 2
+  annotatedRows:
+  - '###E#########'
+  - '###c#########'
+  - '###.c.c.c.c*#'
+  - '##Xc.c.c.c.c#'
+  - '###########c#'
+  - '###########c#'
+  - '##c.c.c*###c#'
+  - '##.c.c.ccBcc#'
+  - '##c##########'
+  - '##c##########'
+  - '##c.c.cBc.c.#'
+  - '#X.c.c.c.c.c#'
+  - '###########c#'
+  - '###########c#'
+  - '#*c.c.#####c#'
+  - '#cSc.ccccccc#'
+  - '#############'
+  designNotes: 'Floor 2 (13x17): Stepped thick-wall chambers combining Brittle fracture
+    floors (B) and recessed overshoot Hazard bays (X).'

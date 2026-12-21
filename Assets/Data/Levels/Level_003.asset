@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_003
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_003
-  displayName: 3
+  displayName: Hazard Line
   difficulty: 2
   world: 1
   layoutPrefab: {fileID: 1162463960929995112, guid: a31af61bc8ff6484ba16e1351955646b, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: Standard Lab Navigation I
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 20
-  optionalCoinBonus: 5
-  baseExpReward: 65
+  baseCoinReward: 16
+  optionalCoinBonus: 7
+  baseExpReward: 80
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 30

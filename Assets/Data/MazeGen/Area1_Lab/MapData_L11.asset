@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a8a17f644e62df49a80458c22e9a8f8, type: 3}
+  m_Name: MapData_L11
+  m_EditorClassIdentifier: Assembly-CSharp::MazeMapData
+  width: 12
+  height: 15
+  seed: 11
+  profileId: Easy
+  sizePreset: 3
+  patternLibraryVersion: 1
+  generatorVersion: 1
+  qualityScore: 100
+  difficultyFit: 100
+  solutionMoves: 6
+  decisionStops: 2
+  stopGraphLoops: 0
+  spawn: {x: 2, y: 1}
+  exit: {x: 6, y: 14}
+  rows:
+  - '######E#####'
+  - '######.#####'
+  - '######.#####'
+  - '######.#####'
+  - '#..........#'
+  - '#......###.#'
+  - '##########.#'
+  - '##########.#'
+  - '#..........#'
+  - '#.#####....#'
+  - '#.##########'
+  - '#.##########'
+  - '#.....######'
+  - '#.S...######'
+  - '############'
+  annotatedRows:
+  - '######E#####'
+  - '######c#####'
+  - '######c#####'
+  - '######c#####'
+  - '#c.....ccc\#'
+  - '#*....c###c#'
+  - '##########c#'
+  - '##########c#'
+  - '#/ccccc....#'
+  - '#c#####c..*#'
+  - '#c##########'
+  - '#c##########'
+  - '#....c######'
+  - '#cS..*######'
+  - '############'
+  solutionStops:
+  - {x: 2, y: 1}
+  - {x: 1, y: 1}
+  - {x: 10, y: 6}
+  - {x: 1, y: 10}
+  - {x: 1, y: 9}
+  - {x: 6, y: 9}
+  - {x: 6, y: 14}
+  solutionDirections: 030000000000000000000000020000000100000000000000

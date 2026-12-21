@@ -15,7 +15,37 @@ MonoBehaviour:
   defaultMode: 0
   roomSourcePolicy: 0
   proceduralMixChanceWhenHybrid: 0.5
-  roomTemplates: []
+  roomTemplates:
+  - roomId: RunnerRoom_01_UpToUp
+    roomPrefab: {fileID: 5350868354112562096, guid: 6b081f1437eabcc439f4ebeed2d0576e, type: 3}
+    weight: 1.2
+    minRoomIndex: 1
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_02_UpToUp
+    roomPrefab: {fileID: 7029668096076355560, guid: 3fa90cb4b8d374547a80eb85398da4ae, type: 3}
+    weight: 1.2
+    minRoomIndex: 1
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_03_UpToRight
+    roomPrefab: {fileID: 8869981539563573644, guid: 719b4bd523c283e4490bf446333597cf, type: 3}
+    weight: 1
+    minRoomIndex: 1
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_04_UpToLeft
+    roomPrefab: {fileID: 1073458006983810607, guid: 4b27a230c3de840459fcd76d5a75eaed, type: 3}
+    weight: 1
+    minRoomIndex: 1
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_05_RightToUp
+    roomPrefab: {fileID: 3115311506438065289, guid: 6e106d07e19038745a8792f26a3ab342, type: 3}
+    weight: 1
+    minRoomIndex: 2
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_06_LeftToUp
+    roomPrefab: {fileID: 2171899050990414188, guid: bc26c56faefab29408aca9dfad13bc1a, type: 3}
+    weight: 1
+    minRoomIndex: 2
+    populationOverride: {fileID: 0}
   proceduralRoomShellPrefab: {fileID: 5490547407967614033, guid: b3b79684c80c5de49acdf1c48ff91afe, type: 3}
   patternLibrary: {fileID: 11400000, guid: 67048146ce233994580ea494efa8155a, type: 2}
   earlyDifficultyProfile: {fileID: 11400000, guid: c5dca64a6409f994ab27ca1280f54389, type: 2}
@@ -27,7 +57,7 @@ MonoBehaviour:
   throatLengthCells: 2
   lookaheadRooms: 1
   retainedPreviousRooms: 1
-  wallRuleTile: {fileID: 0}
+  wallRuleTile: {fileID: 11400000, guid: 5a2f340d387ea2e4990e4309b9f2892d, type: 2}
   backgroundRuleTile: {fileID: 11400000, guid: 9060f4f094d505043954558ed90516cb, type: 2}
   defaultPopulationProfile: {fileID: 11400000, guid: b2dec961e3d659a49a4819ad6267a97b, type: 2}
   coinsPerClearedRoom: 15

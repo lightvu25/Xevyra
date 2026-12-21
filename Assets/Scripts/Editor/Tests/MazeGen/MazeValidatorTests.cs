@@ -85,28 +85,65 @@ public class MazeValidatorTests
     public void LevelDataValidator_ReportsLevel001OffGridSpawnAndExitAsWarningWithoutModifyingAssets_PerQ7()
     {
         var level001 = AssetDatabase.LoadAssetAtPath<LevelData>("Assets/Data/Levels/Level_001.asset");
-        var level1Prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Map/Map Levels/Level 1.prefab");
+        var level1Prefab = AssetDatabase.LoadAssetAtPath<GameObject>(MazeApplyService.ProtectedLevel1LayoutPrefabPath);
         Assert.IsNotNull(level001);
         Assert.IsNotNull(level1Prefab);
 
-        var checks = LevelDataValidator.Validate(level001);
+        // Validate an off-grid Spawn/Exit transient layout emits a Warning (not Error)
+        var offGridRoot = new GameObject("TempOffGridLayout");
+        var offGridData = ScriptableObject.CreateInstance<LevelData>();
+        try
+        {
+            offGridRoot.AddComponent<LevelRoot>();
+            var gridGo = new GameObject("Grid");
+            gridGo.transform.SetParent(offGridRoot.transform, false);
+            gridGo.AddComponent<Grid>();
 
-        bool foundAlignmentWarning = false;
-        foreach (var check in checks)
+            var spawnGo = new GameObject("Spawn");
+            spawnGo.transform.SetParent(offGridRoot.transform, false);
+            spawnGo.transform.position = new Vector3(1.2f, 2.3f, 0f);
+            spawnGo.AddComponent<PlayerSpawnPoint>();
+
+            var exitGo = new GameObject("Exit");
+            exitGo.transform.SetParent(offGridRoot.transform, false);
+            exitGo.transform.position = new Vector3(3.8f, 4.9f, 0f);
+            var col = exitGo.AddComponent<BoxCollider2D>();
+            col.isTrigger = true;
+            exitGo.AddComponent<LevelExit>();
+
+            offGridData.levelId = "Temp_OffGrid";
+            offGridData.layoutPrefab = offGridRoot;
+            offGridData.baseExpReward = 10;
+            offGridData.primaryObjective = new ObjectiveDefinition { objectiveType = ObjectiveType.ReachExit };
+
+            var offGridChecks = LevelDataValidator.Validate(offGridData);
+            bool foundAlignmentWarning = false;
+            foreach (var check in offGridChecks)
+            {
+                if (check.Label == "Grid Center Alignment" && check.Result == LevelDataValidator.CheckResult.Warning)
+                {
+                    foundAlignmentWarning = true;
+                    StringAssert.Contains("off-grid", check.Message);
+                }
+            }
+            Assert.IsTrue(foundAlignmentWarning, "LevelDataValidator must report off-grid Spawn/Exit as a Warning.");
+        }
+        finally
+        {
+            Object.DestroyImmediate(offGridData);
+            Object.DestroyImmediate(offGridRoot);
+        }
+
+        // Also confirm hand-crafted Level_001.asset + Level_001_Layout.prefab pass with zero Errors and are untouched
+        var reworkedChecks = LevelDataValidator.Validate(level001);
+        foreach (var check in reworkedChecks)
         {
             Assert.AreNotEqual(LevelDataValidator.CheckResult.Error, check.Result,
                 $"Level_001 must not fail with Error [{check.Label}]: {check.Message}");
-
-            if (check.Label == "Grid Center Alignment" && check.Result == LevelDataValidator.CheckResult.Warning)
-            {
-                foundAlignmentWarning = true;
-                StringAssert.Contains("off-grid", check.Message);
-            }
         }
 
-        Assert.IsTrue(foundAlignmentWarning, "LevelDataValidator must report Level_001's off-grid Spawn/Exit as a Warning.");
         Assert.IsFalse(EditorUtility.IsDirty(level001), "Level_001.asset must not be modified.");
-        Assert.IsFalse(EditorUtility.IsDirty(level1Prefab), "Level 1.prefab must not be modified.");
+        Assert.IsFalse(EditorUtility.IsDirty(level1Prefab), "Level_001_Layout.prefab must not be modified.");
     }
 
     [Test]

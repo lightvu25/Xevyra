@@ -74,7 +74,7 @@ public static class PersistentRootPrefabBuilder
     /// Constructs and saves <see cref="PersistentRoot.DefaultPrefabAssetPath"/> with zero UI components,
     /// 4 serialized-inactive child containers, 18 core services, and verified ScriptableObject/Audio references.
     /// </summary>
-    [MenuItem("Tools/Gravita/Build PersistentRoot Prefab (TASK-09)")]
+    [MenuItem("Tools/Xevyra/Build PersistentRoot Prefab (TASK-09)")]
     public static GameObject BuildOrUpdatePrefab()
     {
         EnsureFolderRecursive(PrefabDirectoryAssetPath);

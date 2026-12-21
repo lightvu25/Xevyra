@@ -217,19 +217,19 @@ public static class MazePatternBootstrap
             }),
     };
 
-    [MenuItem("Tools/Gravita/Maze/Create Or Refresh Base Assets")]
+    [MenuItem("Tools/Xevyra/Maze/Create Or Refresh Base Assets")]
     public static void CreateOrRefreshBaseAssetsMenu()
     {
         CreateOrRefreshBaseAssets(forceOverwrite: false);
     }
 
-    [MenuItem("Tools/Gravita/Maze/Force Reset Base Assets")]
+    [MenuItem("Tools/Xevyra/Maze/Force Reset Base Assets")]
     public static void ForceResetBaseAssetsMenu()
     {
         CreateOrRefreshBaseAssets(forceOverwrite: true);
     }
 
-    [MenuItem("Tools/Gravita/Maze/Create Or Refresh Reference Maps")]
+    [MenuItem("Tools/Xevyra/Maze/Create Or Refresh Reference Maps")]
     public static void CreateOrRefreshReferenceMapsMenu()
     {
         CreateOrRefreshReferenceMaps();

@@ -18,8 +18,12 @@ MonoBehaviour:
     without hitting traps. Reach each room milestone before the timer runs out to
     claim event rewards!
   bannerBackgroundSprite: {fileID: 0}
+  bannerBackgroundFrames: []
   bannerIconSprite: {fileID: 0}
+  bannerIconFrames: []
   detailBannerSprite: {fileID: 0}
+  detailBannerFrames: []
+  bannerAnimationFps: 8
   bannerRewardAmount: 100
   bannerRewardIcon: {fileID: 9129518976865312520, guid: 6bb91eb172f65c54db725588800d7c94, type: 3}
   useFixedDateSchedule: 0

@@ -412,12 +412,14 @@ public class RuntimeLevelPopulator : MonoBehaviour
         if (countToSpawn <= 0 || pool == null || pool.Count == 0)
             return;
 
-        List<Vector2Int> candidates = CollectCandidateFloorCells(
-            workGrid,
-            occupiedCells,
-            forbiddenCells,
-            preferTraversedCells ? slideGraph : null,
-            rng);
+        List<Vector2Int> candidates = category == RunnerSpawnCategory.Pickup
+            ? CollectCoinTrailCells(workGrid, occupiedCells, forbiddenCells, slideGraph, rng)
+            : CollectCandidateFloorCells(
+                workGrid,
+                occupiedCells,
+                forbiddenCells,
+                preferTraversedCells ? slideGraph : null,
+                rng);
 
         int cursor = 0;
         for (int spawned = 0; spawned < countToSpawn && cursor < candidates.Count; )
@@ -470,8 +472,21 @@ public class RuntimeLevelPopulator : MonoBehaviour
         if (prefab == null || !workGrid.IsFloor(cell))
             return false;
 
-        if (category == RunnerSpawnCategory.Block && blocksSlideTraversal && profile.enforceSlideSolvability)
+        bool isStaticLethalHazard = category == RunnerSpawnCategory.Enemy
+            && prefab.GetComponent<Hazard>() != null
+            && prefab.GetComponent<HazardActivation>() == null
+            && prefab.GetComponent<SentinelDronePatrol>() == null;
+
+        if ((category == RunnerSpawnCategory.Block && blocksSlideTraversal && profile.enforceSlideSolvability)
+            || (isStaticLethalHazard && profile.enforceSlideSolvability))
         {
+            // Never allow a static lethal Hazard to block a 1-wide corridor choke
+            if (isStaticLethalHazard && IsOneWideCorridor(workGrid, cell))
+            {
+                report.RejectedForSolvability++;
+                return false;
+            }
+
             workGrid.SetCell(cell.x, cell.y, MazeCell.Wall);
             bool stillValid = IsSlideGraphValid(workGrid, requireExitStop);
             if (!stillValid)
@@ -480,6 +495,10 @@ public class RuntimeLevelPopulator : MonoBehaviour
                 report.RejectedForSolvability++;
                 return false;
             }
+
+            // Static hazards do not act as solid walls for subsequent drone routing or blocks; restore floor after safety proof
+            if (isStaticLethalHazard)
+                workGrid.SetCell(cell.x, cell.y, MazeCell.Floor);
         }
 
         Vector3 worldPos = new Vector3(
@@ -570,6 +589,100 @@ public class RuntimeLevelPopulator : MonoBehaviour
             return new[] { Vector2Int.zero };
 
         return new[] { Vector2Int.zero, bestDir * bestLength };
+    }
+
+    private static bool IsOneWideCorridor(MazeGrid grid, Vector2Int c)
+    {
+        bool wl = grid.IsWall(c + Vector2Int.left);
+        bool wr = grid.IsWall(c + Vector2Int.right);
+        bool wu = grid.IsWall(c + Vector2Int.up);
+        bool wd = grid.IsWall(c + Vector2Int.down);
+        return (wl && wr) || (wu && wd);
+    }
+
+    /// <summary>
+    /// Orders candidate pickup cells into crisp Tomb-of-the-Mask-style Coin leading trails:
+    /// 1-wide shafts/corridors first, then balanced checkerboard trails across traversed open chambers.
+    /// </summary>
+    private static List<Vector2Int> CollectCoinTrailCells(
+        MazeGrid grid,
+        HashSet<Vector2Int> occupiedCells,
+        HashSet<Vector2Int> forbiddenCells,
+        MazeSlideGraph slideGraph,
+        System.Random rng)
+    {
+        var corridorTrails = new List<Vector2Int>(64);
+        var chamberEven = new List<Vector2Int>(96);
+        var chamberOdd = new List<Vector2Int>(96);
+        var untraversedFallback = new List<Vector2Int>(32);
+
+        for (int y = 1; y < grid.Height - 1; y++)
+        {
+            for (int x = 1; x < grid.Width - 1; x++)
+            {
+                var c = new Vector2Int(x, y);
+                if (!grid.IsFloor(c) || occupiedCells.Contains(c) || forbiddenCells.Contains(c))
+                    continue;
+
+                bool traversed = slideGraph == null || slideGraph.IsCellTraversed(c);
+                if (!traversed)
+                {
+                    untraversedFallback.Add(c);
+                    continue;
+                }
+
+                if (IsOneWideCorridor(grid, c))
+                    corridorTrails.Add(c);
+                else if (((x + y) & 1) == 0)
+                    chamberEven.Add(c);
+                else
+                    chamberOdd.Add(c);
+            }
+        }
+
+        // Preserve contiguous 1-wide corridor lines, and interleave chamber coins evenly across ALL vertical bands
+        var ordered = new List<Vector2Int>(corridorTrails.Count + chamberEven.Count + chamberOdd.Count + untraversedFallback.Count);
+        ordered.AddRange(corridorTrails);
+        InterleaveEvenly(chamberEven, ordered);
+        ShuffleList(chamberOdd, rng);
+        ordered.AddRange(chamberOdd);
+        ShuffleList(untraversedFallback, rng);
+        ordered.AddRange(untraversedFallback);
+        return ordered;
+    }
+
+    /// <summary>
+    /// Appends items from <paramref name="source"/> in bit-reversed / strided order so any prefix
+    /// quota distributes Coins evenly from the bottom chamber all the way to the top chamber.
+    /// </summary>
+    private static void InterleaveEvenly(List<Vector2Int> source, List<Vector2Int> dest)
+    {
+        int n = source.Count;
+        if (n == 0)
+            return;
+
+        // Golden-ratio stride spreads prefix selections uniformly across the full vertical range
+        int stride = Mathf.Max(1, Mathf.RoundToInt(n * 0.6180339887f));
+        while (Gcd(stride, n) != 1)
+            stride++;
+
+        int idx = 0;
+        for (int i = 0; i < n; i++)
+        {
+            dest.Add(source[idx]);
+            idx = (idx + stride) % n;
+        }
+    }
+
+    private static int Gcd(int a, int b)
+    {
+        while (b != 0)
+        {
+            int t = a % b;
+            a = b;
+            b = t;
+        }
+        return Mathf.Max(1, a);
     }
 
     private static List<Vector2Int> CollectCandidateFloorCells(

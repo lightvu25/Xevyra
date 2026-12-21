@@ -19,7 +19,7 @@ public readonly struct MazePatternPlacement
 /// Registry of <see cref="MazePattern"/> modules used by the Maze Generator.
 /// Provides side-mask candidate lookup across allowed rotations and full library integrity validation.
 /// </summary>
-[CreateAssetMenu(menuName = "Gravita/Maze/Maze Pattern Library", fileName = "DefaultMazePatternLibrary")]
+[CreateAssetMenu(menuName = "Xevyra/Maze/Maze Pattern Library", fileName = "DefaultMazePatternLibrary")]
 public class MazePatternLibrary : ScriptableObject
 {
     public int libraryVersion = 1;

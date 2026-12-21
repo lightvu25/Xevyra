@@ -1,9 +1,9 @@
-# Gravita — Scene Split System Audit
+# Xevyra — Scene Split System Audit
 
-**Project**: `Puzzle 2D` (*Gravita*)  
+**Project**: `Puzzle 2D` (*Xevyra*)  
 **Unity Version**: `6000.4.0f1 (8cf496087c8f)` (URP 2D `17.4.0`)  
 **Git Branch / Commit**: `main` @ `26dc8dfa6ba66fdd4f924a12814cfd1030dbaf3e` (`26dc8df updated UIs and add more levels`)  
-**Planning Baseline Document**: `c:\Users\VuQuang\Downloads\GRAVITA_SCENE_ARCHITECTURE_MIGRATION_PLAN.md` *(noted: not yet committed inside `Documentation/Architecture/Plans/SCENE_ARCHITECTURE_MIGRATION_PLAN.md`)*  
+**Planning Baseline Document**: `c:\Users\VuQuang\Downloads\XEVYRA_SCENE_ARCHITECTURE_MIGRATION_PLAN.md` *(noted: not yet committed inside `Documentation/Architecture/Plans/SCENE_ARCHITECTURE_MIGRATION_PLAN.md`)*  
 **Prior Baseline Audit**: [SCENE_FLOW_AUDIT.md](file:///d:/UnityProject/Puzzle%202D/docs/SCENE_FLOW_AUDIT.md) *(located at `docs/SCENE_FLOW_AUDIT.md`)*  
 **Status**: **READ-ONLY SYSTEM AUDIT** — Zero code, scene, prefab, asset, or project-setting modifications were performed.
 
@@ -26,7 +26,7 @@ Direct inspection on `2026-11-26` confirms that the workspace changed significan
 
 ### 1.3 Verdict on Feasibility
 
-Migrating Gravita cleanly to `Loading.unity` -> `Bootstrap.unity` -> `MainMenu.unity` <-> `Gameplay.unity` with a dedicated `PersistentRoot` is **architecturally feasible and maintainable (`Medium` risk, localized to ~`12` C# scripts + scene cleanup/wiring)**, provided:
+Migrating Xevyra cleanly to `Loading.unity` -> `Bootstrap.unity` -> `MainMenu.unity` <-> `Gameplay.unity` with a dedicated `PersistentRoot` is **architecturally feasible and maintainable (`Medium` risk, localized to ~`12` C# scripts + scene cleanup/wiring)**, provided:
 * All cross-boundary direct calls (`CampaignMapUI`, `RunnerUI`, `EventDetailPopupUI`, `LevelFlowController.ReturnToMap`, `MazeRunnerService.AbandonRunToMenu`) are replaced by a typed `GameplaySessionContext` launch/return handoff and hardened static `SceneLoader`.
 * `PersistentRoot` owns application-lifetime singletons once via a single root guard, removing `PersistentServices`, `AudioSystems`, and `GameInput` duplication between `Bootstrap`, `MainMenu`, and `Gameplay`.
 * Persistent observers (`AnalyticsEventObserver`, `GoogleMobileAdsInterstitialService`) migrate off `LevelFlowController` instance events onto static `LevelEvents`.
@@ -45,7 +45,7 @@ Migrating Gravita cleanly to `Loading.unity` -> `Bootstrap.unity` -> `MainMenu.u
 * **Render Pipeline / Android Settings** (`Packages/manifest.json`, `ProjectSettings/ProjectSettings.asset`): URP `17.4.0`, Android bundle `com.game.firebasedb`, `DOTWEEN;GOOGLE_PLAY_GAMES;UNITY_MCP_READY;UNITY_MCP_DEPS_52`
 * **Path Conflict Note** (`SCENE_ARCHITECTURE_MIGRATION_PLAN.md §1`):
   * Prompt references `Documentation/Architecture/Plans/SCENE_ARCHITECTURE_MIGRATION_PLAN.md` and `SCENE_FLOW_AUDIT.md` at repo root.
-  * On disk at audit time, the migration plan resides at `c:\Users\VuQuang\Downloads\GRAVITA_SCENE_ARCHITECTURE_MIGRATION_PLAN.md`, and the prior audit resides at [docs/SCENE_FLOW_AUDIT.md](file:///d:/UnityProject/Puzzle%202D/docs/SCENE_FLOW_AUDIT.md). Both were read in full.
+  * On disk at audit time, the migration plan resides at `c:\Users\VuQuang\Downloads\XEVYRA_SCENE_ARCHITECTURE_MIGRATION_PLAN.md`, and the prior audit resides at [docs/SCENE_FLOW_AUDIT.md](file:///d:/UnityProject/Puzzle%202D/docs/SCENE_FLOW_AUDIT.md). Both were read in full.
 
 ### 2.2 Uncommitted Working Tree Status (`git status --short`)
 
@@ -53,7 +53,7 @@ The working tree has **`23` modified/deleted tracked paths** and **`24` untracke
 
 | Git State | Count | Notable Affected Paths |
 | :--- | :---: | :--- |
-| **Modified (`M`)** | `17` | `.csproj` files (`2`), `NuGet` MCP DLLs (`3`), `LevelNodeWidget.prefab`, `PowerItemCard.prefab`, `LoadingScreen.cs`, `SceneLoader.cs`, `BootstrapUI.cs`, `MainMenuUI.cs`, `RewardUI.cs`, `AllUIPanelsFunctionalTests.cs`, `GravitaNewSystemsVerificationTests.cs`, `Power.aseprite*`, `Loading.aseprite*`, `Packages/manifest.json`, `packages-lock.json`, `EditorBuildSettings.asset`, `ProjectSettings.asset` |
+| **Modified (`M`)** | `17` | `.csproj` files (`2`), `NuGet` MCP DLLs (`3`), `LevelNodeWidget.prefab`, `PowerItemCard.prefab`, `LoadingScreen.cs`, `SceneLoader.cs`, `BootstrapUI.cs`, `MainMenuUI.cs`, `RewardUI.cs`, `AllUIPanelsFunctionalTests.cs`, `XevyraNewSystemsVerificationTests.cs`, `Power.aseprite*`, `Loading.aseprite*`, `Packages/manifest.json`, `packages-lock.json`, `EditorBuildSettings.asset`, `ProjectSettings.asset` |
 | **Deleted (`D`)** | `6` | `Assets/Scenes/GameScene.unity` (+`.meta`), `Assets/Scenes/LoadingScene.unity` (+`.meta`), `Assets/Sprites/UI/Respond/*` (`3` files) |
 | **Untracked (`??`)** | `24` baseline (+`Documentation/` added by this planning task) | `Assets/Scenes/{Gameplay,Loading,MainMenu,OldMain}.unity` (+`.meta`), `Assets/Animation/UI/` (`Loading.anim`, `Loading.controller`), `RewardItemWidget.cs`, new Aseprite/PNG/Logo sprites *(note: `docs/` including `docs/SCENE_FLOW_AUDIT.md` is excluded by `.gitignore:73`)* |
 

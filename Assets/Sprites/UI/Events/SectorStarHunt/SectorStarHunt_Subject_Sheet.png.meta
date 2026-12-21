@@ -1,0 +1,387 @@
+fileFormatVersion: 2
+guid: 05964dcea212581448ec29af9e5cac5a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8539122337204759527
+    second: SectorStarHunt_Subject_Sheet_0
+  - first:
+      213: 880646936360747023
+    second: SectorStarHunt_Subject_Sheet_1
+  - first:
+      213: 252462054157518199
+    second: SectorStarHunt_Subject_Sheet_2
+  - first:
+      213: 3438887232359761635
+    second: SectorStarHunt_Subject_Sheet_3
+  - first:
+      213: -8642414663906554455
+    second: SectorStarHunt_Subject_Sheet_4
+  - first:
+      213: -3094522158993179031
+    second: SectorStarHunt_Subject_Sheet_5
+  - first:
+      213: -8585841280308006020
+    second: SectorStarHunt_Subject_Sheet_6
+  - first:
+      213: -5872545970350911025
+    second: SectorStarHunt_Subject_Sheet_7
+  - first:
+      213: 34829274705832481
+    second: SectorStarHunt_Subject_Sheet_8
+  - first:
+      213: 8846631117220048860
+    second: SectorStarHunt_Subject_Sheet_9
+  - first:
+      213: 3236098766144225917
+    second: SectorStarHunt_Subject_Sheet_10
+  - first:
+      213: -1223032872611174862
+    second: SectorStarHunt_Subject_Sheet_11
+  - first:
+      213: 4374787223692849763
+    second: SectorStarHunt_Subject_Sheet_12
+  - first:
+      213: 1059766493332871215
+    second: SectorStarHunt_Subject_Sheet_13
+  - first:
+      213: -6741638679482587761
+    second: SectorStarHunt_Subject_Sheet_14
+  - first:
+      213: -1952553183722633560
+    second: SectorStarHunt_Subject_Sheet_15
+  - first:
+      213: 1113668242628362391
+    second: SectorStarHunt_Subject_Sheet_16
+  - first:
+      213: -442847340695114167
+    second: SectorStarHunt_Subject_Sheet_17
+  - first:
+      213: -1393216976974811818
+    second: SectorStarHunt_Subject_Sheet_18
+  - first:
+      213: -3488508706603795171
+    second: SectorStarHunt_Subject_Sheet_19
+  - first:
+      213: -429283833754556500
+    second: SectorStarHunt_Subject_Sheet_20
+  - first:
+      213: -737055619570872272
+    second: SectorStarHunt_Subject_Sheet_21
+  - first:
+      213: 7740869714188872102
+    second: SectorStarHunt_Subject_Sheet_22
+  - first:
+      213: 3329061298741466892
+    second: SectorStarHunt_Subject_Sheet_23
+  - first:
+      213: -5789287697121858046
+    second: SectorStarHunt_Subject_Sheet_24
+  - first:
+      213: -6545718539368954514
+    second: SectorStarHunt_Subject_Sheet_25
+  - first:
+      213: -7078206276690025434
+    second: SectorStarHunt_Subject_Sheet_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SectorStarHunt_Subject_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 100
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9149e4df971fe7980800000000000000
+      internalID: -8539122337204759527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SectorStarHunt_Subject_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 0
+        width: 100
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00815609bfa83c00800000000000000
+      internalID: 880646936360747023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SectorStarHunt_Subject_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 100
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 775035196ece08300800000000000000
+      internalID: 252462054157518199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SectorStarHunt_Subject_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 100
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e60e63c7b169bf20800000000000000
+      internalID: 3438887232359761635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SectorStarHunt_Subject_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 100
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ad093417a9ff0880800000000000000
+      internalID: -8642414663906554455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SectorStarHunt_Subject_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 0
+        width: 100
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ef2abed7c0e05d0800000000000000
+      internalID: -3094522158993179031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SectorStarHunt_Subject_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 100
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c733b5568d6f8d880800000000000000
+      internalID: -8585841280308006020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 963969f8406466144a2c049b2257ba84
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":7.0,"y":1.0},"gridSpriteSize":{"x":100.0,"y":100.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      SectorStarHunt_Subject_Sheet_0: -8539122337204759527
+      SectorStarHunt_Subject_Sheet_1: 880646936360747023
+      SectorStarHunt_Subject_Sheet_2: 252462054157518199
+      SectorStarHunt_Subject_Sheet_3: 3438887232359761635
+      SectorStarHunt_Subject_Sheet_4: -8642414663906554455
+      SectorStarHunt_Subject_Sheet_5: -3094522158993179031
+      SectorStarHunt_Subject_Sheet_6: -8585841280308006020
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

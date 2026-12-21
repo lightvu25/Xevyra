@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75843622abe6a4e4e83942ec1c339387, type: 3}
+  m_Name: Event_NeonMazeRush
+  m_EditorClassIdentifier: Assembly-CSharp::GameEventDefinition
+  eventId: event_neon_maze_rush
+  title: NEON MAZE RUSH
+  detailRulesText: Dive into Maze Runner mode and clear stitched rooms continuously
+    without hitting traps. Reach each room milestone before the timer runs out to
+    claim event rewards!
+  bannerBackgroundSprite: {fileID: -1031224994419394128, guid: 1ec22ac968e6f8347b25219570dc3e54, type: 3}
+  bannerBackgroundFrames:
+  - {fileID: -1031224994419394128, guid: 1ec22ac968e6f8347b25219570dc3e54, type: 3}
+  - {fileID: -1714007196, guid: 1ec22ac968e6f8347b25219570dc3e54, type: 3}
+  - {fileID: 509635875, guid: 1ec22ac968e6f8347b25219570dc3e54, type: 3}
+  - {fileID: -552779963, guid: 1ec22ac968e6f8347b25219570dc3e54, type: 3}
+  - {fileID: -706663603, guid: 1ec22ac968e6f8347b25219570dc3e54, type: 3}
+  - {fileID: -1103933208, guid: 1ec22ac968e6f8347b25219570dc3e54, type: 3}
+  - {fileID: 1670475621, guid: 1ec22ac968e6f8347b25219570dc3e54, type: 3}
+  bannerIconSprite: {fileID: -2068144187369104125, guid: cbcd1654c29e1444da3af6dbf4c1cc1f, type: 3}
+  bannerIconFrames:
+  - {fileID: -2068144187369104125, guid: cbcd1654c29e1444da3af6dbf4c1cc1f, type: 3}
+  - {fileID: -1530864912003077424, guid: cbcd1654c29e1444da3af6dbf4c1cc1f, type: 3}
+  - {fileID: -8313317494601518342, guid: cbcd1654c29e1444da3af6dbf4c1cc1f, type: 3}
+  - {fileID: 6548692577481748497, guid: cbcd1654c29e1444da3af6dbf4c1cc1f, type: 3}
+  - {fileID: 4988309208828945486, guid: cbcd1654c29e1444da3af6dbf4c1cc1f, type: 3}
+  - {fileID: 3510410107958038015, guid: cbcd1654c29e1444da3af6dbf4c1cc1f, type: 3}
+  - {fileID: -962849403652137545, guid: cbcd1654c29e1444da3af6dbf4c1cc1f, type: 3}
+  detailBannerSprite: {fileID: 0}
+  detailBannerFrames: []
+  bannerAnimationFps: 8
+  bannerRewardAmount: 100
+  bannerRewardIcon: {fileID: 9129518976865312520, guid: 6bb91eb172f65c54db725588800d7c94, type: 3}
+  useFixedDateSchedule: 0
+  startDateIso: 
+  durationDays: 7
+  hideWhenExpired: 0
+  gameplayMode: 0
+  progressMode: 0
+  bannerAction: 0
+  ctaButtonLabel: PLAY MAZE RUNNER
+  ctaActionType: 2
+  ctaTargetPanel: 13
+  ctaRunnerMode: 0
+  tasks:
+  - taskId: rush_rooms_03
+    title: Clear 3 Total Runner Rooms
+    objectiveKind: 2
+    missionType: 0
+    target: 3
+    rewardType: 0
+    rewardAmount: 100
+    rewardPowerUpId: breaker
+    rewardCosmeticId: 
+    rewardIcon: {fileID: 0}
+  - taskId: rush_best_05
+    title: Reach Room 5 in a Runner Run
+    objectiveKind: 1
+    missionType: 0
+    target: 5
+    rewardType: 1
+    rewardAmount: 10
+    rewardPowerUpId: breaker
+    rewardCosmeticId: 
+    rewardIcon: {fileID: 0}
+  - taskId: rush_rooms_12
+    title: Clear 12 Total Runner Rooms
+    objectiveKind: 2
+    missionType: 0
+    target: 12
+    rewardType: 2
+    rewardAmount: 2
+    rewardPowerUpId: breaker
+    rewardCosmeticId: 
+    rewardIcon: {fileID: 0}
+  eventLevels: []
+  perStageFirstClearCoins: 25
+  allowReplayAfterCompletion: 1
+  milestones: []
+  completionReward:
+    rewardType: 0
+    rewardAmount: 0
+    rewardPowerUpId: breaker
+    rewardCosmeticId: 
+    rewardIcon: {fileID: 0}
+  enableLeaderboard: 0
+  leaderboardMetric: 0
+  leaderboardKey: 

@@ -7,10 +7,25 @@ using UnityEngine;
 /// </summary>
 public enum MazePaintBrush
 {
-    Wall  = 0,
-    Floor = 1,
-    Spawn = 2,
-    Exit  = 3,
+    Wall           = 0,
+    Floor          = 1,
+    Spawn          = 2,
+    Exit           = 3,
+    Star           = 4,
+    Coin           = 5,
+    Hazard         = 6,
+    GravityBlock   = 7,
+    BrakeTile      = 8,
+    WedgeSlash     = 9,
+    WedgeBackslash = 10,
+    CrackedBlock   = 11,
+    BrittleFloor   = 12,
+    FailingTile    = 13,
+    VectorPadUp    = 14,
+    VectorPadDown  = 15,
+    VectorPadLeft  = 16,
+    VectorPadRight = 17,
+    ClearFeature   = 18,
 }
 
 /// <summary>
@@ -36,6 +51,7 @@ public sealed class MazePreviewSession
 
     public MazeGrid PreviewGrid { get; private set; }
     public MazeValidationReport Validation { get; private set; }
+    public MazeBlueprintReport BlueprintReport { get; private set; }
     public MazeScoreBreakdown Score { get; private set; }
     public MazePlacementTelemetry Telemetry { get; private set; }
     public IReadOnlyList<MazePlacedModule> PlacedModules { get; private set; } = Array.Empty<MazePlacedModule>();
@@ -55,17 +71,20 @@ public sealed class MazePreviewSession
         public readonly MazeGrid Grid;
         public readonly bool HadManualEdits;
         public readonly MazeValidationReport Validation;
+        public readonly MazeBlueprintReport BlueprintReport;
         public readonly MazeScoreBreakdown Score;
 
         public PreviewHistoryEntry(
             MazeGrid grid,
             bool hadManualEdits,
             MazeValidationReport validation,
+            MazeBlueprintReport blueprintReport,
             MazeScoreBreakdown score)
         {
             Grid = grid;
             HadManualEdits = hadManualEdits;
             Validation = validation;
+            BlueprintReport = blueprintReport;
             Score = score;
         }
     }
@@ -81,19 +100,29 @@ public sealed class MazePreviewSession
     /// or was mutated after <see cref="Validation"/> was computed.
     /// </summary>
     public bool IsValidationStale =>
-        PreviewGrid != null && (Validation == null || !Validation.IsFreshFor(PreviewGrid));
+        PreviewGrid != null
+        && (Validation == null
+            || !Validation.IsFreshFor(PreviewGrid)
+            || (PreviewGrid.HasAnyFeatures() && (BlueprintReport == null || !BlueprintReport.IsFreshFor(PreviewGrid))));
 
     /// <summary>
     /// Gate condition for Phase 5 Apply: true ONLY when a preview exists, validation is fresh
     /// (<c>Validation.GridRevision == PreviewGrid.Revision</c>), zero hard errors exist,
-    /// and no profile configuration error is active.
+    /// mechanic-aware blueprint validation passes when features are present, and no profile configuration error is active.
     /// </summary>
-    public bool CanApply =>
-        PreviewGrid != null
-        && Validation != null
-        && Validation.IsFreshFor(PreviewGrid)
-        && Validation.IsValid
-        && (Score == null || !Score.HasConfigError);
+    public bool CanApply
+    {
+        get
+        {
+            if (PreviewGrid == null || IsValidationStale)
+                return false;
+            if (Score != null && Score.HasConfigError)
+                return false;
+            if (PreviewGrid.HasAnyFeatures())
+                return BlueprintReport != null && BlueprintReport.IsFreshFor(PreviewGrid) && BlueprintReport.IsValid;
+            return Validation != null && Validation.IsFreshFor(PreviewGrid) && Validation.IsValid;
+        }
+    }
 
     public bool CanUndo => undoStack.Count > 0;
     public bool CanRedo => redoStack.Count > 0;
@@ -104,7 +133,10 @@ public sealed class MazePreviewSession
         {
             if (PreviewGrid == null) return MazePreviewStatus.Empty;
             if (IsValidationStale) return MazePreviewStatus.Stale;
-            if (!Validation.IsValid || (Score != null && Score.HasConfigError)) return MazePreviewStatus.Invalid;
+            if (Score != null && Score.HasConfigError) return MazePreviewStatus.Invalid;
+            if (PreviewGrid.HasAnyFeatures())
+                return BlueprintReport != null && BlueprintReport.IsValid ? MazePreviewStatus.Valid : MazePreviewStatus.Invalid;
+            if (!Validation.IsValid) return MazePreviewStatus.Invalid;
             return MazePreviewStatus.Valid;
         }
     }
@@ -130,6 +162,7 @@ public sealed class MazePreviewSession
         {
             PreviewGrid = null;
             Validation = null;
+            BlueprintReport = null;
             Score = result.Score;
             Telemetry = default;
             PlacedModules = Array.Empty<MazePlacedModule>();
@@ -139,11 +172,87 @@ public sealed class MazePreviewSession
 
         PreviewGrid = result.Grid;
         Validation = result.Validation;
+        bool requireExitStop = request.Profile == null || request.Profile.requireExitOnStopCell;
+        BlueprintReport = MazeBlueprintSolver.Solve(
+            PreviewGrid,
+            requireExitOnStopCell: requireExitStop,
+            requireExitAtFarEnd: false,
+            requireAllStarsBeforeExit: PreviewGrid.CountFeatures(MazeCellFeature.Star) > 0);
         Score = result.Score;
         Telemetry = result.Telemetry;
         PlacedModules = result.PlacedModules ?? Array.Empty<MazePlacedModule>();
         StatusBannerMessage = BuildStatusSummary();
         return result;
+    }
+
+    /// <summary>
+    /// Loads an annotated or base ASCII text block directly into the preview buffer and validates it.
+    /// </summary>
+    public bool LoadFromAnnotatedAscii(string rawAscii, MazeDifficultyProfile activeProfile, out string error)
+    {
+        error = null;
+        EndPaintStroke();
+        if (string.IsNullOrWhiteSpace(rawAscii))
+        {
+            error = "ASCII input is empty.";
+            GenerationFailure = error;
+            return false;
+        }
+
+        string[] lines = rawAscii.Replace("\r\n", "\n").Split('\n');
+        var trimmed = new List<string>(lines.Length);
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string s = lines[i].Trim();
+            if (s.Length > 0)
+                trimmed.Add(s);
+        }
+
+        if (trimmed.Count < 3)
+        {
+            error = "ASCII maze must have at least 3 non-empty rows.";
+            GenerationFailure = error;
+            return false;
+        }
+
+        try
+        {
+            PreviewGrid = MazeGrid.FromAnnotatedAsciiLines(trimmed);
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+            GenerationFailure = error;
+            return false;
+        }
+
+        undoStack.Clear();
+        redoStack.Clear();
+        LastSeedUsed = 0;
+        LastAttemptsUsed = 1;
+        LastPresetUsed = MazeSizePreset.Custom;
+        HasManualEdits = true;
+        Telemetry = default;
+        PlacedModules = Array.Empty<MazePlacedModule>();
+        GenerationWarning = null;
+        GenerationFailure = null;
+
+        Revalidate(activeProfile);
+        return true;
+    }
+
+    /// <summary>
+    /// Loads a curated <see cref="MazeLevelBlueprintAsset"/> into the preview buffer and validates it.
+    /// </summary>
+    public bool LoadFromBlueprintAsset(MazeLevelBlueprintAsset asset, MazeDifficultyProfile activeProfile, out string error)
+    {
+        if (asset == null || asset.annotatedRows == null || asset.annotatedRows.Length == 0)
+        {
+            error = "Blueprint asset is null or has empty rows.";
+            return false;
+        }
+
+        return LoadFromAnnotatedAscii(string.Join("\n", asset.annotatedRows), activeProfile, out error);
     }
 
     /// <summary>
@@ -211,7 +320,7 @@ public sealed class MazePreviewSession
 
         if (!strokeSnapshotRecorded)
         {
-            PushUndoSnapshot(new PreviewHistoryEntry(PreviewGrid.Clone(), HasManualEdits, Validation, Score));
+            PushUndoSnapshot(new PreviewHistoryEntry(PreviewGrid.Clone(), HasManualEdits, Validation, BlueprintReport, Score));
             redoStack.Clear();
             strokeSnapshotRecorded = true;
         }
@@ -230,6 +339,8 @@ public sealed class MazePreviewSession
             case MazePaintBrush.Spawn:
                 if (PreviewGrid.GetCell(gx, gy) != MazeCell.Floor)
                     changed |= PreviewGrid.SetCell(gx, gy, MazeCell.Floor);
+                if (PreviewGrid.GetFeature(gx, gy) != MazeCellFeature.None)
+                    changed |= PreviewGrid.SetFeature(gx, gy, MazeCellFeature.None);
                 if (PreviewGrid.Exit == coord)
                     changed |= PreviewGrid.SetExit(null);
                 changed |= PreviewGrid.SetSpawn(coord);
@@ -238,9 +349,26 @@ public sealed class MazePreviewSession
             case MazePaintBrush.Exit:
                 if (PreviewGrid.GetCell(gx, gy) != MazeCell.Floor)
                     changed |= PreviewGrid.SetCell(gx, gy, MazeCell.Floor);
+                if (PreviewGrid.GetFeature(gx, gy) != MazeCellFeature.None)
+                    changed |= PreviewGrid.SetFeature(gx, gy, MazeCellFeature.None);
                 if (PreviewGrid.Spawn == coord)
                     changed |= PreviewGrid.SetSpawn(null);
                 changed |= PreviewGrid.SetExit(coord);
+                break;
+
+            case MazePaintBrush.ClearFeature:
+                changed = PreviewGrid.SetFeature(gx, gy, MazeCellFeature.None);
+                break;
+
+            default:
+                if (TryBrushToFeature(brush, out MazeCellFeature feature))
+                {
+                    if (PreviewGrid.Spawn == coord)
+                        changed |= PreviewGrid.SetSpawn(null);
+                    if (PreviewGrid.Exit == coord)
+                        changed |= PreviewGrid.SetExit(null);
+                    changed |= PreviewGrid.SetFeature(gx, gy, feature);
+                }
                 break;
         }
 
@@ -261,6 +389,7 @@ public sealed class MazePreviewSession
         if (PreviewGrid == null)
         {
             Validation = null;
+            BlueprintReport = null;
             Score = null;
             StatusBannerMessage = "No preview grid loaded.";
             return null;
@@ -268,6 +397,11 @@ public sealed class MazePreviewSession
 
         bool requireExitOnStop = profile == null || profile.requireExitOnStopCell;
         Validation = MazeValidator.Validate(PreviewGrid, requireExitOnStopCell: requireExitOnStop);
+        BlueprintReport = MazeBlueprintSolver.Solve(
+            PreviewGrid,
+            requireExitOnStopCell: requireExitOnStop,
+            requireExitAtFarEnd: false,
+            requireAllStarsBeforeExit: PreviewGrid.CountFeatures(MazeCellFeature.Star) > 0);
 
         MazePlacementTelemetry activeTelemetry = HasManualEdits ? default : Telemetry;
         Score = profile != null
@@ -284,7 +418,7 @@ public sealed class MazePreviewSession
             return false;
 
         EndPaintStroke();
-        redoStack.Add(new PreviewHistoryEntry(PreviewGrid.Clone(), HasManualEdits, Validation, Score));
+        redoStack.Add(new PreviewHistoryEntry(PreviewGrid.Clone(), HasManualEdits, Validation, BlueprintReport, Score));
         int last = undoStack.Count - 1;
         PreviewHistoryEntry restored = undoStack[last];
         undoStack.RemoveAt(last);
@@ -292,6 +426,7 @@ public sealed class MazePreviewSession
         PreviewGrid = restored.Grid;
         HasManualEdits = restored.HadManualEdits;
         Validation = restored.Validation;
+        BlueprintReport = restored.BlueprintReport;
         Score = restored.Score;
 
         if (Validation != null && Validation.IsFreshFor(PreviewGrid) && activeProfile != null)
@@ -307,7 +442,7 @@ public sealed class MazePreviewSession
             return false;
 
         EndPaintStroke();
-        undoStack.Add(new PreviewHistoryEntry(PreviewGrid.Clone(), HasManualEdits, Validation, Score));
+        undoStack.Add(new PreviewHistoryEntry(PreviewGrid.Clone(), HasManualEdits, Validation, BlueprintReport, Score));
         int last = redoStack.Count - 1;
         PreviewHistoryEntry restored = redoStack[last];
         redoStack.RemoveAt(last);
@@ -315,6 +450,7 @@ public sealed class MazePreviewSession
         PreviewGrid = restored.Grid;
         HasManualEdits = restored.HadManualEdits;
         Validation = restored.Validation;
+        BlueprintReport = restored.BlueprintReport;
         Score = restored.Score;
 
         if (Validation != null && Validation.IsFreshFor(PreviewGrid) && activeProfile != null)
@@ -329,11 +465,19 @@ public sealed class MazePreviewSession
     /// </summary>
     public MazeMapData CreateValidatedMapData(string profileId, int libraryVersion)
     {
-        if (!CanApply || Validation.SlideGraph == null)
+        if (!CanApply)
+            return null;
+
+        bool useBlueprint = PreviewGrid.HasAnyFeatures() && BlueprintReport != null;
+        if (!useBlueprint && (Validation == null || Validation.SlideGraph == null))
             return null;
 
         var asset = ScriptableObject.CreateInstance<MazeMapData>();
-        MazeSlideGraph g = Validation.SlideGraph;
+        var stops = useBlueprint ? BlueprintReport.SolutionStops : Validation.SlideGraph.SolutionStops;
+        var directions = useBlueprint ? BlueprintReport.SolutionDirections : Validation.SlideGraph.SolutionDirections;
+        int decisionCount = useBlueprint ? BlueprintReport.DecisionStopsOnSolution : Validation.SlideGraph.DecisionStopsOnSolution;
+        int loopCount = useBlueprint ? 0 : Validation.SlideGraph.StopGraphLoops;
+
         asset.PopulateFromGrid(
             grid: PreviewGrid,
             generationSeed: LastSeedUsed,
@@ -342,10 +486,10 @@ public sealed class MazePreviewSession
             libVersion: libraryVersion,
             score: Score != null ? Score.QualityScore : 0f,
             fit: Score != null ? Score.DifficultyFit : 0f,
-            stops: g.SolutionStops,
-            directions: g.SolutionDirections,
-            decisionCount: g.DecisionStopsOnSolution,
-            loopCount: g.StopGraphLoops);
+            stops: stops,
+            directions: directions,
+            decisionCount: decisionCount,
+            loopCount: loopCount);
         return asset;
     }
 
@@ -378,14 +522,45 @@ public sealed class MazePreviewSession
         return false;
     }
 
-    private bool WillBrushMutateCell(Vector2Int coord, MazePaintBrush brush) => brush switch
+    private bool WillBrushMutateCell(Vector2Int coord, MazePaintBrush brush)
     {
-        MazePaintBrush.Wall  => PreviewGrid.GetCell(coord) != MazeCell.Wall,
-        MazePaintBrush.Floor => PreviewGrid.GetCell(coord) != MazeCell.Floor,
-        MazePaintBrush.Spawn => PreviewGrid.Spawn != coord || PreviewGrid.GetCell(coord) != MazeCell.Floor || PreviewGrid.Exit == coord,
-        MazePaintBrush.Exit  => PreviewGrid.Exit != coord || PreviewGrid.GetCell(coord) != MazeCell.Floor || PreviewGrid.Spawn == coord,
-        _                    => false,
-    };
+        if (brush == MazePaintBrush.Wall)
+            return PreviewGrid.GetCell(coord) != MazeCell.Wall;
+        if (brush == MazePaintBrush.Floor)
+            return PreviewGrid.GetCell(coord) != MazeCell.Floor;
+        if (brush == MazePaintBrush.Spawn)
+            return PreviewGrid.Spawn != coord || PreviewGrid.GetCell(coord) != MazeCell.Floor || PreviewGrid.Exit == coord || PreviewGrid.GetFeature(coord) != MazeCellFeature.None;
+        if (brush == MazePaintBrush.Exit)
+            return PreviewGrid.Exit != coord || PreviewGrid.GetCell(coord) != MazeCell.Floor || PreviewGrid.Spawn == coord || PreviewGrid.GetFeature(coord) != MazeCellFeature.None;
+        if (brush == MazePaintBrush.ClearFeature)
+            return PreviewGrid.GetFeature(coord) != MazeCellFeature.None;
+        if (TryBrushToFeature(brush, out MazeCellFeature feature))
+            return PreviewGrid.GetFeature(coord) != feature || PreviewGrid.GetCell(coord) != MazeCell.Floor || PreviewGrid.Spawn == coord || PreviewGrid.Exit == coord;
+        return false;
+    }
+
+    private static bool TryBrushToFeature(MazePaintBrush brush, out MazeCellFeature feature)
+    {
+        feature = brush switch
+        {
+            MazePaintBrush.Star           => MazeCellFeature.Star,
+            MazePaintBrush.Coin           => MazeCellFeature.Coin,
+            MazePaintBrush.Hazard         => MazeCellFeature.Hazard,
+            MazePaintBrush.GravityBlock   => MazeCellFeature.GravityBlock,
+            MazePaintBrush.BrakeTile      => MazeCellFeature.BrakeTile,
+            MazePaintBrush.WedgeSlash     => MazeCellFeature.WedgeSlash,
+            MazePaintBrush.WedgeBackslash => MazeCellFeature.WedgeBackslash,
+            MazePaintBrush.CrackedBlock   => MazeCellFeature.CrackedBlock,
+            MazePaintBrush.BrittleFloor   => MazeCellFeature.BrittleFloor,
+            MazePaintBrush.FailingTile    => MazeCellFeature.FailingTile,
+            MazePaintBrush.VectorPadUp    => MazeCellFeature.VectorPadUp,
+            MazePaintBrush.VectorPadDown  => MazeCellFeature.VectorPadDown,
+            MazePaintBrush.VectorPadLeft  => MazeCellFeature.VectorPadLeft,
+            MazePaintBrush.VectorPadRight => MazeCellFeature.VectorPadRight,
+            _                             => MazeCellFeature.None,
+        };
+        return feature != MazeCellFeature.None;
+    }
 
     private void PushUndoSnapshot(PreviewHistoryEntry snapshot)
     {
@@ -396,6 +571,13 @@ public sealed class MazePreviewSession
 
     private string BuildStatusSummary()
     {
+        if (Status == MazePreviewStatus.Invalid && PreviewGrid != null && PreviewGrid.HasAnyFeatures() && BlueprintReport != null && !BlueprintReport.IsValid)
+            return $"INVALID BLUEPRINT ({BlueprintReport.Errors.Count} error(s)) — Apply is locked.";
+
+        int moves = BlueprintReport != null && BlueprintReport.IsSolvable
+            ? BlueprintReport.ShortestSolutionMoves
+            : (Validation != null && Validation.SlideGraph != null ? Validation.SlideGraph.SolutionMoves : 0);
+
         return Status switch
         {
             MazePreviewStatus.Empty   => "No preview generated yet.",
@@ -404,7 +586,7 @@ public sealed class MazePreviewSession
                 ? $"INVALID CONFIG ({Score.ConfigError}) — Apply is locked."
                 : $"INVALID ({Validation.ErrorCount} hard error(s)) — Apply is locked.",
             MazePreviewStatus.Valid   =>
-                $"VALID — {Validation.SlideGraph.SolutionMoves} moves, 0 soft-locks"
+                $"VALID — {moves} moves, 0 soft-locks"
                 + (Score != null ? $", Quality {Score.QualityScore:F1}, Fit {Score.DifficultyFit:F1}" : string.Empty),
             _ => string.Empty,
         };

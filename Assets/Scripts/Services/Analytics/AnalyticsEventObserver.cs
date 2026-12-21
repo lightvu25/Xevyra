@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Central observer bridging gameplay, progression, currency ledger, Power Skills,
-/// Ads, IAP, and Mission events into <see cref="AnalyticsService"/> (Gravita Economy GDD §13).
+/// Ads, IAP, and Mission events into <see cref="AnalyticsService"/> (Xevyra Economy GDD §13).
 /// </summary>
 public class AnalyticsEventObserver : MonoBehaviour, IPersistentManagedService
 {

@@ -2,10 +2,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Persisted asset storing a generated or preview-edited Gravita maze, its generation provenance,
+/// Persisted asset storing a generated or preview-edited Xevyra maze, its generation provenance,
 /// and its validated shortest stop-state solution path.
 /// </summary>
-[CreateAssetMenu(menuName = "Gravita/Maze/Maze Map Data", fileName = "MazeMapData")]
+[CreateAssetMenu(menuName = "Xevyra/Maze/Maze Map Data", fileName = "MazeMapData")]
 public class MazeMapData : ScriptableObject
 {
     public const int CurrentGeneratorVersion = 1;
@@ -33,13 +33,18 @@ public class MazeMapData : ScriptableObject
     [Header("Top-to-Bottom ASCII Grid ('#' = Wall, '.' = Floor, 'S' = Spawn, 'E' = Exit)")]
     public string[] rows;
 
+    [Header("Optional Annotated ASCII Grid (includes '*', 'c', 'X', 'G', '/', '\\', 'K', 'B', etc.)")]
+    public string[] annotatedRows;
+
     [Header("Shortest Verified Stop Sequence (Spawn -> ... -> Exit)")]
     public List<Vector2Int> solutionStops = new List<Vector2Int>();
     public List<MazeDir> solutionDirections = new List<MazeDir>();
 
     public MazeGrid ToMazeGrid()
     {
-        MazeGrid grid = MazeGrid.FromAsciiLines(rows);
+        MazeGrid grid = annotatedRows != null && annotatedRows.Length > 0
+            ? MazeGrid.FromAnnotatedAsciiLines(annotatedRows)
+            : MazeGrid.FromAsciiLines(rows);
         grid.SetSpawn(spawn);
         grid.SetExit(exit);
         return grid;
@@ -70,6 +75,7 @@ public class MazeMapData : ScriptableObject
         spawn = grid.Spawn ?? Vector2Int.zero;
         exit = grid.Exit ?? Vector2Int.zero;
         rows = grid.ToAsciiLines(includeMarkers: true);
+        annotatedRows = grid.HasAnyFeatures() ? grid.ToAnnotatedAsciiLines(includeMarkers: true) : System.Array.Empty<string>();
 
         solutionStops.Clear();
         if (stops != null)

@@ -16,7 +16,7 @@ using UnityEngine.UI;
 /// </summary>
 public class SystemFixesVerificationTests : EconomyTestHarnessBase
 {
-    private const string StarPrefabPath = "Assets/Prefabs/Gameplay/Star.prefab";
+    private const string StarPrefabPath = "Assets/Prefabs/Gameplay/Interactive/Star.prefab";
     private const string CampaignDbPath = "Assets/Data/Campaign/CampaignDatabase.asset";
 
     private static void SetPrivateField(object target, string fieldName, object value)

@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_020
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_020
-  displayName: 20
-  difficulty: 3
+  displayName: Lab Core Siege
+  difficulty: 4
   world: 1
   layoutPrefab: {fileID: 6787701469572216699, guid: 91e01e5cba373d040b7fdfa9ff51d2cc, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: 'Sector 1 Finale: Master Gravity Gauntlet'
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 50
-  optionalCoinBonus: 5
-  baseExpReward: 140
+  baseCoinReward: 22
+  optionalCoinBonus: 9
+  baseExpReward: 110
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 40

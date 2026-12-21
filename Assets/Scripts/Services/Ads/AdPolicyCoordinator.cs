@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Enforces Gravita Economy GDD v1.0 Rewarded Ad (§7) and Interstitial Ad (§8) policies:
+/// Enforces Xevyra Economy GDD v1.0 Rewarded Ad (§7) and Interstitial Ad (§8) policies:
 ///   - Rewarded Ads allowed ONLY at Result Screen & Shop in standard Campaign (never mid-gameplay).
 ///   - Daily Rewarded Ad cap tracked by local date (<c>yyyy_MM_dd</c>) with anti-clock-rollback guard.
 ///   - Fixed non-Gem rewards only (Coins or Skill Charges within cap).
@@ -127,6 +127,12 @@ public static class AdPolicyCoordinator
 
     public static bool CanWatchRewardedAd(RewardedAdPlacement placement, out string blockReason)
     {
+        if (!BuildDistribution.AdsEnabled)
+        {
+            blockReason = "DistributionAdsDisabled";
+            return false;
+        }
+
         if (!IsPlacementAllowedInCampaign(placement))
         {
             blockReason = "PlacementDisabled";
@@ -231,7 +237,7 @@ public static class AdPolicyCoordinator
     /// </summary>
     public static void RecordPlayForInterstitialCadence(bool isCompletedRun = true)
     {
-        if (IsRemoveAdsActive())
+        if (!BuildDistribution.AdsEnabled || IsRemoveAdsActive())
             return;
 
         if (!isCompletedRun && !EconomyBalanceConfig.Active.CountFailedRunsTowardInterstitial)
@@ -258,6 +264,13 @@ public static class AdPolicyCoordinator
 
     public static bool CanShowInterstitialAtResultExit(out string suppressReason)
     {
+        if (!BuildDistribution.AdsEnabled)
+        {
+            suppressReason = "DistributionAdsDisabled";
+            OnInterstitialSuppressedEvent?.Invoke(suppressReason);
+            return false;
+        }
+
         if (IsRemoveAdsActive())
         {
             suppressReason = "RemoveAdsPurchased";

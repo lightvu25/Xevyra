@@ -11,11 +11,11 @@ using UnityEngine.Tilemaps;
 /// </summary>
 public static class CampaignLevelOverhaulTool
 {
-    private const string StarPrefabPath = "Assets/Prefabs/Gameplay/Star.prefab";
-    private const string CoinPrefabPath = "Assets/Prefabs/Gameplay/Coin.prefab";
-    private const string CrackedPrefabPath = "Assets/Prefabs/Gameplay/Cracked.prefab";
-    private const string BrittlePrefabPath = "Assets/Prefabs/Gameplay/Brittle.prefab";
-    private const string FailingTilePrefabPath = "Assets/Prefabs/Gameplay/FailingTile.prefab";
+    private const string StarPrefabPath = MazeGameplayPrefabCatalog.StarPath;
+    private const string CoinPrefabPath = MazeGameplayPrefabCatalog.CoinPath;
+    private const string CrackedPrefabPath = MazeGameplayPrefabCatalog.CrackedPath;
+    private const string BrittlePrefabPath = MazeGameplayPrefabCatalog.BrittlePath;
+    private const string FailingTilePrefabPath = MazeGameplayPrefabCatalog.FailingTilePath;
     private const string CampaignDbPath = "Assets/Data/Campaign/CampaignDatabase.asset";
 
     private sealed class OverhaulAssets
@@ -33,45 +33,15 @@ public static class CampaignLevelOverhaulTool
         public MazeDifficultyProfile MasterProfile;
     }
 
-    [MenuItem("Tools/Gravita/Overhaul Campaign Levels 1-20")]
+    [MenuItem("Tools/Xevyra/Overhaul Campaign Levels 1-20")]
     public static void OverhaulAllCampaignLevels()
     {
-        if (!TryLoadAssets(out OverhaulAssets assets, out string loadError))
-        {
-            Debug.LogError($"[CampaignLevelOverhaulTool] Aborted: {loadError}");
-            return;
-        }
-
         int starMissingRemoved = RemoveMissingScriptsFromPrefab(StarPrefabPath);
-        int overhaulCount = 0;
-        int errorCount = 0;
-
-        if (OverhaulLevel1(assets, out string l1Summary))
-            overhaulCount++;
+        bool ok = Area1LabBlueprintCatalog.BakeArea1LabLevels(out string report);
+        if (ok)
+            Debug.Log($"[CampaignLevelOverhaulTool] Completed (Star.prefab missing scripts removed={starMissingRemoved}).\n{report}");
         else
-            errorCount++;
-
-        Debug.Log($"[CampaignLevelOverhaulTool] Level 001: {l1Summary}");
-
-        for (int levelNum = 2; levelNum <= 20; levelNum++)
-        {
-            if (OverhaulProceduralLevel(levelNum, assets, out string summary))
-            {
-                overhaulCount++;
-                Debug.Log($"[CampaignLevelOverhaulTool] Level {levelNum:D3}: {summary}");
-            }
-            else
-            {
-                errorCount++;
-                Debug.LogError($"[CampaignLevelOverhaulTool] Level {levelNum:D3} FAILED: {summary}");
-            }
-        }
-
-        AssetDatabase.SaveAssets();
-        AssetDatabase.Refresh();
-
-        int validatorErrors = ValidateCampaignDatabase();
-        Debug.Log($"[CampaignLevelOverhaulTool] Completed. Star.prefab missing scripts removed={starMissingRemoved}, overhauled={overhaulCount}/20, buildErrors={errorCount}, validatorErrors={validatorErrors}.");
+            Debug.LogError($"[CampaignLevelOverhaulTool] Failed:\n{report}");
     }
 
     private static bool TryLoadAssets(out OverhaulAssets assets, out string error)

@@ -111,7 +111,7 @@ public struct GameEventTaskEntry
 /// Data-driven ScriptableObject defining a Live-Ops Event banner, countdown schedule,
 /// detail view copy/CTA routing, and claimable event tasks.
 /// </summary>
-[CreateAssetMenu(fileName = "NewGameEvent", menuName = "Gravita/Events/Game Event Definition")]
+[CreateAssetMenu(fileName = "NewGameEvent", menuName = "Xevyra/Events/Game Event Definition")]
 public class GameEventDefinition : ScriptableObject
 {
     [Header("Identity & Banner Display")]
@@ -120,9 +120,14 @@ public class GameEventDefinition : ScriptableObject
     [TextArea(2, 5)]
     [SerializeField] private string detailRulesText = "Complete objectives before the timer ends to earn rewards.";
     [SerializeField] private Sprite bannerBackgroundSprite;
+    [SerializeField] private List<Sprite> bannerBackgroundFrames = new List<Sprite>();
     [FormerlySerializedAs("bannerSprite")]
     [SerializeField] private Sprite bannerIconSprite;
+    [SerializeField] private List<Sprite> bannerIconFrames = new List<Sprite>();
     [SerializeField] private Sprite detailBannerSprite;
+    [SerializeField] private List<Sprite> detailBannerFrames = new List<Sprite>();
+    [Min(0.1f)]
+    [SerializeField] private float bannerAnimationFps = 8f;
 
     [Header("Banner Reward Display")]
     [Min(0)]
@@ -172,12 +177,24 @@ public class GameEventDefinition : ScriptableObject
     public string EventId => !string.IsNullOrWhiteSpace(eventId) ? eventId : name;
     public string Title => !string.IsNullOrWhiteSpace(title) ? title : name;
     public string DetailRulesText => detailRulesText ?? string.Empty;
-    public Sprite BannerBackgroundSprite => bannerBackgroundSprite;
-    public Sprite BannerIconSprite => bannerIconSprite;
-    public Sprite BannerSprite => bannerIconSprite;
+    public Sprite BannerBackgroundSprite => bannerBackgroundSprite != null
+        ? bannerBackgroundSprite
+        : FirstValidSprite(bannerBackgroundFrames);
+    public IReadOnlyList<Sprite> BannerBackgroundFrames => bannerBackgroundFrames;
+    public Sprite BannerIconSprite => bannerIconSprite != null
+        ? bannerIconSprite
+        : FirstValidSprite(bannerIconFrames);
+    public IReadOnlyList<Sprite> BannerIconFrames => bannerIconFrames;
+    public Sprite BannerSprite => BannerIconSprite;
     public Sprite DetailBannerSprite => detailBannerSprite != null
         ? detailBannerSprite
-        : (bannerBackgroundSprite != null ? bannerBackgroundSprite : bannerIconSprite);
+        : (FirstValidSprite(detailBannerFrames) != null
+            ? FirstValidSprite(detailBannerFrames)
+            : (BannerBackgroundSprite != null ? BannerBackgroundSprite : BannerIconSprite));
+    public IReadOnlyList<Sprite> DetailBannerFrames => HasValidSprite(detailBannerFrames)
+        ? detailBannerFrames
+        : bannerBackgroundFrames;
+    public float BannerAnimationFps => Mathf.Max(0.1f, bannerAnimationFps);
     public int BannerRewardAmount => Mathf.Max(0, bannerRewardAmount);
     public Sprite BannerRewardIcon => bannerRewardIcon;
 
@@ -346,9 +363,14 @@ public class GameEventDefinition : ScriptableObject
     {
         eventId = eventId != null ? eventId.Trim() : string.Empty;
         durationDays = Mathf.Max(1, durationDays);
+        bannerAnimationFps = Mathf.Max(0.1f, bannerAnimationFps);
         bannerRewardAmount = Mathf.Max(0, bannerRewardAmount);
         perStageFirstClearCoins = Mathf.Max(0, perStageFirstClearCoins);
         leaderboardKey = leaderboardKey != null ? leaderboardKey.Trim() : string.Empty;
+
+        bannerBackgroundFrames ??= new List<Sprite>();
+        bannerIconFrames ??= new List<Sprite>();
+        detailBannerFrames ??= new List<Sprite>();
 
         tasks ??= new List<GameEventTaskEntry>();
         for (int i = 0; i < tasks.Count; i++)
@@ -374,4 +396,20 @@ public class GameEventDefinition : ScriptableObject
     {
         Sanitize();
     }
+
+    private static Sprite FirstValidSprite(List<Sprite> list)
+    {
+        if (list == null)
+            return null;
+
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (list[i] != null)
+                return list[i];
+        }
+
+        return null;
+    }
+
+    private static bool HasValidSprite(List<Sprite> list) => FirstValidSprite(list) != null;
 }

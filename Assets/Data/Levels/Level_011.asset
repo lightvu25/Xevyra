@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_011
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_011
-  displayName: 11
+  displayName: Prism Intro
   difficulty: 1
   world: 1
   layoutPrefab: {fileID: 3489448732331013870, guid: cbe801bd68bddd543ab59604e1fe3a09, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: 'Intro: Hazard Avoidance & Safe Stop Timing'
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 20
-  optionalCoinBonus: 5
-  baseExpReward: 70
+  baseCoinReward: 13
+  optionalCoinBonus: 6
+  baseExpReward: 65
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 25

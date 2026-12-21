@@ -415,7 +415,7 @@ public class SceneSplitArchitectureTests : EconomyTestHarnessBase
         var expectedTypes = new HashSet<UIPanelType>
         {
             UIPanelType.MainMenu, UIPanelType.Map, UIPanelType.Event, UIPanelType.Shop,
-            UIPanelType.Powerups, UIPanelType.Mission, UIPanelType.Setting, UIPanelType.Login,
+            UIPanelType.Powerups, UIPanelType.Mission, UIPanelType.Setting,
             UIPanelType.Reward, UIPanelType.Runner, UIPanelType.Multiplayer, UIPanelType.BlindBox,
             UIPanelType.Achievement, UIPanelType.EventDetail
         };

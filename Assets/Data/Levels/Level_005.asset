@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_005
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_005
-  displayName: 5
-  difficulty: 3
+  displayName: Anchor Drop
+  difficulty: 2
   world: 1
   layoutPrefab: {fileID: 453917432032712867, guid: a59a7f5f39333ea47af8bb4579565317, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: 'Wave 1 Challenge: Multi-Turn Labyrinth'
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 30
-  optionalCoinBonus: 5
-  baseExpReward: 90
+  baseCoinReward: 16
+  optionalCoinBonus: 7
+  baseExpReward: 80
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 30

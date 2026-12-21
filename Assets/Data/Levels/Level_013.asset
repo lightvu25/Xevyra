@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_013
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_013
-  displayName: 13
-  difficulty: 2
+  displayName: Ricochet Ram
+  difficulty: 3
   world: 1
   layoutPrefab: {fileID: 2349913264207644486, guid: 8c1b19676b47e1942917ebb2351e2199, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: Deep Lab Navigation I
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 28
-  optionalCoinBonus: 5
-  baseExpReward: 85
+  baseCoinReward: 19
+  optionalCoinBonus: 8
+  baseExpReward: 95
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 35

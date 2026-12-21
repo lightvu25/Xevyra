@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_015
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_015
-  displayName: 15
-  difficulty: 3
+  displayName: Fragile Spine
+  difficulty: 2
   world: 1
   layoutPrefab: {fileID: 6572158449205419604, guid: 2e6a39a3be6a25f4f91ea9655e7f0569, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: 'Wave 3 Challenge: Tight Chokepoints'
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 40
-  optionalCoinBonus: 5
-  baseExpReward: 115
+  baseCoinReward: 16
+  optionalCoinBonus: 7
+  baseExpReward: 80
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 30

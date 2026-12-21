@@ -1,9 +1,20 @@
 using System;
+using GoogleMobileAds.Samples;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class SettingUI : MonoBehaviour, IUIPanel
 {
+    public static Action<string> OpenUrlActionForTesting { get; set; }
+    public static bool? PrivacyOptionsRequiredOverrideForTesting { get; set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    public static void ResetStaticState()
+    {
+        OpenUrlActionForTesting = null;
+        PrivacyOptionsRequiredOverrideForTesting = null;
+    }
+
     [Header("Buttons")]
     [SerializeField] private Button soundButton;
     [SerializeField] private Button musicButton;
@@ -12,6 +23,14 @@ public class SettingUI : MonoBehaviour, IUIPanel
     [SerializeField] private Button closeButton;
     [SerializeField] private Button loginButton;
     [SerializeField] private Button logoutButton;
+
+    [Header("Compliance & Store (Optional)")]
+    [SerializeField] private Button privacyPolicyButton;
+    [SerializeField] private string privacyPolicyUrl = "";
+    [SerializeField] private Button adPrivacyButton;
+    [SerializeField] private Button restorePurchasesButton;
+    [Tooltip("Hides the legacy notification toggle until local/push notifications are implemented.")]
+    [SerializeField] private bool hideUnsupportedNotifyButton = true;
 
     [Header("Icons")]
     [SerializeField] private Image soundIcon;
@@ -46,6 +65,7 @@ public class SettingUI : MonoBehaviour, IUIPanel
     private bool buttonsBound;
     private bool authSubscribed;
     private bool audioEventsSubscribed;
+    private bool restoringPurchases;
 
     private AudioChannelControl soundControl;
     private AudioChannelControl musicControl;
@@ -95,6 +115,7 @@ public class SettingUI : MonoBehaviour, IUIPanel
         SubscribeAuth();
         RefreshIcons();
         RefreshAccountButtons();
+        RefreshComplianceControls();
     }
 
     private void Update()
@@ -131,6 +152,9 @@ public class SettingUI : MonoBehaviour, IUIPanel
         if (closeButton != null) closeButton.onClick.AddListener(CloseSettings);
         if (loginButton != null) loginButton.onClick.AddListener(OpenLogin);
         if (logoutButton != null) logoutButton.onClick.AddListener(OnLogoutClicked);
+        if (privacyPolicyButton != null) privacyPolicyButton.onClick.AddListener(OnPrivacyPolicyClicked);
+        if (adPrivacyButton != null) adPrivacyButton.onClick.AddListener(OnAdPrivacyClicked);
+        if (restorePurchasesButton != null) restorePurchasesButton.onClick.AddListener(OnRestorePurchasesClicked);
     }
 
     internal void UnbindButtons()
@@ -145,6 +169,9 @@ public class SettingUI : MonoBehaviour, IUIPanel
         if (closeButton != null) closeButton.onClick.RemoveListener(CloseSettings);
         if (loginButton != null) loginButton.onClick.RemoveListener(OpenLogin);
         if (logoutButton != null) logoutButton.onClick.RemoveListener(OnLogoutClicked);
+        if (privacyPolicyButton != null) privacyPolicyButton.onClick.RemoveListener(OnPrivacyPolicyClicked);
+        if (adPrivacyButton != null) adPrivacyButton.onClick.RemoveListener(OnAdPrivacyClicked);
+        if (restorePurchasesButton != null) restorePurchasesButton.onClick.RemoveListener(OnRestorePurchasesClicked);
     }
 
     private void SubscribeAudioEvents()
@@ -263,14 +290,8 @@ public class SettingUI : MonoBehaviour, IUIPanel
         GameHaptics.Play(HapticEvent.UISelect);
         UIAudio.Play(UISoundType.ButtonClick);
 
-        if (PlayGamesService.Instance != null && PlayGamesService.Instance.IsSupported)
-        {
+        if (BuildDistribution.PlayGamesEnabled && PlayGamesService.Instance != null && PlayGamesService.Instance.IsSupported)
             _ = SignInPlayGamesAsync();
-            return;
-        }
-
-        if (UIManager.Instance != null)
-            UIManager.Instance.OpenPanel(UIPanelType.Login);
     }
 
     private async System.Threading.Tasks.Task SignInPlayGamesAsync()
@@ -311,9 +332,101 @@ public class SettingUI : MonoBehaviour, IUIPanel
 
     private void RefreshAccountButtons()
     {
-        bool signedIn = PlayGamesService.Instance != null && PlayGamesService.Instance.IsAuthenticated;
+        bool playGamesEnabled = BuildDistribution.PlayGamesEnabled;
+        bool signedIn = playGamesEnabled && PlayGamesService.Instance != null && PlayGamesService.Instance.IsAuthenticated;
 
-        if (loginButton != null) loginButton.gameObject.SetActive(!signedIn);
+        if (loginButton != null) loginButton.gameObject.SetActive(playGamesEnabled && !signedIn);
         if (logoutButton != null) logoutButton.gameObject.SetActive(false);
+    }
+
+    public void RefreshComplianceControls()
+    {
+        if (notifyButton != null && hideUnsupportedNotifyButton)
+            notifyButton.gameObject.SetActive(false);
+
+        if (privacyPolicyButton != null)
+        {
+            privacyPolicyButton.gameObject.SetActive(true);
+            privacyPolicyButton.interactable = !string.IsNullOrWhiteSpace(privacyPolicyUrl);
+        }
+
+        if (adPrivacyButton != null)
+            adPrivacyButton.gameObject.SetActive(IsAdPrivacyOptionsAvailable());
+
+        if (restorePurchasesButton != null)
+        {
+            restorePurchasesButton.gameObject.SetActive(BuildDistribution.IapEnabled);
+            restorePurchasesButton.interactable = BuildDistribution.IapEnabled && !restoringPurchases;
+        }
+    }
+
+    public bool IsAdPrivacyOptionsAvailable()
+    {
+        if (!BuildDistribution.AdsEnabled)
+            return false;
+
+        if (PrivacyOptionsRequiredOverrideForTesting.HasValue)
+            return PrivacyOptionsRequiredOverrideForTesting.Value;
+
+        return GoogleMobileAdsController.Instance != null && GoogleMobileAdsController.Instance.IsPrivacyOptionsRequired;
+    }
+
+    private void OnPrivacyPolicyClicked()
+    {
+        GameHaptics.Play(HapticEvent.UISelect);
+        UIAudio.Play(UISoundType.ButtonClick);
+
+        string trimmedUrl = privacyPolicyUrl != null ? privacyPolicyUrl.Trim() : string.Empty;
+        if (string.IsNullOrEmpty(trimmedUrl))
+            return;
+
+        Action<string> opener = OpenUrlActionForTesting ?? Application.OpenURL;
+        opener.Invoke(trimmedUrl);
+    }
+
+    private void OnAdPrivacyClicked()
+    {
+        GameHaptics.Play(HapticEvent.UISelect);
+        UIAudio.Play(UISoundType.ButtonClick);
+
+        if (!IsAdPrivacyOptionsAvailable())
+            return;
+
+        GoogleMobileAdsController.Instance?.OpenPrivacyOptions();
+    }
+
+    private void OnRestorePurchasesClicked()
+    {
+        if (!BuildDistribution.IapEnabled || restoringPurchases)
+            return;
+
+        GameHaptics.Play(HapticEvent.UISelect);
+        UIAudio.Play(UISoundType.ButtonClick);
+
+        IAPManager iap = IAPManager.Instance ?? FindAnyObjectByType<IAPManager>();
+        if (iap == null)
+        {
+            UIAudio.Play(UISoundType.ErrorOrLocked);
+            return;
+        }
+
+        restoringPurchases = true;
+        if (restorePurchasesButton != null)
+            restorePurchasesButton.interactable = false;
+
+        iap.RestorePurchases((success, restoredCount) =>
+        {
+            if (this == null)
+                return;
+
+            restoringPurchases = false;
+            if (restorePurchasesButton != null)
+                restorePurchasesButton.interactable = BuildDistribution.IapEnabled;
+
+            if (!success)
+                UIAudio.Play(UISoundType.ErrorOrLocked);
+            else if (restoredCount > 0)
+                UIAudio.Play(UISoundType.PurchaseSuccess);
+        });
     }
 }

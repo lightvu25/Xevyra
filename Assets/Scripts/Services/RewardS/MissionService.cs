@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Central mission, daily quest, weekly quest, sector mission, and achievement service for Gravita (GDD §10 & §11).
+/// Central mission, daily quest, weekly quest, sector mission, and achievement service for Xevyra (GDD §10 & §11).
 ///
 /// Key guarantees:
 /// - Local-time 00:00 Daily Reset & Monday 00:00 Weekly Reset via <see cref="LocalClock"/>.

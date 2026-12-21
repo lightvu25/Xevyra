@@ -1,5 +1,5 @@
 /// <summary>
-/// Centralized analytics event names including Gravita Economy GDD v1.0 §13 telemetry.
+/// Centralized analytics event names including Xevyra Economy GDD v1.0 §13 telemetry.
 /// </summary>
 public static class AnalyticsEvents
 {

@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_009
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_009
-  displayName: 9
+  displayName: Dual Impact
   difficulty: 2
   world: 1
   layoutPrefab: {fileID: 7803887257694212885, guid: e4226611df4d37743ac47a00a8ca05ce, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: Mid-Sector Navigation II
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 25
-  optionalCoinBonus: 5
+  baseCoinReward: 16
+  optionalCoinBonus: 7
   baseExpReward: 80
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 30

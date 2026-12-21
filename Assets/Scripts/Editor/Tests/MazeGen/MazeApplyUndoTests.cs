@@ -148,7 +148,8 @@ public class MazeApplyUndoTests
         });
         Assert.IsTrue(session.CanApply);
 
-        GameObject level1Prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Levels/Level 1.prefab");
+        GameObject level1Prefab = AssetDatabase.LoadAssetAtPath<GameObject>(MazeApplyService.DefaultTemplatePrefabPath);
+        Assert.IsNotNull(level1Prefab, "Expected default template prefab Level_001_Layout.prefab to exist.");
         if (level1Prefab != null)
         {
             LevelRoot prefabRoot = level1Prefab.GetComponent<LevelRoot>();

@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75843622abe6a4e4e83942ec1c339387, type: 3}
+  m_Name: Event_SectorStarHunt
+  m_EditorClassIdentifier: Assembly-CSharp::GameEventDefinition
+  eventId: event_sector_star_hunt
+  title: SECTOR STAR HUNT
+  detailRulesText: Replay or advance through Campaign sectors to gather Stars, shatter
+    Cracked Blocks, and beat levels cleanly without dying.
+  bannerBackgroundSprite: {fileID: 2993599941214415004, guid: a713f27b4e0d811479fbf51bfa98d8b6, type: 3}
+  bannerBackgroundFrames:
+  - {fileID: 2993599941214415004, guid: a713f27b4e0d811479fbf51bfa98d8b6, type: 3}
+  - {fileID: -914606143, guid: a713f27b4e0d811479fbf51bfa98d8b6, type: 3}
+  - {fileID: -358035341, guid: a713f27b4e0d811479fbf51bfa98d8b6, type: 3}
+  - {fileID: 1157900158, guid: a713f27b4e0d811479fbf51bfa98d8b6, type: 3}
+  - {fileID: -993778864, guid: a713f27b4e0d811479fbf51bfa98d8b6, type: 3}
+  - {fileID: -1896286174, guid: a713f27b4e0d811479fbf51bfa98d8b6, type: 3}
+  - {fileID: 497945560, guid: a713f27b4e0d811479fbf51bfa98d8b6, type: 3}
+  bannerIconSprite: {fileID: -8539122337204759527, guid: 05964dcea212581448ec29af9e5cac5a, type: 3}
+  bannerIconFrames:
+  - {fileID: -8539122337204759527, guid: 05964dcea212581448ec29af9e5cac5a, type: 3}
+  - {fileID: 880646936360747023, guid: 05964dcea212581448ec29af9e5cac5a, type: 3}
+  - {fileID: 252462054157518199, guid: 05964dcea212581448ec29af9e5cac5a, type: 3}
+  - {fileID: 3438887232359761635, guid: 05964dcea212581448ec29af9e5cac5a, type: 3}
+  - {fileID: -8642414663906554455, guid: 05964dcea212581448ec29af9e5cac5a, type: 3}
+  - {fileID: -3094522158993179031, guid: 05964dcea212581448ec29af9e5cac5a, type: 3}
+  - {fileID: -8585841280308006020, guid: 05964dcea212581448ec29af9e5cac5a, type: 3}
+  detailBannerSprite: {fileID: 0}
+  detailBannerFrames: []
+  bannerAnimationFps: 8
+  bannerRewardAmount: 15
+  bannerRewardIcon: {fileID: -860592171440846366, guid: 534caeb84b72e18438c2e3e2e7d5e0d3, type: 3}
+  useFixedDateSchedule: 0
+  startDateIso: 
+  durationDays: 10
+  hideWhenExpired: 0
+  gameplayMode: 0
+  progressMode: 0
+  bannerAction: 0
+  ctaButtonLabel: GO TO CAMPAIGN MAP
+  ctaActionType: 1
+  ctaTargetPanel: 2
+  ctaRunnerMode: 0
+  tasks:
+  - taskId: hunt_stars_10
+    title: Earn 10 Stars Across Stages
+    objectiveKind: 0
+    missionType: 1
+    target: 10
+    rewardType: 0
+    rewardAmount: 120
+    rewardPowerUpId: breaker
+    rewardCosmeticId: 
+    rewardIcon: {fileID: 0}
+  - taskId: hunt_walls_15
+    title: Break 15 Cracked Bulkheads
+    objectiveKind: 0
+    missionType: 8
+    target: 15
+    rewardType: 0
+    rewardAmount: 180
+    rewardPowerUpId: breaker
+    rewardCosmeticId: 
+    rewardIcon: {fileID: 0}
+  - taskId: hunt_nodeath_05
+    title: Clear 5 Stages Without Dying
+    objectiveKind: 0
+    missionType: 9
+    target: 5
+    rewardType: 1
+    rewardAmount: 15
+    rewardPowerUpId: breaker
+    rewardCosmeticId: 
+    rewardIcon: {fileID: 0}
+  eventLevels: []
+  perStageFirstClearCoins: 25
+  allowReplayAfterCompletion: 1
+  milestones: []
+  completionReward:
+    rewardType: 0
+    rewardAmount: 0
+    rewardPowerUpId: breaker
+    rewardCosmeticId: 
+    rewardIcon: {fileID: 0}
+  enableLeaderboard: 0
+  leaderboardMetric: 0
+  leaderboardKey: 

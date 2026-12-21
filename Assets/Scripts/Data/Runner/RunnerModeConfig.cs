@@ -48,7 +48,7 @@ public struct RunnerRoomTemplateEntry
 /// Holds room pool, procedural MazeGenerator fallback settings, population profile,
 /// active stitching window parameters, and end-of-run economy rewards.
 /// </summary>
-[CreateAssetMenu(fileName = "RunnerModeConfig", menuName = "Gravita/Runner/Mode Config")]
+[CreateAssetMenu(fileName = "RunnerModeConfig", menuName = "Xevyra/Runner/Mode Config")]
 public class RunnerModeConfig : ScriptableObject
 {
     [Header("Mode & Room Source")]

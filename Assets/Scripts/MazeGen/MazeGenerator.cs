@@ -31,6 +31,12 @@ public readonly struct MazePlacedModule
     }
 }
 
+public enum MazeGenerationMode
+{
+    LegacyPatternStamp = 0,
+    SpineFirst         = 1,
+}
+
 /// <summary>
 /// Input parameters for deterministic <see cref="MazeGenerator.Generate"/> execution.
 /// </summary>
@@ -42,6 +48,8 @@ public struct MazeGenerationRequest
     public MazeSizePreset? OverridePreset;
     public int? OverrideSlotCols;
     public int? OverrideSlotRows;
+    public MazeGenerationMode Mode;
+    public MazeCellFeature[] AllowedFeatures;
 }
 
 /// <summary>
@@ -155,7 +163,7 @@ public sealed class MazeGenerationResult
 }
 
 /// <summary>
-/// Deterministic 3-stage Hybrid Maze generator for Gravita (GDD §6):
+/// Deterministic 3-stage Hybrid Maze generator for Xevyra (GDD §6):
 /// <list type="number">
 /// <item><description>Seeded Growing-Tree slot topology + dead-end pruning + macro-cycle braiding.</description></item>
 /// <item><description>Catcher-aware 5x5 shared-edge module placement (<c>stride = 4</c>) preventing unstoppable pass-through chains.</description></item>
@@ -198,6 +206,9 @@ public static class MazeGenerator
 
     public static MazeGenerationResult Generate(in MazeGenerationRequest request)
     {
+        if (request.Mode == MazeGenerationMode.SpineFirst)
+            return MazeSpineGenerator.Generate(in request);
+
         MazeDifficultyProfile profile = request.Profile;
         MazePatternLibrary library = request.Library;
 

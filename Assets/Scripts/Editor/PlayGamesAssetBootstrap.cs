@@ -10,7 +10,7 @@ public static class PlayGamesAssetBootstrap
 {
     public const string ConfigAssetPath = "Assets/Resources/PlayGamesConfig.asset";
 
-    [MenuItem("Tools/Gravita/Create Or Refresh PlayGamesConfig Asset")]
+    [MenuItem("Tools/Xevyra/Create Or Refresh PlayGamesConfig Asset")]
     public static void EnsureDefaultAssetMenu()
     {
         EnsureDefaultAsset();

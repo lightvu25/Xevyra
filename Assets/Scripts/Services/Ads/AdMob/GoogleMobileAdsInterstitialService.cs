@@ -5,7 +5,7 @@ using GoogleMobileAds.Samples;
 using UnityEngine;
 
 /// <summary>
-/// AdMob-backed <see cref="IInterstitialAdService"/> aligned with Gravita Economy GDD §8:
+/// AdMob-backed <see cref="IInterstitialAdService"/> aligned with Xevyra Economy GDD §8:
 ///   - Permanently disabled when <c>Remove Ads</c> is owned (<see cref="AdPolicyCoordinator.IsRemoveAdsActive"/>).
 ///   - Never triggers during active puzzle gameplay, deaths, restarts, or failed runs.
 ///   - Counts completed levels via <see cref="AdPolicyCoordinator.RecordCompletedLevelForInterstitialCadence"/>
@@ -149,7 +149,7 @@ public class GoogleMobileAdsInterstitialService : MonoBehaviour, IInterstitialAd
 
     private void EnsureAdPreloadedIfEligible()
     {
-        if (!IsInitialized || !isActiveAndEnabled)
+        if (!BuildDistribution.AdsEnabled || !IsInitialized || !isActiveAndEnabled)
             return;
 
         if (!AdPolicyCoordinator.IsRemoveAdsActive())
@@ -197,7 +197,7 @@ public class GoogleMobileAdsInterstitialService : MonoBehaviour, IInterstitialAd
 
     public bool IsAdAvailable()
     {
-        if (AdPolicyCoordinator.IsRemoveAdsActive())
+        if (!BuildDistribution.AdsEnabled || AdPolicyCoordinator.IsRemoveAdsActive())
             return false;
 
         return isActiveAndEnabled && !showing
@@ -256,7 +256,7 @@ public class GoogleMobileAdsInterstitialService : MonoBehaviour, IInterstitialAd
 
     private void LoadAd()
     {
-        if (!IsInitialized || !isActiveAndEnabled || AdPolicyCoordinator.IsRemoveAdsActive() || interstitialAd != null || loading || !GoogleMobileAdsController.IsInitialized)
+        if (!BuildDistribution.AdsEnabled || !IsInitialized || !isActiveAndEnabled || AdPolicyCoordinator.IsRemoveAdsActive() || interstitialAd != null || loading || !GoogleMobileAdsController.IsInitialized)
             return;
 
         LoadAdCallCount++;

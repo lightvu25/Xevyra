@@ -13,19 +13,19 @@ MonoBehaviour:
   m_Name: Level_001
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_001
-  displayName: 1
-  difficulty: 1
+  displayName: First Calibration
+  difficulty: 0
   world: 1
-  layoutPrefab: {fileID: 2412052919336575868, guid: 42a92f7684d9b5e49a0286ea28cfe652, type: 3}
+  layoutPrefab: {fileID: 5162939678343384685, guid: 555518071ea23e343bccc93470560351, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: 'Intro: Stop-to-Stop Gravity Slide to the Exit'
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
-    requiredCount: 2
+    requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 15
+  baseCoinReward: 10
   optionalCoinBonus: 5
   baseExpReward: 50
   expBonusPerStar: 15

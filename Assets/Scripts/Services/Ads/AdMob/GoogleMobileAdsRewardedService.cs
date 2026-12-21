@@ -152,7 +152,7 @@ public class GoogleMobileAdsRewardedService : MonoBehaviour, IRewardedAdService,
 
     private void EnsureAdPreloadedIfEligible()
     {
-        if (!IsInitialized || !isActiveAndEnabled)
+        if (!BuildDistribution.AdsEnabled || !IsInitialized || !isActiveAndEnabled)
             return;
 
         LoadAd();
@@ -162,6 +162,9 @@ public class GoogleMobileAdsRewardedService : MonoBehaviour, IRewardedAdService,
 
     public bool IsAdAvailable(RewardedAdPlacement placement)
     {
+        if (!BuildDistribution.AdsEnabled)
+            return false;
+
         return isActiveAndEnabled && !showing
             && rewardedAd != null && rewardedAd.CanShowAd();
     }
@@ -191,7 +194,7 @@ public class GoogleMobileAdsRewardedService : MonoBehaviour, IRewardedAdService,
 
     private void LoadAd()
     {
-        if (!IsInitialized || !isActiveAndEnabled || rewardedAd != null || loading || !GoogleMobileAdsController.IsInitialized)
+        if (!BuildDistribution.AdsEnabled || !IsInitialized || !isActiveAndEnabled || rewardedAd != null || loading || !GoogleMobileAdsController.IsInitialized)
             return;
 
         LoadAdCallCount++;

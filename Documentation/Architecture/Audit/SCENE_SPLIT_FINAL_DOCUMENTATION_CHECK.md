@@ -1,4 +1,4 @@
-# Gravita — Final Documentation Integrity Check (`v2.2` — Owner-Approved Pre-Implementation Baseline)
+# Xevyra — Final Documentation Integrity Check (`v2.2` — Owner-Approved Pre-Implementation Baseline)
 
 **Check Date**: `2026-11-26`  
 **Authoritative Plan Verified**: [SCENE_SPLIT_IMPLEMENTATION_PLAN.md](file:///d:/UnityProject/Puzzle%202D/Documentation/Architecture/Plans/SCENE_SPLIT_IMPLEMENTATION_PLAN.md) (`202,872` bytes, `1,074` lines, version **v2.2**)  

@@ -5,7 +5,7 @@ using UnityEngine;
 [assembly: InternalsVisibleTo("Assembly-CSharp-Editor")]
 
 /// <summary>
-/// Centralized, scene-independent mobile haptics service for Gravita.
+/// Centralized, scene-independent mobile haptics service for Xevyra.
 ///
 /// Design guarantees:
 ///   - Static service (no scene GameObject or DontDestroyOnLoad singleton to duplicate across scenes).

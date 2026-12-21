@@ -83,17 +83,17 @@ public class EventBannerCardWidget : MonoBehaviour
         if (eventDefinition == null)
             return;
 
-        if (backgroundImage != null && eventDefinition.BannerBackgroundSprite != null)
-        {
-            backgroundImage.sprite = eventDefinition.BannerBackgroundSprite;
-            backgroundImage.color = Color.white;
-        }
+        UISpriteLoopAnimator.Bind(
+            backgroundImage,
+            eventDefinition.BannerBackgroundFrames,
+            eventDefinition.BannerBackgroundSprite,
+            eventDefinition.BannerAnimationFps);
 
-        if (iconImage != null && eventDefinition.BannerIconSprite != null)
-        {
-            iconImage.sprite = eventDefinition.BannerIconSprite;
-            iconImage.color = Color.white;
-        }
+        UISpriteLoopAnimator.Bind(
+            iconImage,
+            eventDefinition.BannerIconFrames,
+            eventDefinition.BannerIconSprite,
+            eventDefinition.BannerAnimationFps);
 
         if (titleText != null)
             titleText.text = eventDefinition.Title;

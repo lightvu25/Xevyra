@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_018
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_018
-  displayName: 18
-  difficulty: 2
+  displayName: Calibration Flow
+  difficulty: 1
   world: 1
   layoutPrefab: {fileID: 1946369233630535529, guid: f5f0baf3d3d0d8b4f9e269d94abf6081, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: Core Sector Navigation I
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 30
-  optionalCoinBonus: 5
-  baseExpReward: 95
+  baseCoinReward: 13
+  optionalCoinBonus: 6
+  baseExpReward: 65
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 25

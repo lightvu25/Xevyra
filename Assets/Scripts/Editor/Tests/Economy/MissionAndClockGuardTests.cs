@@ -411,16 +411,21 @@ public class MissionAndClockGuardTests : EconomyTestHarnessBase
 
         var shopGo = CreateTestGameObject("ShopPopup");
         shopGo.AddComponent<RectTransform>().SetParent(uiManagerGo.transform, false);
-        var shopPanel = shopGo.AddComponent<ShopUI>();
+        shopGo.AddComponent<ShopUI>();
 
         var settingGo = CreateTestGameObject("SettingPopup");
         settingGo.AddComponent<RectTransform>().SetParent(uiManagerGo.transform, false);
-        var settingPanel = settingGo.AddComponent<SettingUI>();
+        settingGo.AddComponent<SettingUI>();
+
+        var noBackdropGo = CreateTestGameObject("NoBackdropPopup");
+        noBackdropGo.AddComponent<RectTransform>().SetParent(uiManagerGo.transform, false);
+        noBackdropGo.AddComponent<SettingUI>();
 
         var mappings = new System.Collections.Generic.List<UIManager.UIPanelMapping>
         {
-            new UIManager.UIPanelMapping { panelType = UIPanelType.Shop, layer = UILayer.Popup, panelObject = shopGo, disableGlitchBackdrop = false },
-            new UIManager.UIPanelMapping { panelType = UIPanelType.Setting, layer = UILayer.Popup, panelObject = settingGo, disableGlitchBackdrop = true }
+            new UIManager.UIPanelMapping { panelType = UIPanelType.Shop, layer = UILayer.Screen, panelObject = shopGo, disableGlitchBackdrop = true },
+            new UIManager.UIPanelMapping { panelType = UIPanelType.Setting, layer = UILayer.Popup, panelObject = settingGo, disableGlitchBackdrop = false },
+            new UIManager.UIPanelMapping { panelType = UIPanelType.BlindBox, layer = UILayer.Popup, panelObject = noBackdropGo, disableGlitchBackdrop = true }
         };
 
         SetPrivateField(uiManager, "panelMappings", mappings);
@@ -431,33 +436,80 @@ public class MissionAndClockGuardTests : EconomyTestHarnessBase
         // Must preserve white color when sprite is assigned!
         Assert.AreEqual(Color.white, glitchImage.color, "GlitchBackdrop with assigned Sprite must preserve its Inspector color (1,1,1,1)!");
 
+        // Tab screen never activates GlitchBackdrop
+        uiManager.ShowScreen(UIPanelType.Shop);
+        Assert.IsFalse(glitchRect.gameObject.activeSelf, "Shop tab screen must not activate GlitchBackdrop!");
+
+        // Popup with disableGlitchBackdrop == false activates GlitchBackdrop
         uiManager.OpenPanel(UIPanelType.Setting);
         Assert.IsTrue(glitchRect.gameObject.activeSelf, "Shared GlitchBackdrop must activate behind Setting popup!");
+
+        // Popup with disableGlitchBackdrop == true hides GlitchBackdrop
+        uiManager.OpenPanel(UIPanelType.BlindBox);
+        Assert.IsFalse(glitchRect.gameObject.activeSelf, "Popup with disableGlitchBackdrop=true must hide GlitchBackdrop!");
 
         uiManager.CloseAllPopups();
         Assert.IsFalse(glitchRect.gameObject.activeSelf, "Shared GlitchBackdrop must hide when all popups close!");
     }
 
     [Test]
-    public void LoginUI_UsesTMPInputFields_AndKeepsInputsInteractableOnOpen()
+    public void SettingUI_OpenLogin_InvokesPlayGamesDirectlyWithoutLoginPanel()
     {
-        var loginGo = CreateTestGameObject("LoginPopup");
-        var loginUI = loginGo.AddComponent<LoginUI>();
+        BuildDistribution.OverrideIsItchApkForTesting = false;
+        try
+        {
+            var pg = SpawnSingleton<PlayGamesService>("PlayGamesServiceDirectLoginTest");
+            var fakeBackend = new DirectSignInFakePlayGamesBackend();
+            pg.SetBackendForTesting(fakeBackend);
 
-        var emailGo = CreateTestGameObject("EmailInput");
-        emailGo.transform.SetParent(loginGo.transform, false);
-        var emailInput = emailGo.AddComponent<TMP_InputField>();
+            var settingGo = CreateTestGameObject("SettingPopup");
+            settingGo.AddComponent<RectTransform>();
+            var settingUI = settingGo.AddComponent<SettingUI>();
 
-        var passGo = CreateTestGameObject("PassInput");
-        passGo.transform.SetParent(loginGo.transform, false);
-        var passInput = passGo.AddComponent<TMP_InputField>();
+            var loginBtnGo = CreateTestGameObject("LoginBtn");
+            loginBtnGo.AddComponent<RectTransform>().SetParent(settingGo.transform, false);
+            var loginBtn = loginBtnGo.AddComponent<Button>();
 
-        SetPrivateField(loginUI, "emailInput", emailInput);
-        SetPrivateField(loginUI, "passwordInput", passInput);
+            SetPrivateField(settingUI, "loginButton", loginBtn);
+            InvokeLifecycleIfPresent(settingUI, "Awake");
+            InvokeLifecycleIfPresent(settingUI, "OnEnable");
 
-        loginUI.Show();
-        Assert.IsTrue(emailInput.interactable, "Email TMP_InputField must remain interactable when LoginUI opens!");
-        Assert.IsTrue(passInput.interactable, "Password TMP_InputField must remain interactable when LoginUI opens!");
+            Assert.IsTrue(loginBtn.gameObject.activeSelf, "Login button must be visible before Play Games sign-in.");
+            loginBtn.onClick.Invoke();
+
+            Assert.AreEqual(1, fakeBackend.InteractiveSignInCalls, "SettingUI login button must call PlayGamesService.SignInAsync(interactive: true) directly.");
+            Assert.IsTrue(pg.IsAuthenticated, "Fake Play Games backend should complete sign-in.");
+            Assert.IsFalse(loginBtn.gameObject.activeSelf, "Login button must hide once Play Games is authenticated.");
+        }
+        finally
+        {
+            BuildDistribution.OverrideIsItchApkForTesting = null;
+        }
+    }
+
+    private sealed class DirectSignInFakePlayGamesBackend : IPlayGamesBackend
+    {
+        public bool IsSupported => true;
+        public bool IsAuthenticated { get; private set; }
+        public string UserId => "gpgs_test_user";
+        public string DisplayName => "XevyraTester";
+        public int InteractiveSignInCalls { get; private set; }
+
+        public void Initialize() { }
+        public System.Threading.Tasks.Task<bool> AuthenticateAsync(bool interactive)
+        {
+            if (interactive) InteractiveSignInCalls++;
+            IsAuthenticated = true;
+            return System.Threading.Tasks.Task.FromResult(true);
+        }
+        public System.Threading.Tasks.Task<string> ReadSavedGameJsonAsync(string slotName) => System.Threading.Tasks.Task.FromResult<string>(null);
+        public System.Threading.Tasks.Task<bool> WriteSavedGameJsonAsync(string slotName, string json) => System.Threading.Tasks.Task.FromResult(true);
+        public System.Threading.Tasks.Task<bool> UnlockAchievementAsync(string gpgsId) => System.Threading.Tasks.Task.FromResult(true);
+        public System.Threading.Tasks.Task<bool> ReportScoreAsync(string gpgsLeaderboardId, long score) => System.Threading.Tasks.Task.FromResult(true);
+        public System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<PlayGamesLeaderboardEntry>> LoadLeaderboardEntriesAsync(string gpgsLeaderboardId, int maxCount = 20)
+            => System.Threading.Tasks.Task.FromResult<System.Collections.Generic.IReadOnlyList<PlayGamesLeaderboardEntry>>(System.Array.Empty<PlayGamesLeaderboardEntry>());
+        public void ShowAchievementsUI() { }
+        public void ShowLeaderboardsUI(string gpgsLeaderboardId = null) { }
     }
 
     private static void SetPrivateField(object target, string fieldName, object value)

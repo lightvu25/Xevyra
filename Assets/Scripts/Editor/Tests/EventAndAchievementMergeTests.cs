@@ -54,8 +54,48 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         Assert.AreEqual(EventProgressMode.ProgressBarWithMilestones, gravityTower.ProgressMode);
         Assert.IsTrue(gravityTower.EnableLeaderboard);
         Assert.AreEqual(PlayGamesConfig.LeaderboardEventGravityTower, gravityTower.LeaderboardKey);
-        Assert.AreEqual(2, gravityTower.Milestones.Count);
-        Assert.GreaterOrEqual(gravityTower.EventLevels.Count, 3);
+        Assert.AreEqual(3, gravityTower.Milestones.Count, "Gravity Tower should define 3 milestone chests (Floors 1, 3, 5).");
+        Assert.AreEqual(5, gravityTower.EventLevels.Count, "Gravity Tower should define 5 exclusive Event floors.");
+
+        for (int i = 0; i < gravityTower.EventLevels.Count; i++)
+        {
+            LevelData stage = gravityTower.EventLevels[i];
+            Assert.IsNotNull(stage, $"Gravity Tower stage {i + 1} is null.");
+            string stagePath = AssetDatabase.GetAssetPath(stage);
+            StringAssert.StartsWith("Assets/Data/Events/Levels/Event_GravityTower_", stagePath,
+                $"Gravity Tower stage {i + 1} must be an exclusive Event LevelData (not Campaign Level_001..003).");
+
+            List<LevelDataValidator.ValidationCheck> checks = LevelDataValidator.Validate(stage);
+            for (int c = 0; c < checks.Count; c++)
+            {
+                Assert.AreNotEqual(LevelDataValidator.CheckResult.Error, checks[c].Result,
+                    $"Gravity Tower stage {stage.levelId} failed LevelDataValidator ({checks[c].Label}): {checks[c].Message}");
+            }
+        }
+    }
+
+    [Test]
+    public void GravityTowerExclusiveEventLevels_AllFivePassStrictThickWallAndSolverValidation()
+    {
+        var strictOpts = MazeBlueprintValidationOptions.StrictArea1Standard;
+        Assert.AreEqual(5, EventGravityTowerBlueprintCatalog.Specs.Length);
+
+        for (int i = 0; i < EventGravityTowerBlueprintCatalog.Specs.Length; i++)
+        {
+            Area1LabBlueprintCatalog.BlueprintSpec spec = EventGravityTowerBlueprintCatalog.Specs[i];
+            MazeGrid grid = MazeGrid.FromAnnotatedAsciiLines(spec.AnnotatedRows);
+            MazeBlueprintReport report = MazeBlueprintSolver.Solve(grid, in strictOpts);
+
+            Assert.IsTrue(report.IsValid, $"{spec.LevelId} failed StrictArea1Standard: {string.Join("; ", report.Errors)}");
+            Assert.AreEqual(0, report.ThinWallCellCount, $"{spec.LevelId} has thin interior walls.");
+            Assert.AreEqual(0, report.UnmatchedCornerWallCount, $"{spec.LevelId} has unmatched RuleTile corners.");
+            Assert.AreEqual(0, report.UntraversedFloorCells.Count, $"{spec.LevelId} has untraversed dead floor cells.");
+            Assert.AreEqual(0, report.SoftLockedStops.Count, $"{spec.LevelId} has soft-locked stops.");
+            Assert.AreEqual(3, report.StarCount, $"{spec.LevelId} must have 3 Stars.");
+            Assert.AreEqual(0, report.NonCornerStarCount, $"{spec.LevelId} Stars must sit strictly in 90-degree wall corners.");
+            Assert.IsTrue(report.CanCollectAllStarsBeforeExit, $"{spec.LevelId} must allow collecting all 3 Stars before Exit.");
+            Assert.GreaterOrEqual(report.CoinCoverageRatio, 0.35f, $"{spec.LevelId} must have dense Coin breadcrumb trails (>=35%).");
+        }
     }
 
     [Test]
@@ -174,7 +214,6 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         taskContainer.AddComponent<RectTransform>();
         MissionRowWidget taskRowPrefab = CreateRowPrefab("EventTaskRowPrefab", null, out _);
         Button ctaBtn = CreateTestButton("CtaBtn", detailGo.transform);
-        TMP_Text ctaLabel = CreateTestText("CtaLabel", ctaBtn.transform);
         Button detailCloseBtn = CreateTestButton("DetailCloseBtn", detailGo.transform);
 
         SetPrivateField(detailPopup, "titleText", detailTitle);
@@ -185,7 +224,6 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         SetPrivateField(detailPopup, "taskRowContainer", taskContainer.transform);
         SetPrivateField(detailPopup, "taskRowPrefab", taskRowPrefab.gameObject);
         SetPrivateField(detailPopup, "ctaActionButton", ctaBtn);
-        SetPrivateField(detailPopup, "ctaActionLabel", ctaLabel);
         SetPrivateField(detailPopup, "closeButton", detailCloseBtn);
         InvokeLifecycleIfPresent(detailPopup, "Awake");
 
@@ -258,7 +296,7 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         Assert.AreEqual("2D 11H LEFT", detailDaysLeft.text);
         Assert.AreEqual("0/2", detailProgText.text);
         Assert.AreEqual(2, detailPopup.SpawnedRows.Count);
-        Assert.AreEqual("GO TO MAP", ctaLabel.text);
+        Assert.IsTrue(ctaBtn.gameObject.activeSelf && ctaBtn.interactable);
 
         // 4. Claim completed task row atomically via RewardService
         MissionRowWidget coinRow = detailPopup.SpawnedRows[0];
@@ -572,13 +610,11 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         taskContainer.AddComponent<RectTransform>();
         MissionRowWidget taskRowPrefab = CreateRowPrefab("EventTaskRowPrefab", null, out _);
         Button ctaBtn = CreateTestButton("CtaBtn", detailGo.transform);
-        TMP_Text ctaLabel = CreateTestText("CtaLabel", ctaBtn.transform);
         GameObject leaderboardSection = CreateTestGameObject("LeaderboardSection", detailGo.transform);
         leaderboardSection.AddComponent<RectTransform>();
         GameObject leaderboardContainer = CreateTestGameObject("LeaderboardContainer", leaderboardSection.transform);
         leaderboardContainer.AddComponent<RectTransform>();
         EventLeaderboardRowWidget leaderboardRowPrefab = CreateLeaderboardRowPrefab("EventLeaderboardRowPrefab", null);
-        GameObject emptyLeaderboardState = CreateTestGameObject("EmptyLeaderboardState", leaderboardSection.transform);
         Button detailCloseBtn = CreateTestButton("DetailCloseBtn", detailGo.transform);
 
         SetPrivateField(detailPopup, "titleText", detailTitle);
@@ -595,11 +631,9 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         SetPrivateField(detailPopup, "taskRowContainer", taskContainer.transform);
         SetPrivateField(detailPopup, "taskRowPrefab", taskRowPrefab.gameObject);
         SetPrivateField(detailPopup, "ctaActionButton", ctaBtn);
-        SetPrivateField(detailPopup, "ctaActionLabel", ctaLabel);
         SetPrivateField(detailPopup, "leaderboardSectionRoot", leaderboardSection);
         SetPrivateField(detailPopup, "leaderboardRowContainer", leaderboardContainer.transform);
         SetPrivateField(detailPopup, "leaderboardRowPrefab", leaderboardRowPrefab.gameObject);
-        SetPrivateField(detailPopup, "emptyLeaderboardStateRoot", emptyLeaderboardState);
         SetPrivateField(detailPopup, "closeButton", detailCloseBtn);
         InvokeLifecycleIfPresent(detailPopup, "Awake");
 
@@ -659,7 +693,7 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         Assert.IsTrue(progressSection.activeSelf);
         Assert.AreEqual("0/2", detailProgText.text);
         Assert.AreEqual("STAGE 1/2", stageStatus.text);
-        Assert.AreEqual("STAGE 1", ctaLabel.text);
+        Assert.IsTrue(ctaBtn.gameObject.activeSelf && ctaBtn.interactable);
         Assert.IsTrue(leaderboardSection.activeSelf);
         Assert.AreEqual("CgkI_event_tower_test", fakeBackend.LastLoadedLeaderboardId);
         Assert.AreEqual(1, detailPopup.SpawnedLeaderboardRows.Count);
@@ -667,7 +701,6 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         Assert.AreEqual("RivalBot", detailPopup.SpawnedLeaderboardRows[0].NameText.text);
         Assert.AreEqual("1", detailPopup.SpawnedLeaderboardRows[0].ScoreText.text);
         Assert.AreSame(rivalSprite, detailPopup.SpawnedLeaderboardRows[0].IconImage.sprite);
-        Assert.IsFalse(emptyLeaderboardState.activeSelf);
 
         // 2. Click CTA to launch isolated Event Stage 0
         ctaBtn.onClick.Invoke();
@@ -710,7 +743,7 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         Assert.IsTrue(uiMgr.IsPanelOpen(UIPanelType.EventDetail));
         Assert.AreEqual("2/2", detailProgText.text);
         Assert.AreEqual("ALL 2 STAGES CLEARED!", stageStatus.text);
-        Assert.AreEqual("REPLAY", ctaLabel.text);
+        Assert.IsTrue(ctaBtn.gameObject.activeSelf && ctaBtn.interactable);
         Assert.AreEqual(2, detailPopup.SpawnedLeaderboardRows.Count);
         Assert.AreEqual("1", detailPopup.SpawnedLeaderboardRows[0].RankText.text);
         Assert.AreEqual("EventTestPlayer", detailPopup.SpawnedLeaderboardRows[0].NameText.text);
@@ -774,7 +807,6 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         TMP_Text stageStatus = CreateTestText("StageStatus", detailGo.transform);
         GameObject taskListSection = CreateTestGameObject("TaskListSection", detailGo.transform);
         Button ctaBtn = CreateTestButton("CtaBtn", detailGo.transform);
-        TMP_Text ctaLabel = CreateTestText("CtaLabel", ctaBtn.transform);
 
         // Leave progressSectionRoot & leaderboardSectionRoot null to verify fallback hiding
         SetPrivateField(detailPopup, "eventProgressSlider", detailSlider);
@@ -784,7 +816,6 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         SetPrivateField(detailPopup, "stageStatusText", stageStatus);
         SetPrivateField(detailPopup, "taskListSectionRoot", taskListSection);
         SetPrivateField(detailPopup, "ctaActionButton", ctaBtn);
-        SetPrivateField(detailPopup, "ctaActionLabel", ctaLabel);
         InvokeLifecycleIfPresent(detailPopup, "Awake");
 
         detailGo.SetActive(true);
@@ -797,7 +828,7 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         Assert.AreEqual(0, detailPopup.SpawnedLeaderboardRows.Count);
         Assert.IsFalse(taskListSection.activeSelf);
         Assert.AreEqual("STAGE 1/2", stageStatus.text);
-        Assert.AreEqual("STAGE 1", ctaLabel.text);
+        Assert.IsTrue(ctaBtn.gameObject.activeSelf && ctaBtn.interactable);
 
         EventService.SettleEventStageCompletion(clearAllEvent, 0, 3, 8);
         Assert.AreEqual(10, economy.Coins);
@@ -1237,6 +1268,134 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         SetPrivateField(row, "claimButtonLabel", claimLabel);
         SetPrivateField(row, "claimedTickImage", tickImg);
         return row;
+    }
+
+    [Test]
+    public void UISpriteLoopAnimator_AutoPlaysAndLoopsSevenFramesCleanly()
+    {
+        var tex = new Texture2D(4, 4);
+        var frames = new List<Sprite>(7);
+        try
+        {
+            for (int i = 0; i < 7; i++)
+                frames.Add(Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f)));
+
+            GameObject go = CreateTestGameObject("LoopBanner");
+            go.SetActive(false);
+            go.AddComponent<RectTransform>();
+            Image img = go.AddComponent<Image>();
+            UISpriteLoopAnimator animator = go.AddComponent<UISpriteLoopAnimator>();
+            SetPrivateField(animator, "frames", new List<Sprite>(frames));
+            SetPrivateField(animator, "framesPerSecond", 8f);
+
+            go.SetActive(true);
+            InvokeLifecycleIfPresent(animator, "Awake");
+            InvokeLifecycleIfPresent(animator, "OnEnable");
+            Assert.IsTrue(animator.IsPlaying);
+            Assert.AreEqual(0, animator.CurrentFrameIndex);
+            Assert.AreSame(frames[0], img.sprite);
+
+            for (int expected = 1; expected <= 7; expected++)
+            {
+                animator.Advance(0.125f);
+                int wrapped = expected % 7;
+                Assert.AreEqual(wrapped, animator.CurrentFrameIndex);
+                Assert.AreSame(frames[wrapped], img.sprite);
+            }
+
+            // Re-binding the exact same sequence must not stutter/reset frame index
+            animator.Advance(0.125f);
+            Assert.AreEqual(1, animator.CurrentFrameIndex);
+            animator.SetFrames(frames, 8f);
+            Assert.AreEqual(1, animator.CurrentFrameIndex);
+
+            // Disabling pauses; re-enabling resets cleanly to frame 0
+            go.SetActive(false);
+            InvokeLifecycleIfPresent(animator, "OnDisable");
+            Assert.IsFalse(animator.IsPlaying);
+            go.SetActive(true);
+            InvokeLifecycleIfPresent(animator, "OnEnable");
+            Assert.IsTrue(animator.IsPlaying);
+            Assert.AreEqual(0, animator.CurrentFrameIndex);
+        }
+        finally
+        {
+            for (int i = 0; i < frames.Count; i++)
+            {
+                if (frames[i] != null) UnityEngine.Object.DestroyImmediate(frames[i]);
+            }
+            UnityEngine.Object.DestroyImmediate(tex);
+        }
+    }
+
+    [Test]
+    public void EventBannerCardAndDetailPopup_BindAnimatedFrames_AndFallbackToStaticSprite()
+    {
+        var tex = new Texture2D(4, 4);
+        var bgFrames = new List<Sprite>(3);
+        var iconFrames = new List<Sprite>(3);
+        Sprite staticBg = null;
+        GameEventDefinition animatedDef = null;
+        GameEventDefinition staticDef = null;
+        try
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                bgFrames.Add(Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f)));
+                iconFrames.Add(Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f)));
+            }
+            staticBg = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f));
+
+            animatedDef = ScriptableObject.CreateInstance<GameEventDefinition>();
+            SetPrivateField(animatedDef, "eventId", "test_animated_banner");
+            SetPrivateField(animatedDef, "title", "ANIMATED EVENT");
+            SetPrivateField(animatedDef, "bannerBackgroundFrames", new List<Sprite>(bgFrames));
+            SetPrivateField(animatedDef, "bannerIconFrames", new List<Sprite>(iconFrames));
+            SetPrivateField(animatedDef, "bannerAnimationFps", 10f);
+
+            staticDef = ScriptableObject.CreateInstance<GameEventDefinition>();
+            SetPrivateField(staticDef, "eventId", "test_static_banner");
+            SetPrivateField(staticDef, "title", "STATIC EVENT");
+            SetPrivateField(staticDef, "bannerBackgroundSprite", staticBg);
+
+            EventBannerCardWidget card = CreateBannerTemplate("AnimatedEventCard", null);
+            card.gameObject.SetActive(true);
+            card.Setup(animatedDef, null);
+
+            UISpriteLoopAnimator bgAnim = card.BackgroundImage.GetComponent<UISpriteLoopAnimator>();
+            UISpriteLoopAnimator iconAnim = card.IconImage.GetComponent<UISpriteLoopAnimator>();
+            Assert.IsNotNull(bgAnim, "BackgroundImage should auto-bind UISpriteLoopAnimator when 2+ frames exist.");
+            Assert.IsNotNull(iconAnim, "IconImage should auto-bind UISpriteLoopAnimator when 2+ frames exist.");
+            Assert.IsTrue(bgAnim.IsPlaying);
+            Assert.IsTrue(iconAnim.IsPlaying);
+            Assert.AreSame(bgFrames[0], card.BackgroundImage.sprite);
+            Assert.AreSame(iconFrames[0], card.IconImage.sprite);
+
+            bgAnim.Advance(0.1f);
+            iconAnim.Advance(0.2f);
+            Assert.AreSame(bgFrames[1], card.BackgroundImage.sprite);
+            Assert.AreSame(iconFrames[2], card.IconImage.sprite);
+
+            // Detail banner falls back cleanly to BannerBackgroundFrames when DetailBannerFrames is empty
+            Assert.AreEqual(3, animatedDef.DetailBannerFrames.Count);
+            Assert.AreSame(bgFrames[0], animatedDef.DetailBannerSprite);
+
+            // Switching the same card to a static-only event stops the loop cleanly and applies static fallback
+            card.Setup(staticDef, null);
+            Assert.IsFalse(bgAnim.IsPlaying);
+            Assert.AreSame(staticBg, card.BackgroundImage.sprite);
+        }
+        finally
+        {
+            if (animatedDef != null) UnityEngine.Object.DestroyImmediate(animatedDef);
+            if (staticDef != null) UnityEngine.Object.DestroyImmediate(staticDef);
+            if (staticBg != null) UnityEngine.Object.DestroyImmediate(staticBg);
+            for (int i = 0; i < bgFrames.Count; i++)
+                if (bgFrames[i] != null) UnityEngine.Object.DestroyImmediate(bgFrames[i]);
+            for (int i = 0; i < iconFrames.Count; i++)
+                if (iconFrames[i] != null) UnityEngine.Object.DestroyImmediate(iconFrames[i]);
+            UnityEngine.Object.DestroyImmediate(tex);
+        }
     }
 
     // ─────────────────────────────────────────────────────────────

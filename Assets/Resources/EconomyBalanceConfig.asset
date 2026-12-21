@@ -85,9 +85,9 @@ MonoBehaviour:
   rewardedAdCooldownSeconds: 0
   minCompletedLevelsBetweenInterstitials: 2
   maxCompletedLevelsBetweenInterstitials: 3
-  interstitialCooldownSeconds: 0
-  countFailedRunsTowardInterstitial: 1
-  bypassPlayerLevelAndExpWorldLocks: 1
+  interstitialCooldownSeconds: 120
+  countFailedRunsTowardInterstitial: 0
+  bypassPlayerLevelAndExpWorldLocks: 0
   grantWalletCoinsFromInLevelPickups: 0
   enableMidGameplayRevive: 0
   enablePostLevelBlindBox: 0

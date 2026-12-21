@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Master ScriptableObject registry of Live-Ops events displayed inside <see cref="EventPanelUI"/>.
 /// </summary>
-[CreateAssetMenu(fileName = "EventDatabase", menuName = "Gravita/Events/Event Database")]
+[CreateAssetMenu(fileName = "EventDatabase", menuName = "Xevyra/Events/Event Database")]
 public class EventDatabase : ScriptableObject
 {
     [Header("Live-Ops Events (Ordered by Display Priority)")]

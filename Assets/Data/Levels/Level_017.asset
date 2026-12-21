@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_017
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_017
-  displayName: 17
-  difficulty: 1
+  displayName: Anchor Gauntlet
+  difficulty: 3
   world: 1
   layoutPrefab: {fileID: 3789786155791779508, guid: 4b5d3ee5e6d2072478eeabb2f57ffca2, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: 'Intro: Combined Skill & Route Planning'
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 22
-  optionalCoinBonus: 5
-  baseExpReward: 85
+  baseCoinReward: 19
+  optionalCoinBonus: 8
+  baseExpReward: 95
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 35

@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_008
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_008
-  displayName: 8
+  displayName: Ram Corridor
   difficulty: 2
   world: 1
   layoutPrefab: {fileID: 8388185663220927929, guid: 6c8d3aaf97f63054587b3c80b2191fd1, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: Mid-Sector Navigation I
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 25
-  optionalCoinBonus: 5
-  baseExpReward: 75
+  baseCoinReward: 16
+  optionalCoinBonus: 7
+  baseExpReward: 80
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 30

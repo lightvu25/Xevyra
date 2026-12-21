@@ -10,7 +10,7 @@ using UnityEngine;
 public static class SaveIntegrityGuard
 {
     private const string SignatureExtension = ".sig";
-    private const string AppSalt = "Gravita_Save_HMAC_v1_#9fA2!kLp";
+    private const string AppSalt = "Xevyra_Save_HMAC_v1_#9fA2!kLp";
 
     public static string GetSignaturePath(string jsonFilePath) =>
         string.IsNullOrEmpty(jsonFilePath) ? string.Empty : jsonFilePath + SignatureExtension;
@@ -86,7 +86,7 @@ public static class SaveIntegrityGuard
         }
 
         if (string.IsNullOrWhiteSpace(deviceId) || deviceId == SystemInfo.unsupportedIdentifier)
-            deviceId = "gravita_default_device";
+            deviceId = "xevyra_default_device";
 
         return Encoding.UTF8.GetBytes($"{AppSalt}|{deviceId}");
     }

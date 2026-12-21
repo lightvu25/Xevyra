@@ -7,7 +7,7 @@ using UnityEngine;
 /// <summary>
 /// Phase 1 unit tests for 5x5 <see cref="MazePattern"/> modules, <see cref="MazePatternLibrary"/>,
 /// <see cref="MazeGrid"/> shared-edge stamping (stride 4), <see cref="MazeDifficultyProfile"/> weight/band rules,
-/// and stop-state behavior across all 11 base patterns under Gravita's sliding rules.
+/// and stop-state behavior across all 11 base patterns under Xevyra's sliding rules.
 /// </summary>
 [TestFixture]
 public class MazePatternTests
@@ -17,7 +17,7 @@ public class MazePatternTests
         var lib = AssetDatabase.LoadAssetAtPath<MazePatternLibrary>(MazePatternBootstrap.LibraryPath);
         Assert.IsNotNull(
             lib,
-            $"Missing '{MazePatternBootstrap.LibraryPath}'. Run 'Tools/Gravita/Maze/Create Or Refresh Base Assets' before executing tests.");
+            $"Missing '{MazePatternBootstrap.LibraryPath}'. Run 'Tools/Xevyra/Maze/Create Or Refresh Base Assets' before executing tests.");
         return lib;
     }
 

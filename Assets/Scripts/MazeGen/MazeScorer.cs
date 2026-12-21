@@ -124,7 +124,7 @@ public sealed class MazeScoreBreakdown
 }
 
 /// <summary>
-/// Evaluates validated Gravita mazes along two orthogonal axes (GDD §6.3):
+/// Evaluates validated Xevyra mazes along two orthogonal axes (GDD §6.3):
 /// <list type="bullet">
 /// <item><description><c>QualityScore</c> (0..100): normalized weighted sum of Playability (default 40%), Diversity (35%), and Layout (25%).</description></item>
 /// <item><description><c>DifficultyFit</c> (0..100): closeness to the active <see cref="MazeDifficultyProfile"/>'s target bands.</description></item>

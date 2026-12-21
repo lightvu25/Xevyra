@@ -202,11 +202,11 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
 
     private void RefreshHeaderAndSummary()
     {
-        if (heroBannerImage != null && boundEvent.DetailBannerSprite != null)
-        {
-            heroBannerImage.sprite = boundEvent.DetailBannerSprite;
-            heroBannerImage.color = Color.white;
-        }
+        UISpriteLoopAnimator.Bind(
+            heroBannerImage,
+            boundEvent.DetailBannerFrames,
+            boundEvent.DetailBannerSprite,
+            boundEvent.BannerAnimationFps);
 
         if (titleText != null)
             titleText.text = boundEvent.Title;

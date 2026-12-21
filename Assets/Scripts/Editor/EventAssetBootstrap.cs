@@ -17,7 +17,7 @@ public static class EventAssetBootstrap
     public const string GravityTowerClimbAssetPath = "Assets/Data/Events/Event_GravityTowerClimb.asset";
     public const string EventDatabaseAssetPath = "Assets/Data/Events/EventDatabase_Main.asset";
 
-    [MenuItem("Tools/Gravita/Bootstrap Live Event Assets")]
+    [MenuItem("Tools/Xevyra/Bootstrap Live Event Assets")]
     public static void BootstrapMenuCommand()
     {
         EnsureEventAssetsExist(forceRebuild: true);
@@ -188,20 +188,37 @@ public static class EventAssetBootstrap
 
         IReadOnlyList<LevelData> existingLevels = asset.EventLevels;
         List<LevelData> initialStages = null;
-        if (isNew || existingLevels == null || existingLevels.Count == 0)
+        if (forceRebuild || isNew || existingLevels == null || existingLevels.Count == 0)
         {
-            initialStages = new List<LevelData>();
-            string[] seedLevelPaths =
+            if (!EventGravityTowerBlueprintCatalog.AreAllEventLevelsPresent())
             {
-                "Assets/Data/Levels/Level_001.asset",
-                "Assets/Data/Levels/Level_002.asset",
-                "Assets/Data/Levels/Level_003.asset"
-            };
-            for (int i = 0; i < seedLevelPaths.Length; i++)
+                if (!EventGravityTowerBlueprintCatalog.BakeGravityTowerEventLevels(out string bakeReport))
+                    Debug.LogError(bakeReport);
+            }
+
+            initialStages = new List<LevelData>(EventGravityTowerBlueprintCatalog.Specs.Length);
+            for (int i = 0; i < EventGravityTowerBlueprintCatalog.Specs.Length; i++)
             {
-                LevelData lvl = AssetDatabase.LoadAssetAtPath<LevelData>(seedLevelPaths[i]);
+                string path = EventGravityTowerBlueprintCatalog.GetLevelDataPath(EventGravityTowerBlueprintCatalog.Specs[i].LevelNumber);
+                LevelData lvl = AssetDatabase.LoadAssetAtPath<LevelData>(path);
                 if (lvl != null)
                     initialStages.Add(lvl);
+            }
+
+            if (initialStages.Count == 0)
+            {
+                string[] fallbackSeedPaths =
+                {
+                    "Assets/Data/Levels/Level_001.asset",
+                    "Assets/Data/Levels/Level_002.asset",
+                    "Assets/Data/Levels/Level_003.asset"
+                };
+                for (int i = 0; i < fallbackSeedPaths.Length; i++)
+                {
+                    LevelData lvl = AssetDatabase.LoadAssetAtPath<LevelData>(fallbackSeedPaths[i]);
+                    if (lvl != null)
+                        initialStages.Add(lvl);
+                }
             }
         }
 
@@ -231,13 +248,24 @@ public static class EventAssetBootstrap
                     rewardAmount = 20,
                     rewardIcon = gemSprite
                 }
+            },
+            new EventMilestoneEntry
+            {
+                milestoneId = "tower_stage_5",
+                requiredProgress = 5,
+                reward = new EventRewardSpec
+                {
+                    rewardType = MissionRewardType.Gems,
+                    rewardAmount = 50,
+                    rewardIcon = gemSprite
+                }
             }
         };
 
         asset.ConfigureLevelClimb(
             id: "event_gravity_tower_climb",
             displayTitle: "GRAVITY TOWER",
-            rulesText: "Ascend exclusive event floors one by one, unlock milestone chests along the climb bar, and compete on the event leaderboard!",
+            rulesText: "Ascend 5 exclusive thick-wall event floors one by one, unlock milestone chests along the climb bar, and compete on the event leaderboard!",
             fixedDateSchedule: false,
             isoStartDate: string.Empty,
             daysDuration: 7,
@@ -252,7 +280,7 @@ public static class EventAssetBootstrap
             metric: EventLeaderboardMetric.HighestStageCleared,
             pgLeaderboardKey: PlayGamesConfig.LeaderboardEventGravityTower,
             detailCtaLabel: "CLIMB TOWER",
-            highlightRewardAmount: 20,
+            highlightRewardAmount: 50,
             highlightRewardIcon: asset.BannerRewardIcon == null ? gemSprite : null);
 
         if (isNew)

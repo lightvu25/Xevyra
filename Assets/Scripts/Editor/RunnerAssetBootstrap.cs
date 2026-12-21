@@ -16,19 +16,20 @@ public static class RunnerAssetBootstrap
     public const string PopulationProfileAssetPath = "Assets/Data/Runner/RunnerPopulationProfile_Default.asset";
     public const string ModeConfigAssetPath = "Assets/Data/Runner/RunnerModeConfig_Main.asset";
 
-    private const string ReferenceLevelPrefabPath = "Assets/Prefabs/Map/Map Levels/Level 1.prefab";
-    private const string ReferenceExitPrefabPath = "Assets/Prefabs/Gameplay/Exit.prefab";
-    private const string PatternLibraryPath = "Assets/Data/MazeGen/DefaultMazePatternLibrary.asset";
-    private const string ProfileLearnPath = "Assets/Data/MazeGen/Profiles/Profile_Learn.asset";
-    private const string ProfileNavigatePath = "Assets/Data/MazeGen/Profiles/Profile_Navigate.asset";
-    private const string ProfileMasterPath = "Assets/Data/MazeGen/Profiles/Profile_Master.asset";
-    private const string WallRuleTilePath = "Assets/Tilemap/Ground Palette.asset";
-    private const string BackgroundRuleTilePath = "Assets/Tilemap/Background Palette.asset";
+    private const string ReferenceLevelPrefabPath = "Assets/Prefabs/Map/Map Levels/Level_001_Layout.prefab";
+    private const string ReferenceSpawnPrefabPath = "Assets/Prefabs/Gameplay/Interactive/Spawn.prefab";
+    private const string ReferenceExitPrefabPath  = "Assets/Prefabs/Gameplay/Interactive/Exit.prefab";
+    private const string PatternLibraryPath       = "Assets/Data/MazeGen/DefaultMazePatternLibrary.asset";
+    private const string ProfileLearnPath         = "Assets/Data/MazeGen/Profiles/Profile_Learn.asset";
+    private const string ProfileNavigatePath      = "Assets/Data/MazeGen/Profiles/Profile_Navigate.asset";
+    private const string ProfileMasterPath        = "Assets/Data/MazeGen/Profiles/Profile_Master.asset";
+    private const string WallRuleTilePath         = "Assets/Tilemap/Wall Palette.asset";
+    private const string BackgroundRuleTilePath   = "Assets/Tilemap/Background Palette.asset";
 
     private const string DefaultWallMaterialGuid = "a97c105638bdf8b4a8650670310a4cd3";
     private const string DefaultBackgroundMaterialGuid = "9dfc825aed78fcd4ba02077103263b40";
 
-    [MenuItem("Tools/Gravita/Bootstrap Maze Runner Assets")]
+    [MenuItem("Tools/Xevyra/Bootstrap Maze Runner Assets")]
     public static void BootstrapMenuCommand()
     {
         EnsureRunnerAssetsExist(forceRebuild: true);
@@ -40,8 +41,19 @@ public static class RunnerAssetBootstrap
     public static void EnsureRunnerAssetsExist(bool forceRebuild = false)
     {
         GameObject shellPrefab = EnsureRoomShellPrefab(forceRebuild);
+        if (forceRebuild || !RunnerRoomBlueprintCatalog.AreAllCuratedRoomsPresent())
+        {
+            if (!RunnerRoomBlueprintCatalog.BakeCuratedRunnerRooms(out string bakeReport))
+                Debug.LogError(bakeReport);
+        }
+
         RunnerPopulationProfile popProfile = EnsurePopulationProfileAsset(forceRebuild);
         EnsureModeConfigAsset(shellPrefab, popProfile, forceRebuild);
+    }
+
+    public static GameObject EnsureRoomShellOnly(bool forceRebuild = false)
+    {
+        return EnsureRoomShellPrefab(forceRebuild);
     }
 
     private static GameObject EnsureRoomShellPrefab(bool forceRebuild)
@@ -130,7 +142,7 @@ public static class RunnerAssetBootstrap
             else bgTr.sortingLayerName = "Background";
             bgTr.sortingOrder = bgSortingOrder;
 
-            // StartNode
+            // StartNode (authentic Spawn.prefab visual + PlayerSpawnPoint + RunnerPortalNode)
             var startObj = new GameObject("StartNode");
             startObj.transform.SetParent(root.transform, false);
             BoxCollider2D startCol = startObj.AddComponent<BoxCollider2D>();
@@ -140,7 +152,10 @@ public static class RunnerAssetBootstrap
             RunnerPortalNode startPortal = startObj.AddComponent<RunnerPortalNode>();
             startPortal.Configure(RunnerPortalRole.Start, CardinalDirection.Up);
 
-            // GoalNode (visual copied from Exit prefab without Story LevelExit trigger)
+            GameObject spawnRef = AssetDatabase.LoadAssetAtPath<GameObject>(ReferenceSpawnPrefabPath);
+            CopyVisualSpriteRenderer(spawnRef, startObj);
+
+            // GoalNode (authentic Exit.prefab visual without Story LevelExit trigger)
             var goalObj = new GameObject("GoalNode");
             goalObj.transform.SetParent(root.transform, false);
             BoxCollider2D goalCol = goalObj.AddComponent<BoxCollider2D>();
@@ -150,19 +165,7 @@ public static class RunnerAssetBootstrap
             goalPortal.Configure(RunnerPortalRole.Goal, CardinalDirection.Up);
 
             GameObject exitRef = AssetDatabase.LoadAssetAtPath<GameObject>(ReferenceExitPrefabPath);
-            if (exitRef != null)
-            {
-                SpriteRenderer refSr = exitRef.GetComponentInChildren<SpriteRenderer>(true);
-                if (refSr != null)
-                {
-                    SpriteRenderer goalSr = goalObj.AddComponent<SpriteRenderer>();
-                    goalSr.sprite = refSr.sprite;
-                    goalSr.sharedMaterial = refSr.sharedMaterial;
-                    goalSr.color = refSr.color;
-                    goalSr.sortingLayerID = refSr.sortingLayerID;
-                    goalSr.sortingOrder = refSr.sortingOrder;
-                }
-            }
+            CopyVisualSpriteRenderer(exitRef, goalObj);
 
             roomController.BindInspectorReferences(levelRoot, grid, wallTm, bgTm, startPortal, goalPortal);
 
@@ -190,7 +193,7 @@ public static class RunnerAssetBootstrap
 
         profile.enableBlocks = true;
         profile.roomBlockTriggerChance = 0.85f;
-        profile.roomBlocksRange = new Vector2Int(2, 5);
+        profile.roomBlocksRange = new Vector2Int(2, 4);
 
         profile.enableEnemies = true;
         profile.roomEnemyTriggerChance = 0.80f;
@@ -201,10 +204,10 @@ public static class RunnerAssetBootstrap
 
         profile.enableEvents = true;
         profile.roomEventTriggerChance = 0.55f;
-        profile.roomEventsRange = new Vector2Int(1, 3);
+        profile.roomEventsRange = new Vector2Int(1, 2);
 
         profile.enablePickups = true;
-        profile.roomPickupsRange = new Vector2Int(5, 10);
+        profile.roomPickupsRange = new Vector2Int(75, 95);
 
         profile.safeRadiusAroundPortals = 2;
         profile.enforceSlideSolvability = true;
@@ -212,33 +215,35 @@ public static class RunnerAssetBootstrap
 
         profile.blockEntries.Clear();
         AddEntryIfPrefabExists(profile.blockEntries, "block_cracked", RunnerSpawnCategory.Block,
-            "Assets/Prefabs/Gameplay/Cracked.prefab", 0.90f, 3.0f, new Vector2Int(1, 3), 1, 0, true);
+            "Assets/Prefabs/Gameplay/Interactive/Cracked.prefab", 0.90f, 3.0f, new Vector2Int(1, 2), 1, 0, true);
         AddEntryIfPrefabExists(profile.blockEntries, "block_brittle", RunnerSpawnCategory.Block,
-            "Assets/Prefabs/Gameplay/Brittle.prefab", 0.70f, 2.0f, new Vector2Int(1, 2), 1, 0, false);
+            "Assets/Prefabs/Gameplay/Interactive/Brittle.prefab", 0.75f, 2.2f, new Vector2Int(1, 2), 1, 0, false);
         AddEntryIfPrefabExists(profile.blockEntries, "block_brake", RunnerSpawnCategory.Block,
-            "Assets/Prefabs/Gameplay/Brake.prefab", 0.55f, 1.5f, new Vector2Int(1, 2), 2, 0, false);
-        AddEntryIfPrefabExists(profile.blockEntries, "block_solid", RunnerSpawnCategory.Block,
-            "Assets/Prefabs/Gameplay/SolidBlock.prefab", 0.45f, 1.2f, new Vector2Int(0, 2), 2, 0, true);
+            "Assets/Prefabs/Gameplay/Interactive/Brake.prefab", 0.60f, 1.5f, new Vector2Int(0, 1), 1, 0, false);
+        AddEntryIfPrefabExists(profile.blockEntries, "block_failing", RunnerSpawnCategory.Block,
+            "Assets/Prefabs/Gameplay/Interactive/FailingTile.prefab", 0.60f, 1.8f, new Vector2Int(1, 2), 2, 0, false);
 
         profile.enemyEntries.Clear();
         AddEntryIfPrefabExists(profile.enemyEntries, "enemy_drone", RunnerSpawnCategory.Enemy,
-            "Assets/Prefabs/Gameplay/SentinelDrone.prefab", 0.85f, 3.0f, new Vector2Int(1, 2), 1, 0, false);
+            "Assets/Prefabs/Gameplay/Hazard/SentinelDrone.prefab", 0.85f, 3.0f, new Vector2Int(1, 2), 1, 0, false);
+        AddEntryIfPrefabExists(profile.enemyEntries, "enemy_overloaded", RunnerSpawnCategory.Enemy,
+            "Assets/Prefabs/Gameplay/Hazard/OverloadedFloor.prefab", 0.75f, 2.2f, new Vector2Int(1, 2), 1, 0, false);
+        AddEntryIfPrefabExists(profile.enemyEntries, "enemy_pulse_laser", RunnerSpawnCategory.Enemy,
+            "Assets/Prefabs/Gameplay/Hazard/PulseLaser.prefab", 0.60f, 1.6f, new Vector2Int(1, 2), 3, 0, false);
         AddEntryIfPrefabExists(profile.enemyEntries, "enemy_hazard", RunnerSpawnCategory.Enemy,
-            "Assets/Prefabs/Gameplay/Hazard.prefab", 0.70f, 2.0f, new Vector2Int(0, 2), 1, 0, false);
+            "Assets/Prefabs/Gameplay/Hazard/Hazard.prefab", 0.55f, 1.2f, new Vector2Int(0, 1), 2, 0, false);
 
         profile.eventEntries.Clear();
         AddEntryIfPrefabExists(profile.eventEntries, "event_vector_pad", RunnerSpawnCategory.Event,
-            "Assets/Prefabs/Gameplay/VectorPad.prefab", 0.75f, 2.5f, new Vector2Int(1, 2), 1, 0, false);
-        AddEntryIfPrefabExists(profile.eventEntries, "event_wedge", RunnerSpawnCategory.Event,
-            "Assets/Prefabs/Gameplay/Wedge.prefab", 0.65f, 2.0f, new Vector2Int(1, 2), 1, 0, false);
-        AddEntryIfPrefabExists(profile.eventEntries, "event_pulse_laser", RunnerSpawnCategory.Event,
-            "Assets/Prefabs/Gameplay/PulseLaser.prefab", 0.55f, 1.5f, new Vector2Int(0, 2), 2, 0, false);
-        AddEntryIfPrefabExists(profile.eventEntries, "event_failing_tile", RunnerSpawnCategory.Event,
-            "Assets/Prefabs/Gameplay/FailingTile.prefab", 0.50f, 1.5f, new Vector2Int(0, 2), 3, 0, false);
+            "Assets/Prefabs/Gameplay/Interactive/VectorPad.prefab", 0.75f, 2.5f, new Vector2Int(1, 2), 1, 0, false);
+        AddEntryIfPrefabExists(profile.eventEntries, "event_brake_stop", RunnerSpawnCategory.Event,
+            "Assets/Prefabs/Gameplay/Interactive/Brake.prefab", 0.60f, 1.8f, new Vector2Int(1, 1), 1, 0, false);
+        AddEntryIfPrefabExists(profile.eventEntries, "event_cracked_shortcut", RunnerSpawnCategory.Event,
+            "Assets/Prefabs/Gameplay/Interactive/Cracked.prefab", 0.55f, 1.5f, new Vector2Int(1, 1), 2, 0, true);
 
         profile.pickupEntries.Clear();
         AddEntryIfPrefabExists(profile.pickupEntries, "pickup_coin", RunnerSpawnCategory.Pickup,
-            "Assets/Prefabs/Gameplay/Coin.prefab", 1.0f, 1.0f, new Vector2Int(4, 10), 1, 0, false);
+            "Assets/Prefabs/Gameplay/Interactive/Coin.prefab", 1.0f, 1.0f, new Vector2Int(75, 95), 1, 0, false);
 
         profile.Sanitize();
 
@@ -282,6 +287,25 @@ public static class RunnerAssetBootstrap
         config.wallRuleTile = AssetDatabase.LoadAssetAtPath<TileBase>(WallRuleTilePath);
         config.backgroundRuleTile = AssetDatabase.LoadAssetAtPath<TileBase>(BackgroundRuleTilePath);
         config.defaultPopulationProfile = popProfile;
+
+        config.roomTemplates.Clear();
+        for (int i = 0; i < RunnerRoomBlueprintCatalog.Specs.Length; i++)
+        {
+            RunnerRoomBlueprintCatalog.RunnerRoomSpec spec = RunnerRoomBlueprintCatalog.Specs[i];
+            GameObject roomPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(RunnerRoomBlueprintCatalog.GetPrefabPath(spec));
+            if (roomPrefab != null)
+            {
+                config.roomTemplates.Add(new RunnerRoomTemplateEntry
+                {
+                    roomId = $"RunnerRoom_{spec.RoomIndex:D2}_{spec.EntryDirection}To{spec.ExitDirection}",
+                    roomPrefab = roomPrefab,
+                    weight = spec.Weight,
+                    minRoomIndex = spec.MinRoomIndex,
+                    populationOverride = null,
+                });
+            }
+        }
+
         config.coinsPerClearedRoom = 15;
         config.expPerClearedRoom = 10;
         config.bonusCoins10Rooms = 100;
@@ -292,6 +316,25 @@ public static class RunnerAssetBootstrap
             AssetDatabase.CreateAsset(config, ModeConfigAssetPath);
 
         return config;
+    }
+
+    private static void CopyVisualSpriteRenderer(GameObject sourcePrefab, GameObject targetObj)
+    {
+        if (sourcePrefab == null || targetObj == null)
+            return;
+
+        SpriteRenderer refSr = sourcePrefab.GetComponentInChildren<SpriteRenderer>(true);
+        if (refSr == null)
+            return;
+
+        SpriteRenderer dstSr = targetObj.AddComponent<SpriteRenderer>();
+        dstSr.sprite = refSr.sprite;
+        dstSr.sharedMaterial = refSr.sharedMaterial;
+        dstSr.color = refSr.color;
+        dstSr.sortingLayerID = refSr.sortingLayerID;
+        dstSr.sortingOrder = refSr.sortingOrder;
+        dstSr.drawMode = refSr.drawMode;
+        dstSr.size = refSr.size;
     }
 
     private static void AddEntryIfPrefabExists(

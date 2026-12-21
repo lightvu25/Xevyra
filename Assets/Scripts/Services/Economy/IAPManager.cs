@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Central manager for In-App Purchases (Gravita Economy GDD §9 & §12).
+/// Central manager for In-App Purchases (Xevyra Economy GDD §9 & §12).
 /// Guarantees:
 ///   - Verified store receipt/order required before granting any Gem Pack, Starter Pack, or Remove Ads.
 ///   - Idempotent deduplication by store <c>TransactionId</c> (<see cref="ProfileData.processedIapTransactionIds"/>).
@@ -106,13 +106,13 @@ public class IAPManager : MonoBehaviour, IPersistentManagedService
         isInitializing = true;
         LoadFromProfile();
 
-        if (iapService == null)
+        if (iapService == null && BuildDistribution.IapEnabled)
             iapService = ResolveOrCreateDefaultService();
 
         IsInitialized = true;
         isInitializing = false;
 
-        if (iapService != null)
+        if (BuildDistribution.IapEnabled && iapService != null)
         {
             if (iapService.IsInitialized)
             {
@@ -229,6 +229,16 @@ public class IAPManager : MonoBehaviour, IPersistentManagedService
 
     private void ExecutePurchaseInternal(string productId, ShopItemDefinition explicitItem, Action<bool> onComplete)
     {
+        if (!BuildDistribution.IapEnabled)
+        {
+            const string disabledMsg = "In-app purchases are disabled in this build.";
+            Debug.LogWarning($"[IAPManager] Blocked purchase of '{productId}': {disabledMsg}");
+            OnPurchaseFailed?.Invoke(productId, disabledMsg);
+            OnIapPurchaseFailedEvent?.Invoke(productId, disabledMsg);
+            onComplete?.Invoke(false);
+            return;
+        }
+
         if (string.IsNullOrEmpty(productId))
         {
             Debug.LogError("[IAPManager] Cannot purchase: Empty product ID.");
@@ -405,6 +415,13 @@ public class IAPManager : MonoBehaviour, IPersistentManagedService
 
     public void RestorePurchases(Action<bool, int> onComplete)
     {
+        if (!BuildDistribution.IapEnabled)
+        {
+            OnIapRestoreCompleted?.Invoke(false, 0);
+            onComplete?.Invoke(false, 0);
+            return;
+        }
+
         if (iapService == null)
             iapService = ResolveOrCreateDefaultService();
 

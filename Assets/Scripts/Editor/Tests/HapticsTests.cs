@@ -9,7 +9,7 @@ using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 
 /// <summary>
-/// Automated EditMode test suite for Gravita's mobile haptics service (<see cref="GameHaptics"/>),
+/// Automated EditMode test suite for Xevyra's mobile haptics service (<see cref="GameHaptics"/>),
 /// <see cref="GameplayHapticsFeedback"/>, and representative UI integration (<see cref="PauseMenuUI"/>).
 /// Uses a fake backend, deterministic unscaled clock, and in-memory settings store so Editor
 /// <see cref="PlayerPrefs"/> are never modified.

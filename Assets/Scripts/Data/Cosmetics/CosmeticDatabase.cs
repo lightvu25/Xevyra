@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Central catalog of available <see cref="CosmeticDefinition"/> assets.
 /// </summary>
-[CreateAssetMenu(fileName = "CosmeticDatabase_Main", menuName = "Gravita/Economy/Cosmetic Database")]
+[CreateAssetMenu(fileName = "CosmeticDatabase_Main", menuName = "Xevyra/Economy/Cosmetic Database")]
 public class CosmeticDatabase : ScriptableObject
 {
     [SerializeField] private List<CosmeticDefinition> cosmetics = new List<CosmeticDefinition>();

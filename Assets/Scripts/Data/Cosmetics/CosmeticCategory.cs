@@ -1,5 +1,5 @@
 /// <summary>
-/// Supported cosmetic customization categories in Gravita.
+/// Supported cosmetic customization categories in Xevyra.
 /// v1.0 baseline exposes <see cref="PlayerSkin"/> exclusively; additional visual-only
 /// categories remain reserved for future expansion without breaking serialized IDs.
 /// </summary>

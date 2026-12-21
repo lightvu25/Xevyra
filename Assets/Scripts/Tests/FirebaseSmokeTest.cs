@@ -20,7 +20,7 @@ public class FirebaseSmokeTest : MonoBehaviour
     [SerializeField] private string slot = "smoke_test";
 
 #if UNITY_EDITOR
-    [UnityEditor.MenuItem("Tools/Gravita/Run Firebase Cloud Smoke Test")]
+    [UnityEditor.MenuItem("Tools/Xevyra/Run Firebase Cloud Smoke Test")]
     public static void RunManualSmokeTest()
     {
         if (!Application.isPlaying)

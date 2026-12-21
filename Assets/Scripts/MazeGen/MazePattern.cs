@@ -15,7 +15,7 @@ public enum MazePatternGroup
 /// Rows are stored top-to-bottom (row 0 = North, row 4 = South) using '#' (Wall) and '.' (Floor).
 /// Ports exist exclusively at edge centres: N=(2,0), E=(4,2), S=(2,4), W=(0,2).
 /// </summary>
-[CreateAssetMenu(menuName = "Gravita/Maze/Maze Pattern", fileName = "MazePattern")]
+[CreateAssetMenu(menuName = "Xevyra/Maze/Maze Pattern", fileName = "MazePattern")]
 public class MazePattern : ScriptableObject
 {
     public const int ModuleSize = 5;

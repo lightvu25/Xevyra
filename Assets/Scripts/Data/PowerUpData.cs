@@ -33,7 +33,7 @@ public class PowerUpLevelStep
     [Min(0f)] public float cooldownSeconds = 12f;
 }
 
-[CreateAssetMenu(fileName = "NewPowerUpData", menuName = "Gravita/Power-up Data")]
+[CreateAssetMenu(fileName = "NewPowerUpData", menuName = "Xevyra/Power-up Data")]
 public class PowerUpData : ScriptableObject
 {
     [Header("Identity & Display")]
@@ -113,7 +113,7 @@ public class PowerUpData : ScriptableObject
     [Tooltip("Whether one unit of this power-up is consumed from the player's inventory upon use.")]
     [SerializeField] private bool isConsumable = true;
 
-    [Header("Modular Core System (Gravita)")]
+    [Header("Modular Core System (Xevyra)")]
     [SerializeField] private PowerUpActivationMode activationMode = PowerUpActivationMode.ManualActive;
     [SerializeField] private bool unlockedByDefault = true;
     [Tooltip("Coin discount granted per owned shard when upgrading (Choice A).")]

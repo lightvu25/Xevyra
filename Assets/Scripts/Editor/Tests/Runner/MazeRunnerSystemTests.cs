@@ -41,7 +41,7 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
         base.BaseSetUp();
         PlayerPrefs.DeleteKey(RunnerUI.BEST_DEPTH_PREF_KEY);
 
-        wallTile = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Tilemap/Ground Palette.asset");
+        wallTile = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Tilemap/Wall Palette.asset");
         bgTile = AssetDatabase.LoadAssetAtPath<TileBase>("Assets/Tilemap/Background Palette.asset");
 
         dummyBlockPrefab = CreateTrackedPrefab("TestSolidBlock", go =>
@@ -63,7 +63,7 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
             col.isTrigger = true;
         });
 
-        dummyCoinPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Gameplay/Coin.prefab");
+        dummyCoinPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Gameplay/Interactive/Coin.prefab");
         if (dummyCoinPrefab == null)
         {
             dummyCoinPrefab = CreateTrackedPrefab("TestCoin", go =>
@@ -74,7 +74,7 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
             });
         }
 
-        dummyDronePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Gameplay/SentinelDrone.prefab");
+        dummyDronePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Gameplay/Hazard/SentinelDrone.prefab");
     }
 
     [TearDown]
@@ -116,6 +116,8 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
         Assert.IsNotNull(modeConfig.midDifficultyProfile);
         Assert.IsNotNull(modeConfig.lateDifficultyProfile);
         Assert.IsNotNull(modeConfig.defaultPopulationProfile);
+        Assert.IsNotNull(modeConfig.wallRuleTile, "RunnerModeConfig_Main must assign Wall Palette.asset.");
+        Assert.GreaterOrEqual(modeConfig.roomTemplates.Count, 6, "RunnerModeConfig_Main must register all 6 curated 17x29 thick-wall Runner room templates.");
         Assert.AreEqual(MazeSizePreset.Large, modeConfig.proceduralSizePreset);
         Assert.AreEqual(RunnerModeKind.Endless, modeConfig.defaultMode);
 
@@ -123,6 +125,7 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
         Assert.Greater(popProfile.enemyEntries.Count, 0);
         Assert.Greater(popProfile.eventEntries.Count, 0);
         Assert.Greater(popProfile.pickupEntries.Count, 0);
+        Assert.GreaterOrEqual(popProfile.roomPickupsRange.x, 40, "Default Runner population should spawn dense Coin trails.");
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -260,15 +263,30 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
                 OverridePreset = MazeSizePreset.Large,
                 OverrideSlotCols = 4,
                 OverrideSlotRows = 7,
+                Mode = MazeGenerationMode.SpineFirst,
             };
 
             MazeGenerationResult result = MazeGenerator.Generate(in request);
-            Assert.IsTrue(result.Success, $"Procedural Large generation failed on seed {seed}: {result.FailureReason}");
+            Assert.IsTrue(result.Success, $"Procedural SpineFirst Large generation failed on seed {seed}: {result.FailureReason}");
             Assert.AreEqual(17, result.Grid.Width);
             Assert.AreEqual(29, result.Grid.Height);
 
+            var thickOpts = new MazeBlueprintValidationOptions
+            {
+                RequireExitOnStopCell = true,
+                RequireExitAtFarEnd = false,
+                RequireAllStarsBeforeExit = false,
+                AllowTopRimExit = false,
+                RequireThickWalls = true,
+                RequireZeroUntraversedFloor = true,
+                RequireSpawnFlushAgainstWall = true,
+            };
+            MazeBlueprintReport thickReport = MazeBlueprintSolver.Solve(result.Grid, in thickOpts);
+            Assert.IsTrue(thickReport.IsValid, $"Seed {seed} failed thick-wall checks: {string.Join("; ", thickReport.Errors)}");
+
             RunnerRoomController room = CreateSyntheticTestRoom(result.Grid);
-            populator.PopulateRoom(room, result.Grid, modeConfig.defaultPopulationProfile, i + 1, seed + 9);
+            RunnerPopulationReport popReport = populator.PopulateRoom(room, result.Grid, modeConfig.defaultPopulationProfile, i + 1, seed + 9);
+            Assert.GreaterOrEqual(popReport.PickupsSpawned, 40, $"Seed {seed} should populate dense Coin trails (>=40 coins).");
 
             // Treat SolidBlock and Cracked as blocking obstacles when validating MazeSlideGraph safety
             MazeGrid postGrid = result.Grid.Clone();
@@ -287,6 +305,53 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
             Assert.IsTrue(postGraph.IsSolvable, $"Seed {seed} lost solvability after PopulateRoom.");
             Assert.AreEqual(0, postGraph.SoftLockedStops.Count, $"Seed {seed} introduced soft-locks after PopulateRoom.");
         }
+    }
+
+    [Test]
+    public void CuratedThickWallRunnerRooms_AllSixPassStrictThickWallChecks_AndCoverAllPortalDirections()
+    {
+        var seenEntryDirs = new HashSet<CardinalDirection>();
+        var runnerOpts = new MazeBlueprintValidationOptions
+        {
+            RequireExitOnStopCell = true,
+            RequireExitAtFarEnd = false,
+            RequireAllStarsBeforeExit = false,
+            AllowTopRimExit = false,
+            RequireThickWalls = true,
+            RequireZeroUntraversedFloor = true,
+            RequireSpawnFlushAgainstWall = true,
+            RequireNoStopOnTimedOrCollapsing = true,
+        };
+
+        for (int i = 0; i < RunnerRoomBlueprintCatalog.Specs.Length; i++)
+        {
+            RunnerRoomBlueprintCatalog.RunnerRoomSpec spec = RunnerRoomBlueprintCatalog.Specs[i];
+            string path = RunnerRoomBlueprintCatalog.GetPrefabPath(spec);
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            Assert.IsNotNull(prefab, $"Missing curated Runner room prefab at '{path}'.");
+
+            RunnerRoomController ctrl = prefab.GetComponent<RunnerRoomController>();
+            Assert.IsNotNull(ctrl, $"{path} missing RunnerRoomController.");
+            Assert.IsNotNull(ctrl.StartNode, $"{path} missing StartNode.");
+            Assert.IsNotNull(ctrl.GoalNode, $"{path} missing GoalNode.");
+            Assert.AreEqual(spec.EntryDirection, ctrl.StartNode.PortalDirection, $"{path} StartNode PortalDirection mismatch.");
+            Assert.AreEqual(spec.ExitDirection, ctrl.GoalNode.PortalDirection, $"{path} GoalNode PortalDirection mismatch.");
+            seenEntryDirs.Add(ctrl.StartNode.PortalDirection);
+
+            MazeGrid grid = ctrl.ExtractLogicalGridFromTilemap();
+            Assert.AreEqual(17, grid.Width, $"{path} width must be 17.");
+            Assert.AreEqual(29, grid.Height, $"{path} height must be 29.");
+
+            MazeBlueprintReport report = MazeBlueprintSolver.Solve(grid, in runnerOpts);
+            Assert.IsTrue(report.IsValid, $"{path} failed thick-wall validation: {string.Join("; ", report.Errors)}");
+            Assert.AreEqual(0, report.ThinWallCellCount, $"{path} must have 0 thin walls.");
+            Assert.AreEqual(0, report.UntraversedFloorCells.Count, $"{path} must have 0 untraversed floor cells.");
+            Assert.AreEqual(0, report.SoftLockedStops.Count, $"{path} must have 0 soft-locks.");
+        }
+
+        Assert.IsTrue(seenEntryDirs.Contains(CardinalDirection.Up), "Curated Runner pool must include Up entry rooms.");
+        Assert.IsTrue(seenEntryDirs.Contains(CardinalDirection.Right), "Curated Runner pool must include Right entry rooms.");
+        Assert.IsTrue(seenEntryDirs.Contains(CardinalDirection.Left), "Curated Runner pool must include Left entry rooms.");
     }
 
     // ─────────────────────────────────────────────────────────────

@@ -42,7 +42,7 @@ public struct RunnerSpawnEntry
     [Tooltip("Maximum 1-based room index (0 = no upper cap).")]
     public int maxRoomIndex;
 
-    [Tooltip("True for solid/cracked obstacles that alter Gravita slide stopping cells (triggers solvability check).")]
+    [Tooltip("True for solid/cracked obstacles that alter Xevyra slide stopping cells (triggers solvability check).")]
     public bool blocksSlideTraversal;
 
     public bool IsEligibleForRoom(int roomNumber)
@@ -81,7 +81,7 @@ public struct RunnerSpawnEntry
 ///   Tier 1: Room-wide occurrence probabilities and total count ranges per category (Block / Enemy / Event / Pickup).
 ///   Tier 2: Per-prefab / per-event probability, weight, per-room count range, and room-depth unlock gating.
 /// </summary>
-[CreateAssetMenu(fileName = "RunnerPopulationProfile", menuName = "Gravita/Runner/Population Profile")]
+[CreateAssetMenu(fileName = "RunnerPopulationProfile", menuName = "Xevyra/Runner/Population Profile")]
 public class RunnerPopulationProfile : ScriptableObject
 {
     [Header("Tier 1 — Blocks (Obstacles & Interactive Tiles)")]

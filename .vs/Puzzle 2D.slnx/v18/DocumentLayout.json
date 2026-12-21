@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "D:\\UnityProject\\Puzzle 2D\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unityproject\\puzzle 2d\\assets\\scripts\\ui\\panels\\rewardui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ui\\panels\\rewardui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unityproject\\puzzle 2d\\assets\\scripts\\ui\\panels\\campaignmapui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ui\\panels\\campaignmapui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -54,15 +58,28 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 0,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RewardUI.cs",
+              "DocumentMoniker": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\UI\\Panels\\RewardUI.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\Panels\\RewardUI.cs",
+              "ToolTip": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\UI\\Panels\\RewardUI.cs",
+              "RelativeToolTip": "Assets\\Scripts\\UI\\Panels\\RewardUI.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T04:40:44.989Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "AnalyticsEventObserver.cs",
               "DocumentMoniker": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\Services\\Analytics\\AnalyticsEventObserver.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Services\\Analytics\\AnalyticsEventObserver.cs",
@@ -70,12 +87,11 @@
               "RelativeToolTip": "Assets\\Scripts\\Services\\Analytics\\AnalyticsEventObserver.cs",
               "ViewState": "AgIAAGcAAAAAAAAAAAAAwHEAAABMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-25T05:40:34.282Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-25T05:40:34.282Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "InGameHUD.cs",
               "DocumentMoniker": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\UI\\Panels\\InGameHUD.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\Panels\\InGameHUD.cs",
@@ -87,7 +103,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "LevelNodeWidget.cs",
               "DocumentMoniker": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\UI\\Widgets\\LevelNodeWidget.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\Widgets\\LevelNodeWidget.cs",
@@ -99,20 +115,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "CampaignMapUI.cs",
               "DocumentMoniker": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\UI\\Panels\\CampaignMapUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\Panels\\CampaignMapUI.cs",
               "ToolTip": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\UI\\Panels\\CampaignMapUI.cs",
               "RelativeToolTip": "Assets\\Scripts\\UI\\Panels\\CampaignMapUI.cs",
-              "ViewState": "AgIAAAQAAAAAAAAAAAAAAA8AAAA8AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAABRwA8AAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-20T15:46:35.314Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "MainMenuUI.cs",
               "DocumentMoniker": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\UI\\Panels\\MainMenuUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\Panels\\MainMenuUI.cs",
@@ -120,11 +136,12 @@
               "RelativeToolTip": "Assets\\Scripts\\UI\\Panels\\MainMenuUI.cs",
               "ViewState": "AgIAAG8AAAAAAAAAAAAqwH0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-20T03:48:43.391Z"
+              "WhenOpened": "2026-10-20T03:48:43.391Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "UIManager.cs",
               "DocumentMoniker": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\UI\\Core\\UIManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\Core\\UIManager.cs",
@@ -136,7 +153,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "BootstrapUI.cs",
               "DocumentMoniker": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\UI\\Panels\\BootstrapUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\Panels\\BootstrapUI.cs",
@@ -148,7 +165,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "SettingUI.cs",
               "DocumentMoniker": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\UI\\Panels\\SettingUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\Panels\\SettingUI.cs",
@@ -160,7 +177,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "GameSession.cs",
               "DocumentMoniker": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\Core\\Managers\\GameSession.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Core\\Managers\\GameSession.cs",
@@ -172,7 +189,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "GameManager.cs",
               "DocumentMoniker": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\Core\\Managers\\GameManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Core\\Managers\\GameManager.cs",
@@ -184,7 +201,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "PauseMenuUI.cs",
               "DocumentMoniker": "D:\\UnityProject\\Puzzle 2D\\Assets\\Scripts\\UI\\Gameplay\\PauseMenuUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\Gameplay\\PauseMenuUI.cs",

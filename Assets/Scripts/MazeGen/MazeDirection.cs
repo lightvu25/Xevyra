@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Cardinal grid directions used across the Gravita Maze Generator, Validator, and Preview tools.
+/// Cardinal grid directions used across the Xevyra Maze Generator, Validator, and Preview tools.
 /// Grid coordinates follow Unity Tilemap conventions: +X = East, +Y = North.
 /// </summary>
 public enum MazeDir

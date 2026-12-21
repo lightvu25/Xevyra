@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_012
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_012
-  displayName: 12
-  difficulty: 1
+  displayName: Bank Shot
+  difficulty: 2
   world: 1
   layoutPrefab: {fileID: 3433942141174154273, guid: bbf20c04c8037c941875b1efbdea3a94, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: 'Intro: Freeze Timing Corridors'
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 20
-  optionalCoinBonus: 5
-  baseExpReward: 75
+  baseCoinReward: 16
+  optionalCoinBonus: 7
+  baseExpReward: 80
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 30

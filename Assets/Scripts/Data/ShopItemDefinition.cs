@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// High-level Shop catalog category defined in Gravita Economy GDD v1.0 (§5.3, §6, §9).
+/// High-level Shop catalog category defined in Xevyra Economy GDD v1.0 (§5.3, §6, §9).
 /// </summary>
 public enum ShopItemCategory
 {

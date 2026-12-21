@@ -62,9 +62,9 @@ public class PowerSkillEconomyConfig
 
 /// <summary>
 /// Centralized ScriptableObject holding all economy balance parameters, caps, ad limits,
-/// and campaign feature toggles defined in Gravita Economy GDD v1.0.
+/// and campaign feature toggles defined in Xevyra Economy GDD v1.0.
 /// </summary>
-[CreateAssetMenu(fileName = "EconomyBalanceConfig", menuName = "Gravita/Economy/Economy Balance Config")]
+[CreateAssetMenu(fileName = "EconomyBalanceConfig", menuName = "Xevyra/Economy/Economy Balance Config")]
 public class EconomyBalanceConfig : ScriptableObject
 {
     public const string DefaultResourcePath = "EconomyBalanceConfig";

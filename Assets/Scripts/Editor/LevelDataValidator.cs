@@ -7,7 +7,7 @@ using UnityEditor;
 /// Custom Inspector for LevelData that provides a [Validate Level] button.
 ///
 /// Runs a series of checks on the LevelData configuration and the referenced
-/// Layout Prefab — including Gravita's grid mechanics (VectorLauncher landing safety,
+/// Layout Prefab — including Xevyra's grid mechanics (VectorLauncher landing safety,
 /// CircuitSwitch / BreachSequencer ISwitchable wiring, SentinelDrone wall clearance,
 /// same-cell mechanic conflicts, and spawn/anchor hazard overlap).
 /// </summary>
@@ -211,8 +211,8 @@ public class LevelDataValidator : UnityEditor.Editor
         // 9 — Objective checks
         results.AddRange(ValidateObjective(data, collectibles));
 
-        // 10 — Gravita Mechanics Checks
-        results.AddRange(ValidateGravitaMechanics(prefab, spawn, hazards));
+        // 10 — Xevyra Mechanics Checks
+        results.AddRange(ValidateXevyraMechanics(prefab, spawn, hazards));
 
         // 11 — Read-only Grid Alignment & Pure Maze Slide Checks (Q7: reports off-grid Spawn/Exit without modifying assets)
         results.AddRange(ValidateGridAlignmentAndMazeTopology(prefab, spawn, exits));
@@ -265,10 +265,10 @@ public class LevelDataValidator : UnityEditor.Editor
     }
 
     // ─────────────────────────────────────────────────────────────
-    //  Gravita Mechanics Validation (Prefab-Safe in EditMode)
+    //  Xevyra Mechanics Validation (Prefab-Safe in EditMode)
     // ─────────────────────────────────────────────────────────────
 
-    private static IEnumerable<ValidationCheck> ValidateGravitaMechanics(
+    private static IEnumerable<ValidationCheck> ValidateXevyraMechanics(
         GameObject prefab,
         PlayerSpawnPoint spawn,
         Hazard[] hazards)
@@ -563,16 +563,26 @@ public class LevelDataValidator : UnityEditor.Editor
         if (spawn == null || exits == null || exits.Length == 0 || exits[0] == null)
             return results;
 
-        bool hasDynamicMechanics = prefab.GetComponentsInChildren<ICellInteraction>(true).Length > 0
-                                || prefab.GetComponentsInChildren<EnergyGate>(true).Length > 0
+        bool hasDynamicMechanics = prefab.GetComponentsInChildren<EnergyGate>(true).Length > 0
                                 || prefab.GetComponentsInChildren<CrackedBlock>(true).Length > 0;
+        if (!hasDynamicMechanics)
+        {
+            foreach (var interaction in prefab.GetComponentsInChildren<ICellInteraction>(true))
+            {
+                if (interaction != null && !(interaction is LevelExit))
+                {
+                    hasDynamicMechanics = true;
+                    break;
+                }
+            }
+        }
         if (hasDynamicMechanics)
         {
             results.Add(new ValidationCheck
             {
                 Label   = "Maze Slide Topology",
                 Result  = CheckResult.Pass,
-                Message = "Skipped pure-maze graph check — layout contains dynamic Gravita mechanics.",
+                Message = "Skipped pure-maze graph check — layout contains dynamic Xevyra mechanics.",
             });
             return results;
         }
@@ -591,8 +601,44 @@ public class LevelDataValidator : UnityEditor.Editor
         if (wallTilemap == null || !TryExtractReadOnlyMazeGrid(prefab, grid, wallTilemap, spawn, exits[0], out MazeGrid extracted))
             return results;
 
-        // Hand-authored levels allow pass-through exits (Q3) and may intentionally use open doorways
-        // bounded by external colliders; report diagnostic findings on LevelData as Warning, never Error.
+        // Hand-authored levels allow pass-through exits (Q3) and may use either closed borders or a flanked Top-Rim Exit Doorway.
+        bool isFlankedTopRimExit = extracted.Exit.HasValue
+            && extracted.Exit.Value.y == extracted.Height - 1
+            && extracted.Exit.Value.x >= 2
+            && extracted.Exit.Value.x <= extracted.Width - 3
+            && extracted.IsWall(new Vector2Int(extracted.Exit.Value.x - 1, extracted.Height - 1))
+            && extracted.IsWall(new Vector2Int(extracted.Exit.Value.x + 1, extracted.Height - 1));
+
+        if (isFlankedTopRimExit)
+        {
+            var bpOpts = MazeBlueprintValidationOptions.Default;
+            bpOpts.RequireExitOnStopCell = false;
+            bpOpts.RequireExitAtFarEnd = false;
+            bpOpts.RequireAllStarsBeforeExit = false;
+            bpOpts.AllowTopRimExit = true;
+
+            MazeBlueprintReport bp = MazeBlueprintSolver.Solve(extracted, in bpOpts);
+            if (bp.IsValid)
+            {
+                results.Add(new ValidationCheck
+                {
+                    Label   = "Maze Slide Topology",
+                    Result  = CheckResult.Pass,
+                    Message = $"Solvable in {bp.ShortestSolutionMoves} move(s), 0 reachable soft-locks ({extracted.Width}x{extracted.Height} top-rim exit grid).",
+                });
+            }
+            else
+            {
+                results.Add(new ValidationCheck
+                {
+                    Label   = "Maze Slide Topology",
+                    Result  = CheckResult.Warning,
+                    Message = string.Join("; ", bp.Errors),
+                });
+            }
+            return results;
+        }
+
         MazeValidationReport report = MazeValidator.Validate(extracted, requireExitOnStopCell: false);
 
         if (report.IsValid)

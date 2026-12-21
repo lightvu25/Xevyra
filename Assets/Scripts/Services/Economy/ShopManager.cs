@@ -20,7 +20,7 @@ public enum ShopPurchaseBlockReason
 
 /// <summary>
 /// Central manager for shop transactions across Free, Coins, Gems, and Real Money IAP.
-/// Enforces Gravita Economy GDD v1.0 rules:
+/// Enforces Xevyra Economy GDD v1.0 rules:
 ///   - Non-negative wallet balances & zero Coin/Gem conversion (§2.2, §3.1, §3.2).
 ///   - Skill inventory caps: Breaker=12, Freeze=12, Teleport=8 (§5.1, §5.3).
 ///   - Single skill charge cannot be sold for Gems; Gem skill offers must be bundles (§5.3).

@@ -5,7 +5,7 @@ using UnityEditor;
 public class GeneratedProjectDataTests
 {
     [Test]
-    public void CampaignWorld1_Has20Levels_WithEasyEasyMediumMediumHardPattern()
+    public void CampaignWorld1_Has20Levels_MatchingArea01SawtoothCadence()
     {
         var db = AssetDatabase.LoadAssetAtPath<CampaignDatabase>("Assets/Data/Campaign/CampaignDatabase.asset");
         Assert.IsNotNull(db);
@@ -13,16 +13,22 @@ public class GeneratedProjectDataTests
         LevelData[] levels = db.Worlds[0].levels;
         Assert.AreEqual(20, levels.Length);
 
-        LevelDifficulty[] pattern =
-        {
-            LevelDifficulty.Easy, LevelDifficulty.Easy, LevelDifficulty.Medium,
-            LevelDifficulty.Medium, LevelDifficulty.Hard
-        };
+        var areaConfig = AssetDatabase.LoadAssetAtPath<MazeAreaConfig>("Assets/Data/MazeGen/Area1_Lab/Area_01_Lab.asset");
+        LevelDifficulty[] expectedCadence = areaConfig != null && areaConfig.sawtoothCadence != null && areaConfig.sawtoothCadence.Length == 20
+            ? areaConfig.sawtoothCadence
+            : new[]
+            {
+                LevelDifficulty.Tutorial, LevelDifficulty.Easy, LevelDifficulty.Medium, LevelDifficulty.Easy, LevelDifficulty.Medium,
+                LevelDifficulty.Hard, LevelDifficulty.Easy, LevelDifficulty.Medium, LevelDifficulty.Medium, LevelDifficulty.Hard,
+                LevelDifficulty.Easy, LevelDifficulty.Medium, LevelDifficulty.Hard, LevelDifficulty.Easy, LevelDifficulty.Medium,
+                LevelDifficulty.Medium, LevelDifficulty.Hard, LevelDifficulty.Easy, LevelDifficulty.Hard, LevelDifficulty.Expert
+            };
+
         for (int i = 0; i < levels.Length; i++)
         {
             Assert.IsNotNull(levels[i], $"Level index {i} is null");
             Assert.IsNotNull(levels[i].layoutPrefab, $"Level index {i} has no layout prefab");
-            Assert.AreEqual(pattern[i % 5], levels[i].difficulty, $"Level index {i}");
+            Assert.AreEqual(expectedCadence[i], levels[i].difficulty, $"Level index {i}");
         }
     }
 

@@ -102,7 +102,7 @@ ScriptedImporter:
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
   importFileNodeState: 1
-  platformSettingsDirtyTick: 639324327171763390
+  platformSettingsDirtyTick: 639333904319947948
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -150,6 +150,48 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 4}
   - name: Frame_1
     originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 332
+      width: 180
+      height: 320
+    spriteID: 6a7b09e940fa22148bcd380322db7c8f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 332}
+  - name: Frame_2
+    originalName: 
+    pivot: {x: 0.49999997, y: -0.015923567}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 660
+      width: 178
+      height: 314
+    spriteID: caabe4289ec9edd4a8327d1be906e765
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 660}
+  - name: Frame_3
+    originalName: 
     pivot: {x: 0.49999997, y: -0.015923567}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
@@ -160,7 +202,7 @@ ScriptedImporter:
       y: 4
       width: 178
       height: 314
-    spriteID: 6a7b09e940fa22148bcd380322db7c8f
+    spriteID: 3379c94c650b4c344af73f169c93abfe
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -197,11 +239,29 @@ ScriptedImporter:
       frameIndex: 1
       additiveSortOrder: 0
       cellRect:
+        x: 0
+        y: 0
+        width: 180
+        height: 320
+      spriteId: 6a7b09e940fa22148bcd380322db7c8f
+    - name: Frame_2
+      frameIndex: 2
+      additiveSortOrder: 0
+      cellRect:
         x: 1
         y: 5
         width: 178
         height: 314
-      spriteId: 6a7b09e940fa22148bcd380322db7c8f
+      spriteId: caabe4289ec9edd4a8327d1be906e765
+    - name: Frame_3
+      frameIndex: 3
+      additiveSortOrder: 0
+      cellRect:
+        x: 1
+        y: 5
+        width: 178
+        height: 314
+      spriteId: 3379c94c650b4c344af73f169c93abfe
     linkedCells: []
     tileCells: []
     tileSetIndex: 0
@@ -260,4 +320,4 @@ ScriptedImporter:
   secondarySpriteTextures: []
   spritePackingTag: 
   canvasSize: {x: 180, y: 320}
-  previousTextureSize: {x: 512, y: 512}
+  previousTextureSize: {x: 512, y: 1024}

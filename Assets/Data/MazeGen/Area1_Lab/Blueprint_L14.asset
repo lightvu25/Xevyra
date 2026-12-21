@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e8f6fccfdff844428e668162b1ad3e3, type: 3}
+  m_Name: Blueprint_L14
+  m_EditorClassIdentifier: Assembly-CSharp::MazeLevelBlueprintAsset
+  levelNumber: 14
+  levelId: Level_014
+  displayName: Glass Step
+  worldNumber: 1
+  difficulty: 1
+  pacingBeat: 4
+  annotatedRows:
+  - '########E###'
+  - '########c###'
+  - '########c###'
+  - '########c###'
+  - '#c.......###'
+  - '#c......*###'
+  - '####c#######'
+  - '####c#######'
+  - '#c...##c..c#'
+  - '#*.c.Bcc..c#'
+  - '#########c##'
+  - '#########c##'
+  - '#cc.c.c##.c#'
+  - '#cSc.c.Bcc*#'
+  - '############'
+  designNotes: Relaxed BrittleFloor (B) introduction across bright thick-wall chambers
+    with generous Coin trails.

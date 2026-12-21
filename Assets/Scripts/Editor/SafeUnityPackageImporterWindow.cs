@@ -403,7 +403,7 @@ public class SafeUnityPackageImporterWindow : EditorWindow
     private string statusMessage = string.Empty;
     private Vector2 scrollPos;
 
-    [MenuItem("Tools/Gravita/Safe Import UnityPackage (GPGS / Bypass TreeView Bug)")]
+    [MenuItem("Tools/Xevyra/Safe Import UnityPackage (GPGS / Bypass TreeView Bug)")]
     public static void OpenWindow()
     {
         var window = GetWindow<SafeUnityPackageImporterWindow>("Safe Package Importer");

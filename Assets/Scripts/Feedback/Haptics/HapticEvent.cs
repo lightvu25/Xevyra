@@ -1,5 +1,5 @@
 /// <summary>
-/// Semantic haptic feedback events used across Gravita UI and gameplay presentation.
+/// Semantic haptic feedback events used across Xevyra UI and gameplay presentation.
 /// Values are contiguous from 0 so <see cref="GameHaptics"/> can index cooldown tables without allocation.
 /// </summary>
 public enum HapticEvent

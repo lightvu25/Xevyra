@@ -19,7 +19,30 @@ namespace GoogleMobileAds.Samples
         /// <summary>
         /// If true, it is safe to call MobileAds.Initialize() and load Ads.
         /// </summary>
-        public bool CanRequestAds => ConsentInformation.CanRequestAds();
+        public bool CanRequestAds => BuildDistribution.AdsEnabled && ConsentInformation.CanRequestAds();
+
+        /// <summary>
+        /// True when regional privacy regulations (e.g. EEA/UK GDPR) require exposing a
+        /// privacy options entry point in Settings.
+        /// </summary>
+        public bool IsPrivacyOptionsRequired
+        {
+            get
+            {
+                if (!BuildDistribution.AdsEnabled)
+                    return false;
+
+                try
+                {
+                    return ConsentInformation.PrivacyOptionsRequirementStatus ==
+                           PrivacyOptionsRequirementStatus.Required;
+                }
+                catch
+                {
+                    return false;
+                }
+            }
+        }
 
         [SerializeField, Tooltip("Button to show user consent and privacy settings.")]
         private Button _privacyButton;
@@ -108,6 +131,12 @@ namespace GoogleMobileAds.Samples
         /// </summary>
         public void GatherConsent(Action<string> onComplete)
         {
+            if (!BuildDistribution.AdsEnabled)
+            {
+                onComplete?.Invoke(null);
+                return;
+            }
+
             Debug.Log("Gathering consent.");
 
             var requestParameters = new ConsentRequestParameters
@@ -192,6 +221,12 @@ namespace GoogleMobileAds.Samples
         /// </remarks>
         public void ShowPrivacyOptionsForm(Action<string> onComplete)
         {
+            if (!BuildDistribution.AdsEnabled)
+            {
+                onComplete?.Invoke(null);
+                return;
+            }
+
             Debug.Log("Showing privacy options form.");
 
             // combine the callback with an error popup handler.

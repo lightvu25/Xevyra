@@ -461,6 +461,7 @@ public class MazeRunnerService : MonoBehaviour
                 OverridePreset = modeConfig.proceduralSizePreset,
                 OverrideSlotCols = modeConfig.overrideSlotCols,
                 OverrideSlotRows = modeConfig.overrideSlotRows,
+                Mode = MazeGenerationMode.SpineFirst,
             };
 
             MazeGenerationResult genResult = MazeGenerator.Generate(in request);
@@ -484,7 +485,7 @@ public class MazeRunnerService : MonoBehaviour
             }
         }
 
-        // Deterministic safety net: build from seed 0..n using any generated grid and pick best non-overlapping pair
+        // Deterministic safety net: prefer SpineFirst thick-wall generation first, fallback to Legacy only if needed
         var fallbackRequest = new MazeGenerationRequest
         {
             Seed = roomSeed,
@@ -493,8 +494,14 @@ public class MazeRunnerService : MonoBehaviour
             OverridePreset = modeConfig.proceduralSizePreset,
             OverrideSlotCols = modeConfig.overrideSlotCols,
             OverrideSlotRows = modeConfig.overrideSlotRows,
+            Mode = MazeGenerationMode.SpineFirst,
         };
         MazeGenerationResult fallback = MazeGenerator.Generate(in fallbackRequest);
+        if (!fallback.Success || fallback.Grid == null)
+        {
+            fallbackRequest.Mode = MazeGenerationMode.LegacyPatternStamp;
+            fallback = MazeGenerator.Generate(in fallbackRequest);
+        }
         if (fallback.Success && fallback.Grid != null &&
             TryAssignBorderPortalsWithEdgeSearch(fallback.Grid, requiredEntryDir, out MazeGrid emergencyGrid, out CardinalDirection emergencyExitDir))
         {

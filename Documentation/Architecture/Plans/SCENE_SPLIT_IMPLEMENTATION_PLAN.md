@@ -1,10 +1,10 @@
-# Gravita — Scene Split Migration Implementation Plan (v2.2)
+# Xevyra — Scene Split Migration Implementation Plan (v2.2)
 
 ## 1. Version and Status
 
 * **Document Version**: **v2.2 (Owner-Approved Pre-Implementation Baseline — Incorporates Authoritative `DECISION-01`–`DECISION-07`)**
 * **Canonical Workspace Path**: [SCENE_SPLIT_IMPLEMENTATION_PLAN.md](file:///d:/UnityProject/Puzzle%202D/Documentation/Architecture/Plans/SCENE_SPLIT_IMPLEMENTATION_PLAN.md) *(corresponds to exported review copy `SCENE_SPLIT_IMPLEMENTATION_PLAN(3).md`)*
-* **Project**: `Puzzle 2D` (*Gravita*) — Unity `6000.4.0f1 (8cf496087c8f)` (URP 2D `17.4.0`)
+* **Project**: `Puzzle 2D` (*Xevyra*) — Unity `6000.4.0f1 (8cf496087c8f)` (URP 2D `17.4.0`)
 * **Target PersistentRoot Prefab**: [Assets/Prefabs/Manager/PersistentRoot.prefab](file:///d:/UnityProject/Puzzle%202D/Assets/Prefabs/Manager/) *(authored inside `Bootstrap.unity`; never stored inside `Assets/Resources/`)*
 * **Document Status**: **DECISIONS `01`–`07` APPROVED — CONDITIONALLY READY PENDING `TASK-00` GIT CHECKPOINT (`NOT STARTED`)**
 * **Runtime Verification Status**: **NOT RUN** *(all technical claims are verified from static inspection of C# source code, `.unity` YAML, `.prefab` YAML, and `ProjectSettings/`; zero runtime/EditMode/PlayMode migration tests have been executed)*
@@ -18,7 +18,7 @@
 
 ## 2. Executive Summary
 
-This **v2.2** implementation plan defines the Owner-approved engineering blueprint to migrate **Gravita** into a **4-scene lifecycle** (`Loading.unity` -> `Bootstrap.unity` -> `MainMenu.unity` <-> `Gameplay.unity`), reconciling all adversarial lifecycle hardening with the Project Owner's **seven authoritative pre-implementation decisions (`DECISION-01 = A`, `02 = A`, `03 = A`, `04 = A`, `05 = B`, `06 = B`, `07 = B`)**:
+This **v2.2** implementation plan defines the Owner-approved engineering blueprint to migrate **Xevyra** into a **4-scene lifecycle** (`Loading.unity` -> `Bootstrap.unity` -> `MainMenu.unity` <-> `Gameplay.unity`), reconciling all adversarial lifecycle hardening with the Project Owner's **seven authoritative pre-implementation decisions (`DECISION-01 = A`, `02 = A`, `03 = A`, `04 = A`, `05 = B`, `06 = B`, `07 = B`)**:
 
 1. **9-State Non-Cancellable `AsyncOperation` FSM & Direct `MainMenu <-> Gameplay` Fades (`DECISION-02 = A`, `V2.2-CRITICAL-01`)**: `MainMenu <-> Gameplay` transitions use direct asynchronous `ScreenTransition` fades (`useLoadingScene: false`, `~0.3s`), while `SceneLoader`'s 9-state FSM (`§8.2`) also supports two-hop `Loading.unity` transitions—separating `TimedOutIntermediatePendingCompletion` (`Loading.unity` late completion -> continues into `LoadingDestination` with independent `15.0s` Watchdog #2) from `TimedOutDestinationPendingCompletion` (`-> Arriving`).
 2. **Synchronous Gameplay Startup Suppression on Latched Late Aborts (`V2.2-CRITICAL-02`)**: Latching an abort sets `GameplaySessionContext.IsStartupSuppressedByAbortedTransition = true` *before* same-frame `Gameplay` `Start()` runs, short-circuiting [LevelFlowController.cs:216-219](file:///d:/UnityProject/Puzzle%202D/Assets/Scripts/Level/LevelFlowController.cs#L216-L219) (`autoStartLevel`), [InGameHUD.cs:59-90](file:///d:/UnityProject/Puzzle%202D/Assets/Scripts/UI/Panels/InGameHUD.cs#L59-L90), `CutsceneManager`, and `MazeRunnerService` with **zero** gameplay/HUD/cutscene/settlement/input side effects before deterministically redirecting to `MainMenu.unity` (`TEST-15D`).
@@ -633,7 +633,7 @@ public enum MenuReturnDestination { Map = 0, Runner = 1, EventDetail = 2 }
 * **Dependencies**: `TASK-01`, `TASK-02`, `TASK-10`.
 * **Responsible Party**: Agent *(C# Source)*.
 * **Risks**: **Medium**.
-* **Validation Procedure**: `unity command recompile` + EditMode `AllUIPanelsFunctionalTests` + `GravitaNewSystemsVerificationTests`.
+* **Validation Procedure**: `unity command recompile` + EditMode `AllUIPanelsFunctionalTests` + `XevyraNewSystemsVerificationTests`.
 * **Completion Criteria**: Menu CTAs transition directly to `Gameplay` via `ScreenTransition` fade without requiring gameplay objects in `MainMenu.unity`; invalid requests stay cleanly on Menu.
 * **Rollback Procedure**: `git checkout phase-2-checkpoint -- Assets/Scripts/UI/Panels/CampaignMapUI.cs Assets/Scripts/UI/Panels/RunnerUI.cs Assets/Scripts/UI/Panels/EventDetailPopupUI.cs Assets/Scripts/UI/Panels/EventPanelUI.cs`.
 

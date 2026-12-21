@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 /// <summary>
-/// Runtime coordinator for the six Gravita power-ups:
+/// Runtime coordinator for the six Xevyra power-ups:
 /// Shield, Magnet, Breaker, Echo, Teleport, and Freeze.
 ///
 /// Integrates directly with <see cref="PlayerMovement"/>, <see cref="LevelFlowController"/>,

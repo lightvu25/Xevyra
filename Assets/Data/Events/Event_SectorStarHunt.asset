@@ -17,8 +17,12 @@ MonoBehaviour:
   detailRulesText: Replay or advance through Campaign sectors to gather Stars, shatter
     Cracked Blocks, and beat levels cleanly without dying.
   bannerBackgroundSprite: {fileID: 0}
+  bannerBackgroundFrames: []
   bannerIconSprite: {fileID: 0}
+  bannerIconFrames: []
   detailBannerSprite: {fileID: 0}
+  detailBannerFrames: []
+  bannerAnimationFps: 8
   bannerRewardAmount: 15
   bannerRewardIcon: {fileID: -860592171440846366, guid: 534caeb84b72e18438c2e3e2e7d5e0d3, type: 3}
   useFixedDateSchedule: 0

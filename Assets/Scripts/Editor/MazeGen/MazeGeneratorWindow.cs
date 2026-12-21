@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 /// <summary>
-/// Interactive Editor tool (<c>Tools/Gravita/Maze Generator</c>) implementing the
+/// Interactive Editor tool (<c>Tools/Xevyra/Maze Generator</c>) implementing the
 /// <c>Generate -&gt; Preview -&gt; Paint -&gt; Validate -&gt; Apply -&gt; Save</c> workflow
 /// over <see cref="MazePreviewSession"/> and <see cref="MazeApplyService"/>.
 /// </summary>
@@ -15,12 +15,31 @@ public sealed class MazeGeneratorWindow : EditorWindow
     private const float CanvasPadding = 14f;
     private const float FooterHeight = 24f;
 
-    private static readonly string[] BrushLabels =
+    private static readonly string[] CoreBrushLabels =
     {
         "Wall (#)",
         "Floor (.)",
         "Spawn (S)",
         "Exit (E)",
+    };
+
+    private static readonly string[] FeatureBrushLabels =
+    {
+        "Star (*)",
+        "Coin (c)",
+        "Hazard (X)",
+        "Gravity (G)",
+        "Brake (T)",
+        "Wedge (/)",
+        "Wedge (\\)",
+        "Cracked (K)",
+        "Brittle (B)",
+        "Failing (F)",
+        "Pad (^)",
+        "Pad (v)",
+        "Pad (<)",
+        "Pad (>)",
+        "Clear Feat",
     };
 
     private static readonly Color CanvasBgColor        = new Color(0.07f, 0.09f, 0.12f, 1f);
@@ -43,7 +62,10 @@ public sealed class MazeGeneratorWindow : EditorWindow
     [SerializeField] private MazePatternLibrary patternLibrary;
     [SerializeField] private MazeDifficultyProfile activeProfile;
     [SerializeField] private MazeMapData mapDataToLoad;
+    [SerializeField] private MazeLevelBlueprintAsset blueprintToLoad;
 
+    [SerializeField] private MazeGenerationMode generationMode = MazeGenerationMode.SpineFirst;
+    [SerializeField] private bool includeSpineFeatures = false;
     [SerializeField] private int seed = 104729;
     [SerializeField] private bool useProfileDefaultSize = true;
     [SerializeField] private MazeSizePreset overridePreset = MazeSizePreset.Medium;
@@ -51,6 +73,10 @@ public sealed class MazeGeneratorWindow : EditorWindow
     [SerializeField] private int overrideSlotRows = 5;
 
     [SerializeField] private MazePaintBrush selectedBrush = MazePaintBrush.Wall;
+    [SerializeField] private bool showAsciiImportExport = true;
+    [SerializeField] private string asciiImportBuffer = string.Empty;
+    private string asciiFeedback;
+    private bool asciiFeedbackIsError;
     [SerializeField] private bool showSolutionPath = true;
     [SerializeField] private bool showReachableStops = true;
     [SerializeField] private bool showSoftLockTraps = true;
@@ -116,7 +142,7 @@ public sealed class MazeGeneratorWindow : EditorWindow
         set => templateRequest = value;
     }
 
-    [MenuItem("Tools/Gravita/Maze Generator")]
+    [MenuItem("Tools/Xevyra/Maze Generator")]
     public static MazeGeneratorWindow ShowWindow()
     {
         var window = GetWindow<MazeGeneratorWindow>("Maze Generator");
@@ -180,6 +206,16 @@ public sealed class MazeGeneratorWindow : EditorWindow
             Seed = seed,
             Profile = activeProfile,
             Library = patternLibrary,
+            Mode = generationMode,
+            AllowedFeatures = generationMode == MazeGenerationMode.SpineFirst && includeSpineFeatures
+                ? new[]
+                {
+                    MazeCellFeature.Star,
+                    MazeCellFeature.Hazard,
+                    MazeCellFeature.GravityBlock,
+                    MazeCellFeature.CrackedBlock,
+                }
+                : null,
             OverridePreset = useProfileDefaultSize ? (MazeSizePreset?)null : overridePreset,
             OverrideSlotCols = !useProfileDefaultSize && overridePreset == MazeSizePreset.Custom
                 ? overrideSlotCols
@@ -224,7 +260,7 @@ public sealed class MazeGeneratorWindow : EditorWindow
         leftScrollPos = EditorGUILayout.BeginScrollView(leftScrollPos);
 
         GUILayout.Space(4f);
-        EditorGUILayout.LabelField("Gravita Maze Generator", titleStyle);
+        EditorGUILayout.LabelField("Xevyra Maze Generator", titleStyle);
         EditorGUILayout.LabelField("5x5 Shared-Edge Stop-State Pipeline", EditorStyles.miniLabel);
         GUILayout.Space(6f);
 
@@ -318,6 +354,14 @@ public sealed class MazeGeneratorWindow : EditorWindow
         }
 
         GUILayout.Space(4f);
+        generationMode = (MazeGenerationMode)EditorGUILayout.EnumPopup("Generation Mode", generationMode);
+        if (generationMode == MazeGenerationMode.SpineFirst)
+        {
+            includeSpineFeatures = EditorGUILayout.Toggle(
+                new GUIContent("Auto-Place Features", "Adds Stars, Hazards, GravityBlock, and CrackedBlock along Spine-First maps."),
+                includeSpineFeatures);
+        }
+
         useProfileDefaultSize = EditorGUILayout.Toggle("Use Profile Default Size", useProfileDefaultSize);
         if (!useProfileDefaultSize)
         {
@@ -347,7 +391,7 @@ public sealed class MazeGeneratorWindow : EditorWindow
         }
         EditorGUILayout.EndHorizontal();
 
-        bool canGenerate = patternLibrary != null && activeProfile != null;
+        bool canGenerate = activeProfile != null && (generationMode == MazeGenerationMode.SpineFirst || patternLibrary != null);
         using (new EditorGUI.DisabledScope(!canGenerate))
         {
             Color prev = GUI.backgroundColor;
@@ -357,6 +401,77 @@ public sealed class MazeGeneratorWindow : EditorWindow
                 GenerateCurrentPreview();
             }
             GUI.backgroundColor = prev;
+        }
+
+        GUILayout.Space(6f);
+        showAsciiImportExport = EditorGUILayout.Foldout(showAsciiImportExport, "ASCII Blueprint Import / Export", true, EditorStyles.foldoutHeader);
+        if (showAsciiImportExport)
+        {
+            EditorGUILayout.BeginHorizontal();
+            blueprintToLoad = (MazeLevelBlueprintAsset)EditorGUILayout.ObjectField(
+                blueprintToLoad,
+                typeof(MazeLevelBlueprintAsset),
+                allowSceneObjects: false);
+            using (new EditorGUI.DisabledScope(blueprintToLoad == null))
+            {
+                if (GUILayout.Button("Load BP", GUILayout.Width(64f)))
+                {
+                    focusedIssueCell = null;
+                    if (Session.LoadFromBlueprintAsset(blueprintToLoad, activeProfile, out string bpErr))
+                    {
+                        asciiImportBuffer = string.Join("\n", blueprintToLoad.annotatedRows ?? Array.Empty<string>());
+                        asciiFeedback = $"Loaded blueprint '{blueprintToLoad.displayName}'.";
+                        asciiFeedbackIsError = false;
+                    }
+                    else
+                    {
+                        asciiFeedback = bpErr;
+                        asciiFeedbackIsError = true;
+                    }
+                    Repaint();
+                }
+            }
+            EditorGUILayout.EndHorizontal();
+
+            asciiImportBuffer = EditorGUILayout.TextArea(asciiImportBuffer, GUILayout.MinHeight(64f), GUILayout.MaxHeight(120f));
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("Import ASCII"))
+            {
+                focusedIssueCell = null;
+                if (Session.LoadFromAnnotatedAscii(asciiImportBuffer, activeProfile, out string err))
+                {
+                    asciiFeedback = $"Imported {Session.PreviewGrid.Width}x{Session.PreviewGrid.Height} grid.";
+                    asciiFeedbackIsError = false;
+                }
+                else
+                {
+                    asciiFeedback = err;
+                    asciiFeedbackIsError = true;
+                }
+                Repaint();
+            }
+            using (new EditorGUI.DisabledScope(!Session.HasPreview))
+            {
+                if (GUILayout.Button("Copy Annotated"))
+                {
+                    string text = string.Join("\n", Session.PreviewGrid.ToAnnotatedAsciiLines(true));
+                    EditorGUIUtility.systemCopyBuffer = text;
+                    asciiImportBuffer = text;
+                    asciiFeedback = "Copied annotated ASCII to clipboard.";
+                    asciiFeedbackIsError = false;
+                }
+                if (GUILayout.Button("Copy Base"))
+                {
+                    string text = string.Join("\n", Session.PreviewGrid.ToAsciiLines(true));
+                    EditorGUIUtility.systemCopyBuffer = text;
+                    asciiFeedback = "Copied clean '# . S E' base ASCII to clipboard.";
+                    asciiFeedbackIsError = false;
+                }
+            }
+            EditorGUILayout.EndHorizontal();
+
+            if (!string.IsNullOrEmpty(asciiFeedback))
+                EditorGUILayout.HelpBox(asciiFeedback, asciiFeedbackIsError ? MessageType.Error : MessageType.Info);
         }
 
         GUILayout.Space(6f);
@@ -386,7 +501,15 @@ public sealed class MazeGeneratorWindow : EditorWindow
         EditorGUILayout.BeginVertical(cardStyle);
         EditorGUILayout.LabelField("2. Preview Brush & Overlays", sectionHeaderStyle);
 
-        selectedBrush = (MazePaintBrush)GUILayout.Toolbar((int)selectedBrush, BrushLabels, GUILayout.Height(24f));
+        int coreIdx = (int)selectedBrush <= 3 ? (int)selectedBrush : -1;
+        int newCore = GUILayout.Toolbar(coreIdx, CoreBrushLabels, GUILayout.Height(24f));
+        if (newCore >= 0 && newCore != coreIdx)
+            selectedBrush = (MazePaintBrush)newCore;
+
+        int featIdx = (int)selectedBrush >= 4 ? (int)selectedBrush - 4 : -1;
+        int newFeat = GUILayout.SelectionGrid(featIdx, FeatureBrushLabels, 5, EditorStyles.miniButton);
+        if (newFeat >= 0 && newFeat != featIdx)
+            selectedBrush = (MazePaintBrush)(newFeat + 4);
 
         Session.LockOuterBorder = EditorGUILayout.Toggle(
             new GUIContent("Lock Outer Perimeter", "Prevents carving open Floor/Spawn/Exit cells on the outer border."),
@@ -510,6 +633,24 @@ public sealed class MazeGeneratorWindow : EditorWindow
             EditorGUILayout.LabelField(
                 $"Max Slide Runway: {graph.MaxSlideLength} cells | 1-Cell Ratio: {graph.OneCellSlideRatio:P0} | Coverage: {graph.FloorCoverage:P0}",
                 miniMetricStyle);
+        }
+
+        MazeBlueprintReport bp = Session.BlueprintReport;
+        if (bp != null)
+        {
+            GUILayout.Space(4f);
+            string endZoneTag = bp.IsExitAtFarEnd ? "End-Zone OK" : "Middle/Near Exit";
+            string starTag = bp.StarCount > 0
+                ? (bp.CanCollectAllStarsBeforeExit ? $"Stars {bp.StarCount} (All Before E: {bp.AllStarsSolutionMoves}m)" : $"Stars {bp.StarCount} (UNREACHABLE BEFORE E)")
+                : "No Stars";
+            EditorGUILayout.LabelField(
+                $"Blueprint: {bp.ShortestSolutionMoves}m | {endZoneTag} | {starTag}",
+                miniMetricStyle);
+            if (bp.Errors.Count > 0)
+            {
+                for (int i = 0; i < bp.Errors.Count; i++)
+                    EditorGUILayout.HelpBox($"[Blueprint] {bp.Errors[i]}", MessageType.Error);
+            }
         }
 
         if (Session.Validation != null && Session.Validation.Issues.Count > 0)
@@ -902,15 +1043,23 @@ public sealed class MazeGeneratorWindow : EditorWindow
         }
 
         // 4. Shortest solution polyline + stop order indices
-        if (hasGraph && showSolutionPath && graph.SolutionStops.Count >= 2)
+        IReadOnlyList<Vector2Int> activeSolutionStops =
+            Session.PreviewGrid != null
+            && Session.PreviewGrid.HasAnyFeatures()
+            && Session.BlueprintReport != null
+            && Session.BlueprintReport.IsSolvable
+                ? Session.BlueprintReport.SolutionStops
+                : (hasGraph ? graph.SolutionStops : null);
+
+        if (activeSolutionStops != null && showSolutionPath && activeSolutionStops.Count >= 2)
         {
             Color prevHandleColor = Handles.color;
             Handles.color = Session.IsValidationStale ? StaleSolutionColor : SolutionLineColor;
 
-            for (int i = 0; i < graph.SolutionStops.Count - 1; i++)
+            for (int i = 0; i < activeSolutionStops.Count - 1; i++)
             {
-                Vector2 a = GetCellScreenCenter(originX, originY, grid.Height, cellSize, graph.SolutionStops[i]);
-                Vector2 b = GetCellScreenCenter(originX, originY, grid.Height, cellSize, graph.SolutionStops[i + 1]);
+                Vector2 a = GetCellScreenCenter(originX, originY, grid.Height, cellSize, activeSolutionStops[i]);
+                Vector2 b = GetCellScreenCenter(originX, originY, grid.Height, cellSize, activeSolutionStops[i + 1]);
                 Handles.DrawAAPolyLine(3.2f, new Vector3(a.x, a.y, 0f), new Vector3(b.x, b.y, 0f));
             }
 
@@ -919,9 +1068,9 @@ public sealed class MazeGeneratorWindow : EditorWindow
             if (cellSize >= 16f && !Session.IsValidationStale)
             {
                 solutionStopStepLookup.Clear();
-                for (int i = 1; i < graph.SolutionStops.Count - 1; i++)
+                for (int i = 1; i < activeSolutionStops.Count - 1; i++)
                 {
-                    Vector2Int s = graph.SolutionStops[i];
+                    Vector2Int s = activeSolutionStops[i];
                     if (!solutionStopStepLookup.ContainsKey(s))
                         solutionStopStepLookup[s] = i;
                 }
@@ -931,6 +1080,37 @@ public sealed class MazeGeneratorWindow : EditorWindow
                     Rect cellRect = GetCellScreenRect(originX, originY, grid.Height, cellSize, kvp.Key);
                     GUI.Label(cellRect, kvp.Value.ToString(), stepLabelStyle);
                 }
+            }
+        }
+
+        // 4b. Gameplay feature glyphs (* c X G T / \ K B F ^ v < >)
+        for (int gy = 0; gy < grid.Height; gy++)
+        {
+            for (int gx = 0; gx < grid.Width; gx++)
+            {
+                MazeCellFeature feat = grid.GetFeature(gx, gy);
+                if (feat == MazeCellFeature.None) continue;
+
+                Rect fRect = InsetRect(
+                    GetCellScreenRect(originX, originY, grid.Height, cellSize, new Vector2Int(gx, gy)),
+                    Mathf.Max(1.5f, cellSize * 0.14f));
+                Color fColor = feat switch
+                {
+                    MazeCellFeature.Star           => new Color(1.00f, 0.84f, 0.20f, 0.92f),
+                    MazeCellFeature.Coin           => new Color(0.92f, 0.68f, 0.25f, 0.70f),
+                    MazeCellFeature.Hazard         => new Color(0.92f, 0.18f, 0.24f, 0.92f),
+                    MazeCellFeature.GravityBlock   => new Color(0.22f, 0.84f, 0.96f, 0.90f),
+                    MazeCellFeature.BrakeTile      => new Color(0.45f, 0.52f, 0.62f, 0.90f),
+                    MazeCellFeature.WedgeSlash     => new Color(0.32f, 0.92f, 0.72f, 0.90f),
+                    MazeCellFeature.WedgeBackslash => new Color(0.32f, 0.92f, 0.72f, 0.90f),
+                    MazeCellFeature.CrackedBlock   => new Color(0.96f, 0.54f, 0.16f, 0.94f),
+                    MazeCellFeature.BrittleFloor   => new Color(0.62f, 0.82f, 0.98f, 0.82f),
+                    MazeCellFeature.FailingTile    => new Color(0.84f, 0.34f, 0.78f, 0.88f),
+                    _                              => new Color(0.28f, 0.88f, 0.84f, 0.88f),
+                };
+                EditorGUI.DrawRect(fRect, fColor);
+                if (cellSize >= 11f)
+                    GUI.Label(fRect, MazeGrid.FeatureToChar(feat).ToString(), badgeLabelStyle);
             }
         }
 

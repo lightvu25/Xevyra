@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_016
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_016
-  displayName: 16
-  difficulty: 1
+  displayName: Double Deflect
+  difficulty: 2
   world: 1
   layoutPrefab: {fileID: 6754368077608516058, guid: 8442f692bf0fa43428fcd32c1864574d, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: 'Intro: Teleport Alignment & Shortcut Lanes'
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 22
-  optionalCoinBonus: 5
+  baseCoinReward: 16
+  optionalCoinBonus: 7
   baseExpReward: 80
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 30

@@ -5,7 +5,7 @@ using UnityEngine;
 /// Strictly respects GDD §6.3 Gameplay Clarity Rules: cosmetics never alter collider hitbox,
 /// slide speed, Velocity Tier colors, or Phase Launch readability.
 /// </summary>
-[CreateAssetMenu(fileName = "NewCosmeticDefinition", menuName = "Gravita/Economy/Cosmetic Definition")]
+[CreateAssetMenu(fileName = "NewCosmeticDefinition", menuName = "Xevyra/Economy/Cosmetic Definition")]
 public class CosmeticDefinition : ScriptableObject
 {
     [Header("Identity")]

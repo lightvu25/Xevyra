@@ -47,7 +47,7 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: -6319000798524115076}
   m_RendererFeatureMap: 7c778fd440664ea8
-  m_UseNativeRenderPass: 0
+  m_UseNativeRenderPass: 1
   m_LayerMask:
     serializedVersion: 2
     m_Bits: 4294967295

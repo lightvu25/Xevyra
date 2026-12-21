@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_014
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_014
-  displayName: 14
-  difficulty: 2
+  displayName: Glass Step
+  difficulty: 1
   world: 1
   layoutPrefab: {fileID: 5350868354112562096, guid: 989e85288cef9284997e1a1c0bd475b9, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: Deep Lab Navigation II
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 28
-  optionalCoinBonus: 5
-  baseExpReward: 90
+  baseCoinReward: 13
+  optionalCoinBonus: 6
+  baseExpReward: 65
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 25

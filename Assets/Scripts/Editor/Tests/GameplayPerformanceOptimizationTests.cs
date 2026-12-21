@@ -29,7 +29,7 @@ public class GameplayPerformanceOptimizationTests
         savedTimeScale = Time.timeScale;
         Time.timeScale = 1f;
 
-        tempSaveDir = Path.Combine(Path.GetTempPath(), "GravitaPerfOptTests_" + Guid.NewGuid().ToString("N"));
+        tempSaveDir = Path.Combine(Path.GetTempPath(), "XevyraPerfOptTests_" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(tempSaveDir);
         SaveManager.CustomSaveDirectoryForTesting = tempSaveDir;
         SaveManager.SimulateSaveFailureForTesting = false;

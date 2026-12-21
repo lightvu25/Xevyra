@@ -179,7 +179,7 @@ public sealed class GooglePlayGamesNativeBackend : IPlayGamesBackend
                     }
 
                     SavedGameMetadataUpdate metadataUpdate = new SavedGameMetadataUpdate.Builder()
-                        .WithUpdatedDescription("Gravita Profile Save")
+                        .WithUpdatedDescription("Xevyra Profile Save")
                         .Build();
 
                     PlayGamesPlatform.Instance.SavedGame.CommitUpdate(
@@ -347,7 +347,7 @@ public sealed class GooglePlayGamesNativeBackend : IPlayGamesBackend
     private static string SanitizeSlotFileName(string rawSlot)
     {
         if (string.IsNullOrWhiteSpace(rawSlot))
-            return "gravita_profile_v2";
+            return "xevyra_profile";
 
         var sb = new StringBuilder(Mathf.Min(rawSlot.Length, 100));
         for (int i = 0; i < rawSlot.Length && sb.Length < 100; i++)
@@ -361,7 +361,7 @@ public sealed class GooglePlayGamesNativeBackend : IPlayGamesBackend
         }
 
         string cleaned = sb.ToString();
-        return string.IsNullOrEmpty(cleaned) ? "gravita_profile_v2" : cleaned;
+        return string.IsNullOrEmpty(cleaned) ? "xevyra_profile" : cleaned;
     }
 }
 #endif
@@ -381,8 +381,8 @@ public class PlayGamesService : MonoBehaviour, IPlayGamesService
     private bool lastReportedAuthState;
     private Task<AuthResult> inFlightSignInTask;
 
-    public bool IsSupported => Backend.IsSupported;
-    public bool IsAuthenticated => Backend.IsAuthenticated;
+    public bool IsSupported => BuildDistribution.PlayGamesEnabled && Backend.IsSupported;
+    public bool IsAuthenticated => BuildDistribution.PlayGamesEnabled && Backend.IsAuthenticated;
     public string PlayerId => Backend.UserId;
     public string DisplayName => Backend.DisplayName;
     public ICloudSaveProvider CloudSave => cloudSave ??= new PlayGamesCloudSaveProvider(this);
@@ -457,7 +457,7 @@ public class PlayGamesService : MonoBehaviour, IPlayGamesService
             return;
 
         PlayGamesConfig config = PlayGamesConfig.Active;
-        if (config != null && config.EnablePlayGames && config.AutoSignInOnStartup && Backend.IsSupported)
+        if (BuildDistribution.PlayGamesEnabled && config != null && config.EnablePlayGames && config.AutoSignInOnStartup && Backend.IsSupported)
             _ = SignInAsync(interactive: false);
     }
 
@@ -480,6 +480,9 @@ public class PlayGamesService : MonoBehaviour, IPlayGamesService
 
     private async Task<AuthResult> SignInInternalAsync(bool interactive)
     {
+        if (!BuildDistribution.PlayGamesEnabled)
+            return AuthResult.Fail("Google Play Games Services is disabled in this build.");
+
         PlayGamesConfig config = PlayGamesConfig.Active;
         if (config != null && !config.EnablePlayGames)
             return AuthResult.Fail("Google Play Games Services is disabled in PlayGamesConfig.");

@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 64543010}
   - component: {fileID: 64543012}
   - component: {fileID: 64543011}
+  - component: {fileID: 64543013}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -194,6 +195,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 64543009}
   m_CullTransparentMesh: 1
+--- !u!114 &64543013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64543009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c774a1af7ec30b94f8af63cbe438d0df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SafeAreaFitter
+  applyLeft: 1
+  applyRight: 1
+  applyTop: 1
+  applyBottom: 1
 --- !u!1 &191624199
 GameObject:
   m_ObjectHideFlags: 0
@@ -705,6 +722,7 @@ GameObject:
   - component: {fileID: 918527396}
   - component: {fileID: 918527395}
   - component: {fileID: 918527394}
+  - component: {fileID: 918527397}
   m_Layer: 5
   m_Name: BootstrapUI
   m_TagString: Untagged
@@ -828,6 +846,22 @@ MonoBehaviour:
   panelAnimator: {fileID: 918527395}
   useFadeTransition: 1
   fadeOutDuration: 0.3
+--- !u!114 &918527397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 918527392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c774a1af7ec30b94f8af63cbe438d0df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SafeAreaFitter
+  applyLeft: 1
+  applyRight: 1
+  applyTop: 1
+  applyBottom: 1
 --- !u!1001 &1082401584
 PrefabInstance:
   m_ObjectHideFlags: 0

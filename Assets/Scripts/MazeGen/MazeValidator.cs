@@ -90,7 +90,7 @@ public sealed class MazeValidationReport
 }
 
 /// <summary>
-/// Stop-state graph validator for generated and preview-edited Gravita mazes.
+/// Stop-state graph validator for generated and preview-edited Xevyra mazes.
 /// Enforces closed boundaries, valid Spawn/Exit placement, slide solvability,
 /// Exit-on-stop-cell requirement (Q3), and zero reachable soft-locks (Q6).
 /// </summary>

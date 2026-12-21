@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Reusable UI Widget for a single Power Skill button spawned inside <see cref="InGameHUD"/>'s power container.
-/// Supports both legacy consumable counts and modular Gravita core visual states (Ready / Active / Cooldown)
+/// Supports both legacy consumable counts and modular Xevyra core visual states (Ready / Active / Cooldown)
 /// indicated solely by continuous opaque color cycling without extra text clutter.
 /// </summary>
 public class PowerUpSlotWidget : MonoBehaviour

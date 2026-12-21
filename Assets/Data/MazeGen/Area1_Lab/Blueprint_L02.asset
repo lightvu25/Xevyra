@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e8f6fccfdff844428e668162b1ad3e3, type: 3}
+  m_Name: Blueprint_L02
+  m_EditorClassIdentifier: Assembly-CSharp::MazeLevelBlueprintAsset
+  levelNumber: 2
+  levelId: Level_002
+  displayName: Corner Catch
+  worldNumber: 1
+  difficulty: 1
+  pacingBeat: 1
+  annotatedRows:
+  - '#########E##'
+  - '#########.##'
+  - '#########.##'
+  - '#########.##'
+  - '#*...c###.##'
+  - '#.....ccc*##'
+  - '#c##########'
+  - '#c##########'
+  - '#c####c...c#'
+  - '#ccccc.....#'
+  - '##########c#'
+  - '##########c#'
+  - '#c...c####c#'
+  - '#cS...cccc*#'
+  - '############'
+  designNotes: Thick-wall open chambers with alternating entry/exit corridors, 3
+    corner Stars, and dense Coin leading lines.

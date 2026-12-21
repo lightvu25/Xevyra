@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_007
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_007
-  displayName: 7
+  displayName: Kinetic Breather
   difficulty: 1
   world: 1
   layoutPrefab: {fileID: 1418935181146967922, guid: 4af7a2b7b517ba5449bf69139c502e39, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: 'Intro: Dual Branch Decision Corridors'
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 18
-  optionalCoinBonus: 5
+  baseCoinReward: 13
+  optionalCoinBonus: 6
   baseExpReward: 65
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 25

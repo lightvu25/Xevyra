@@ -74,7 +74,7 @@ public readonly struct LevelEconomySettlement
 }
 
 /// <summary>
-/// Domain service implementing Gravita Economy GDD §4:
+/// Domain service implementing Xevyra Economy GDD §4:
 ///   - §4.1 First-Time Level Clear: one-time Coin reward (never granted again on replay).
 ///   - §4.2 Star System: 0..3 stars on clear; NO direct Coin/Gem star bonus on first clear;
 ///          on Replay, awards Coins ONLY for newly unlocked star tiers (star_1, star_2, star_3).

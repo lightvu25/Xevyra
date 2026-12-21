@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Coordinates opt-in Rewarded Ad viewing with atomic reward fulfillment (Gravita Economy GDD §7 & §12).
+/// Coordinates opt-in Rewarded Ad viewing with atomic reward fulfillment (Xevyra Economy GDD §7 & §12).
 /// Guarantees:
 ///   - Enforces placement whitelist, daily cap (<c>yyyy_MM_dd</c> local), and anti-clock-rollback via <see cref="AdPolicyCoordinator"/>.
 ///   - Grants ZERO reward when an ad is closed early, skipped, or fails (<see cref="RewardedAdResult.IsSuccess"/> == false).

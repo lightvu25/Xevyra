@@ -14,12 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameEventDefinition
   eventId: event_gravity_tower_climb
   title: GRAVITY TOWER
-  detailRulesText: Ascend exclusive event floors one by one, unlock milestone chests
-    along the climb bar, and compete on the event leaderboard!
+  detailRulesText: Ascend 5 exclusive thick-wall event floors one by one, unlock
+    milestone chests along the climb bar, and compete on the event leaderboard!
   bannerBackgroundSprite: {fileID: 0}
+  bannerBackgroundFrames: []
   bannerIconSprite: {fileID: 0}
+  bannerIconFrames: []
   detailBannerSprite: {fileID: 0}
-  bannerRewardAmount: 20
+  detailBannerFrames: []
+  bannerAnimationFps: 8
+  bannerRewardAmount: 50
   bannerRewardIcon: {fileID: -860592171440846366, guid: 534caeb84b72e18438c2e3e2e7d5e0d3, type: 3}
   useFixedDateSchedule: 0
   startDateIso: 
@@ -34,9 +38,11 @@ MonoBehaviour:
   ctaRunnerMode: 0
   tasks: []
   eventLevels:
-  - {fileID: 11400000, guid: 85262b18575e8ec4f8a64773b0c9b39d, type: 2}
-  - {fileID: 11400000, guid: f1cbc56c811060b45a7510cb5b0ae3df, type: 2}
-  - {fileID: 11400000, guid: b4934d7725eff76479483f298735c54e, type: 2}
+  - {fileID: 11400000, guid: ed51b57a1952d0c41a4e24f994d7aea2, type: 2}
+  - {fileID: 11400000, guid: cc789681f6c3d2f439f6789fca4e6cb1, type: 2}
+  - {fileID: 11400000, guid: 9acbdb59d8cd25c45bb2c13f498bb83a, type: 2}
+  - {fileID: 11400000, guid: 1fe3640769644a24ba445c9d8cd6f625, type: 2}
+  - {fileID: 11400000, guid: 36b09cf125c800c439ae21166fbac613, type: 2}
   perStageFirstClearCoins: 25
   allowReplayAfterCompletion: 1
   milestones:
@@ -56,6 +62,17 @@ MonoBehaviour:
     reward:
       rewardType: 1
       rewardAmount: 20
+      rewardPowerUpId: breaker
+      rewardCosmeticId: 
+      rewardIcon: {fileID: -860592171440846366, guid: 534caeb84b72e18438c2e3e2e7d5e0d3, type: 3}
+    incompleteSprite: {fileID: 0}
+    completeSprite: {fileID: 0}
+    claimedSprite: {fileID: 0}
+  - milestoneId: tower_stage_5
+    requiredProgress: 5
+    reward:
+      rewardType: 1
+      rewardAmount: 50
       rewardPowerUpId: breaker
       rewardCosmeticId: 
       rewardIcon: {fileID: -860592171440846366, guid: 534caeb84b72e18438c2e3e2e7d5e0d3, type: 3}

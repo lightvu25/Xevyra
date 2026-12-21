@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Level_019
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelId: Level_019
-  displayName: 19
-  difficulty: 2
+  displayName: Overdrive Lab
+  difficulty: 3
   world: 1
   layoutPrefab: {fileID: 5047984534168688155, guid: 77c0615cfd2ab8c4fad3b4278cd0a55f, type: 3}
   primaryObjective:
     objectiveType: 0
-    requiredCount: 1
-    description: Core Sector Navigation II
+    requiredCount: 0
+    description: Reach the exit
   optionalObjectives:
   - objectiveType: 1
     requiredCount: 3
     description: Collect bonus stars along the route
-  baseCoinReward: 30
-  optionalCoinBonus: 5
-  baseExpReward: 100
+  baseCoinReward: 19
+  optionalCoinBonus: 8
+  baseExpReward: 95
   expBonusPerStar: 15
-  replayExpReward: 20
+  replayExpReward: 35

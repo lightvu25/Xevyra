@@ -32,7 +32,7 @@ public class MazeTemplateLevelTests
     public void CreateLevelFromTemplate_ClonesTemplate_PassesLevelDataValidator_StripsExtras_AndLeavesCampaignAndLevel1Untouched()
     {
         GameObject templatePrefab = MazeApplyService.LoadDefaultTemplatePrefab();
-        Assert.IsNotNull(templatePrefab, "Expected default template prefab at Assets/Prefabs/Map/Map Levels/Level 1.prefab.");
+        Assert.IsNotNull(templatePrefab, $"Expected default template prefab at {MazeApplyService.DefaultTemplatePrefabPath}.");
 
         // Snapshot Level 1.prefab before running CreateLevelFromTemplate (Q7: never modify Level 1)
         PlayerSpawnPoint origSpawn = templatePrefab.GetComponentInChildren<PlayerSpawnPoint>(true);
@@ -186,13 +186,13 @@ public class MazeTemplateLevelTests
         });
         Assert.IsTrue(session.CanApply);
 
-        // 1. Attempting to overwrite TemplatePrefab itself or Level_001.asset MUST fail even with AllowOverwrite = true
+        // 1. Attempting to overwrite TemplatePrefab itself (Level_001_Layout), Level 1, or Level_001.asset MUST fail even with AllowOverwrite = true
         MazeTemplateLevelRequest overwriteTemplateReq = MazeTemplateLevelRequest.CreateDefault();
         overwriteTemplateReq.TemplatePrefab = templatePrefab;
-        overwriteTemplateReq.LevelAssetName = "Level 1";
+        overwriteTemplateReq.LevelAssetName = "Level_001_Layout";
         overwriteTemplateReq.AllowOverwrite = true;
         MazeTemplateLevelResult overwriteTemplateRes = MazeApplyService.CreateLevelFromTemplate(session, in overwriteTemplateReq);
-        Assert.IsFalse(overwriteTemplateRes.Success, "Must reject overwriting Level 1.prefab.");
+        Assert.IsFalse(overwriteTemplateRes.Success, "Must reject overwriting protected Level_001_Layout.prefab.");
 
         MazeTemplateLevelRequest overwriteLegacyDataReq = MazeTemplateLevelRequest.CreateDefault();
         overwriteLegacyDataReq.TemplatePrefab = templatePrefab;

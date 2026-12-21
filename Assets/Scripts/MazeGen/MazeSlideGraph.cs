@@ -29,7 +29,7 @@ public readonly struct MazeSlideEdge
 }
 
 /// <summary>
-/// Pure stop-state directed graph built by simulating Gravita's cardinal sliding rules
+/// Pure stop-state directed graph built by simulating Xevyra's cardinal sliding rules
 /// (<see cref="GridSlideSolver.SolveSlide"/>) over a <see cref="MazeGrid"/>.
 /// Computes reachability, shortest solution path, reverse-BFS soft-lock states,
 /// decision stops, navigable stop-graph loops, and runway metrics.

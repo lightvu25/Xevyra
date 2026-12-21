@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Identifies the two currencies allowed by Gravita Economy GDD §2.2 & §3.
+/// Identifies the two currencies allowed by Xevyra Economy GDD §2.2 & §3.
 /// Scrap and bidirectional Coin/Gem conversion are strictly prohibited.
 /// </summary>
 public enum EconomyCurrencyType
