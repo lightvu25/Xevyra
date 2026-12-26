@@ -14,5 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CosmeticDatabase
   cosmetics:
   - {fileID: 11400000, guid: d4730b01b3da43641a4d860d0507205c, type: 2}
+  - {fileID: 11400000, guid: 6ebc521adeecc4c4090f5c5e041187aa, type: 2}
+  - {fileID: 11400000, guid: 176dfc1913b67754b9d7b4078ff8b403, type: 2}
   - {fileID: 11400000, guid: ccde8d2a017b89b46962ea973019a657, type: 2}
+  - {fileID: 11400000, guid: 1fec8cfe8fd31bf4e9cb98e6967ab730, type: 2}
   - {fileID: 11400000, guid: 7a1029763f678b84e9b147ad943c9c9b, type: 2}
+  - {fileID: 11400000, guid: ff8abae1d4408e549b434ce26255cb68, type: 2}

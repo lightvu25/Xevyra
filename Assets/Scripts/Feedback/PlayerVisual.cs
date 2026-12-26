@@ -36,6 +36,8 @@ public class PlayerVisual : MonoBehaviour
     [SerializeField] private Animator targetAnimator;
     [SerializeField] private LevelFlowController flowController;
 
+    private SpriteRenderer targetRenderer;
+    private PlayerCosmeticApplier cosmeticApplier;
     private bool isInitialized;
     private bool isSubscribed;
     private bool hasActiveInFlightAngle;
@@ -178,6 +180,18 @@ public class PlayerVisual : MonoBehaviour
                 : null;
         }
 
+        if (targetRenderer == null)
+        {
+            targetRenderer = visualTransform != null
+                ? visualTransform.GetComponent<SpriteRenderer>()
+                : null;
+            if (targetRenderer == null)
+                targetRenderer = GetComponentInChildren<SpriteRenderer>();
+        }
+
+        if (cosmeticApplier == null)
+            cosmeticApplier = GetComponent<PlayerCosmeticApplier>() ?? GetComponentInParent<PlayerCosmeticApplier>();
+
         if (targetAnimator == null)
         {
             targetAnimator = visualTransform != null
@@ -304,9 +318,14 @@ public class PlayerVisual : MonoBehaviour
 
     private void HandlePlayerRespawned()
     {
+        EnsureInitialized();
         hasActiveInFlightAngle = false;
+        RestoreVisualStateAndRebindAnimator();
         SetMovingState(false);
         SetBaseAngle(0f, applyTransformImmediately: true);
+        ResetAllTriggers();
+        lastTriggerHash = 0;
+        lastTriggerFrame = -1;
     }
 
     private void HandleLevelFailed(string _)
@@ -345,13 +364,17 @@ public class PlayerVisual : MonoBehaviour
     //  Public Animation API
     // ─────────────────────────────────────────────────────────────
 
-    /// <summary>Resets orientation upright (0°) and triggers the <c>Start</c> state.</summary>
+    /// <summary>Resets orientation upright (0°), ensures visible sprite &amp; Animator defaults, and triggers the <c>Start</c> state.</summary>
     public void PlayStartAnimation()
     {
         EnsureInitialized();
         hasActiveInFlightAngle = false;
+        RestoreVisualStateAndRebindAnimator();
         SetMovingState(false);
         SetBaseAngle(0f, applyTransformImmediately: true);
+        ResetAllTriggers();
+        lastTriggerHash = 0;
+        lastTriggerFrame = -1;
         TrySetTrigger(StartHash);
     }
 
@@ -374,17 +397,74 @@ public class PlayerVisual : MonoBehaviour
         TrySetTrigger(DeathHash);
     }
 
-    /// <summary>Restores upright 0° pose, clears queued triggers, and forces transition back to <c>Idle</c>.</summary>
+    /// <summary>Restores upright 0° pose, restores visible sprite opacity, rebinds Animator defaults, and returns to <c>Idle</c>.</summary>
     public void ResetToIdle()
     {
         EnsureInitialized();
         hasActiveInFlightAngle = false;
+        RestoreVisualStateAndRebindAnimator();
         SetMovingState(false);
         SetBaseAngle(0f, applyTransformImmediately: true);
         ResetAllTriggers();
         lastTriggerHash = 0;
         lastTriggerFrame = -1;
         TrySetTrigger(ResetHash);
+    }
+
+    /// <summary>
+    /// Restores full sprite visibility (alpha = 1, enabled = true, equipped skin) BEFORE rebinding
+    /// the Animator so states with <c>WriteDefaultValues</c> never lock onto alpha = 0 left behind
+    /// by <c>Death.anim</c> / <c>Goal.anim</c> cutscene Timelines.
+    /// Detaching <see cref="Animator.runtimeAnimatorController"/> first destroys Unity's cached
+    /// default-pose table so re-attaching while opaque captures <c>m_Color.a = 1</c>.
+    /// </summary>
+    public void RestoreVisualStateAndRebindAnimator()
+    {
+        EnsureInitialized();
+
+        RuntimeAnimatorController savedController = null;
+        if (targetAnimator != null && targetAnimator.runtimeAnimatorController != null)
+        {
+            savedController = targetAnimator.runtimeAnimatorController;
+            targetAnimator.runtimeAnimatorController = null;
+        }
+
+        if (targetRenderer != null)
+        {
+            targetRenderer.enabled = true;
+            Color c = targetRenderer.color;
+            if (c.a < 0.999f)
+            {
+                c.a = 1f;
+                targetRenderer.color = c;
+            }
+        }
+
+        if (cosmeticApplier != null)
+            cosmeticApplier.RefreshEquippedSkin();
+
+        if (targetRenderer != null)
+        {
+            targetRenderer.enabled = true;
+            Color c = targetRenderer.color;
+            if (c.a < 0.999f)
+            {
+                c.a = 1f;
+                targetRenderer.color = c;
+            }
+        }
+
+        if (targetAnimator != null)
+        {
+            if (targetAnimator.runtimeAnimatorController == null && savedController != null)
+                targetAnimator.runtimeAnimatorController = savedController;
+
+            if (targetAnimator.isActiveAndEnabled && targetAnimator.runtimeAnimatorController != null)
+            {
+                targetAnimator.Rebind();
+                targetAnimator.Update(0f);
+            }
+        }
     }
 
     // ─────────────────────────────────────────────────────────────

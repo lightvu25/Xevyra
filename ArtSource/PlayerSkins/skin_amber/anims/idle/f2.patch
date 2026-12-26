@@ -1,0 +1,18 @@
+# Peak thermal pulse: flare furnace eye & ignite lower thruster orb
+at 11,13
+33
+at 19,13
+33
+at 11,14
+33
+at 19,14
+33
+at 13,20
+333333
+at 12,21
+23333332
+# Horn tips catch peak plasma glow
+set 8,2 3
+set 9,2 3
+set 21,2 3
+set 22,2 3

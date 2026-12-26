@@ -1,0 +1,29 @@
+# Alternate thruster wake lengths & flare eye core (zero orphan pixels)
+fill 0,22,32,10 .
+at 6,22
+332...23333332...221
+at 6,23
+332...23333332...221
+at 7,24
+33.....23332.....22
+at 7,25
+22.....23332.....22
+at 7,26
+22.....23332.....11
+at 7,27
+11......232......11
+at 14,28
+2332
+at 15,29
+33
+at 15,30
+22
+at 15,31
+22
+# Pulse bright plasma core symmetrically (outer flare) & prow tip
+at 14,1
+3332
+set 11,12 3
+set 20,12 3
+set 11,13 3
+set 20,13 3

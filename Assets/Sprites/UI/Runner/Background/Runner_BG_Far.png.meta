@@ -1,0 +1,793 @@
+fileFormatVersion: 2
+guid: 58b869efa3697fa43a6819f78dc45474
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1631756094862733642
+    second: Runner_BG_Far_0
+  - first:
+      213: -7623021238813379442
+    second: Runner_BG_Far_1
+  - first:
+      213: -5693270173531018088
+    second: Runner_BG_Far_2
+  - first:
+      213: -2731392103658850428
+    second: Runner_BG_Far_3
+  - first:
+      213: -6658815438446794064
+    second: Runner_BG_Far_4
+  - first:
+      213: -4405562860139471130
+    second: Runner_BG_Far_5
+  - first:
+      213: 1506414654262929009
+    second: Runner_BG_Far_6
+  - first:
+      213: -7078802684257692102
+    second: Runner_BG_Far_7
+  - first:
+      213: 5701298494746616701
+    second: Runner_BG_Far_8
+  - first:
+      213: -4908260916094452193
+    second: Runner_BG_Far_9
+  - first:
+      213: -1821705374939931914
+    second: Runner_BG_Far_10
+  - first:
+      213: 3356521367393817264
+    second: Runner_BG_Far_11
+  - first:
+      213: 758220927771664346
+    second: Runner_BG_Far_12
+  - first:
+      213: -4804396996261148985
+    second: Runner_BG_Far_13
+  - first:
+      213: -7058619913341821623
+    second: Runner_BG_Far_14
+  - first:
+      213: 6366285451858474615
+    second: Runner_BG_Far_15
+  - first:
+      213: -2072222902926090814
+    second: Runner_BG_Far_16
+  - first:
+      213: -1408775627933821356
+    second: Runner_BG_Far_17
+  - first:
+      213: -7462612179785270734
+    second: Runner_BG_Far_18
+  - first:
+      213: -8367177600124374001
+    second: Runner_BG_Far_19
+  - first:
+      213: 4261045101203188999
+    second: Runner_BG_Far_20
+  - first:
+      213: 4343479252838331770
+    second: Runner_BG_Far_21
+  - first:
+      213: 897763626970469628
+    second: Runner_BG_Far_22
+  - first:
+      213: -6710553504323548860
+    second: Runner_BG_Far_23
+  - first:
+      213: -8141257814224824412
+    second: Runner_BG_Far_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Runner_BG_Far_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 272
+        width: 27
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bec0a52a76da59e0800000000000000
+      internalID: -1631756094862733642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_1
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 442
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8435416296953690800000000000000
+      internalID: -7623021238813379442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_2
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 271
+        width: 27
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89c6b5001f07df0b0800000000000000
+      internalID: -5693270173531018088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_3
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 285
+        width: 68
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4877b1f6a55281ad0800000000000000
+      internalID: -2731392103658850428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_4
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 434
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0baed7e73a22793a0800000000000000
+      internalID: -6658815438446794064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_5
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 279
+        width: 68
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ee9bbd9beb4cd2c0800000000000000
+      internalID: -4405562860139471130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_6
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 432
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 176e8cf852cd7e410800000000000000
+      internalID: 1506414654262929009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_7
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 308
+        width: 24
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a361db9b67a03cd90800000000000000
+      internalID: -7078802684257692102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_8
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 308
+        width: 23
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7367d136c41f1f40800000000000000
+      internalID: 5701298494746616701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 42
+        width: 129
+        height: 230
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1eb14fa3ba52ebb0800000000000000
+      internalID: -4908260916094452193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_10
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 217
+        width: 73
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fa19410d9008b6e0800000000000000
+      internalID: -1821705374939931914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_11
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 225
+        width: 43
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b254886662c49e20800000000000000
+      internalID: 3356521367393817264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_12
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 211
+        width: 38
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adfd815aaedb58a00800000000000000
+      internalID: 758220927771664346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_13
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 42
+        width: 140
+        height: 229
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c686edf26a535db0800000000000000
+      internalID: -4804396996261148985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_14
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 230
+        width: 32
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94d13c4469eba0e90800000000000000
+      internalID: -7058619913341821623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_15
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 225
+        width: 36
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 776f2c073e6995850800000000000000
+      internalID: 6366285451858474615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_16
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 217
+        width: 75
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd59a7bf3cfd33e0800000000000000
+      internalID: -2072222902926090814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_17
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 82
+        width: 72
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456d6c8c706037ce0800000000000000
+      internalID: -1408775627933821356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_18
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 10
+        width: 70
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23a3567d2c97f6890800000000000000
+      internalID: -7462612179785270734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_19
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 18
+        width: 20
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f043bfbcd40d1eb80800000000000000
+      internalID: -8367177600124374001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_20
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 50
+        width: 22
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d622d81f5422b30800000000000000
+      internalID: 4261045101203188999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_21
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 10
+        width: 80
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7535b22e53274c30800000000000000
+      internalID: 4343479252838331770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_22
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 50
+        width: 10
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf457dd134f757c00800000000000000
+      internalID: 897763626970469628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_23
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 18
+        width: 20
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449ca8054235fd2a0800000000000000
+      internalID: -6710553504323548860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_BG_Far_24
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 54
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a79146f621740f80800000000000000
+      internalID: -8141257814224824412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Runner_BG_Far_0: -1631756094862733642
+      Runner_BG_Far_1: -7623021238813379442
+      Runner_BG_Far_10: -1821705374939931914
+      Runner_BG_Far_11: 3356521367393817264
+      Runner_BG_Far_12: 758220927771664346
+      Runner_BG_Far_13: -4804396996261148985
+      Runner_BG_Far_14: -7058619913341821623
+      Runner_BG_Far_15: 6366285451858474615
+      Runner_BG_Far_16: -2072222902926090814
+      Runner_BG_Far_17: -1408775627933821356
+      Runner_BG_Far_18: -7462612179785270734
+      Runner_BG_Far_19: -8367177600124374001
+      Runner_BG_Far_2: -5693270173531018088
+      Runner_BG_Far_20: 4261045101203188999
+      Runner_BG_Far_21: 4343479252838331770
+      Runner_BG_Far_22: 897763626970469628
+      Runner_BG_Far_23: -6710553504323548860
+      Runner_BG_Far_24: -8141257814224824412
+      Runner_BG_Far_3: -2731392103658850428
+      Runner_BG_Far_4: -6658815438446794064
+      Runner_BG_Far_5: -4405562860139471130
+      Runner_BG_Far_6: 1506414654262929009
+      Runner_BG_Far_7: -7078802684257692102
+      Runner_BG_Far_8: 5701298494746616701
+      Runner_BG_Far_9: -4908260916094452193
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac58f935d45fe7a4fb389192e3e9d5de, type: 3}
+  m_Name: Skin_Venom
+  m_EditorClassIdentifier: Assembly-CSharp::CosmeticDefinition
+  cosmeticId: skin_venom
+  displayName: Hazmat Spore
+  description: Breached containment bio-pod bursting with bubbling neon-acid fungal
+    mass and three mutant ocelli.
+  category: 0
+  isDefaultUnlocked: 0
+  icon: {fileID: -846842640111241514, guid: bc1b3de095e637946852a086b23e9a49, type: 3}
+  playerSprite: {fileID: -846842640111241514, guid: bc1b3de095e637946852a086b23e9a49, type: 3}
+  playerTint: {r: 1, g: 1, b: 1, a: 1}
+  animatorOverride: {fileID: 22100000, guid: 2e231ddf637883f4a81e673593db259c, type: 2}
+  overrideGlowColor: 1
+  glowColor: {r: 0.92, g: 1.1, b: 0.84, a: 1}
+  glowIntensity: 1.25

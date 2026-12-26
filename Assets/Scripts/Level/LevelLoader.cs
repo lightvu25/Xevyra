@@ -2,12 +2,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 /// <summary>
-/// Instantiates and manages the lifecycle of a level layout.
-///
-/// Usage:
-///   Assign a LevelData asset to the Inspector field (or call LoadLevel() at runtime).
-///   The LevelFlowController drives this component — do not call LoadLevel() directly
-///   from gameplay code outside of LevelFlowController.
+/// Instantiates and unloads campaign/event level layouts driven by LevelFlowController.
 /// </summary>
 public class LevelLoader : MonoBehaviour
 {
@@ -26,30 +21,17 @@ public class LevelLoader : MonoBehaviour
     [SerializeField] private TileBase defaultBackgroundFillTile;
     [SerializeField, Min(0)] private int autoFillPadding = 15;
 
-    // ─────────────────────────────────────────────────────────────
-    //  State
-    // ─────────────────────────────────────────────────────────────
+    private LevelData currentLevelData;
+    private GameObject currentLayoutInstance;
+    private LevelRoot currentLevelRoot;
 
-    private LevelData   currentLevelData;
-    private GameObject  currentLayoutInstance;
-    private LevelRoot   currentLevelRoot;
-
-    // ─────────────────────────────────────────────────────────────
-    //  Public Accessors
-    // ─────────────────────────────────────────────────────────────
-
-    public LevelData   CurrentLevelData   => currentLevelData;
-    public LevelRoot   CurrentLevelRoot   => currentLevelRoot;
-    public bool        IsLevelLoaded      => currentLayoutInstance != null;
-
-    // ─────────────────────────────────────────────────────────────
-    //  API
-    // ─────────────────────────────────────────────────────────────
+    public LevelData CurrentLevelData => currentLevelData;
+    public LevelRoot CurrentLevelRoot => currentLevelRoot;
+    public bool IsLevelLoaded => currentLayoutInstance != null;
 
     /// <summary>
-    /// Unloads any existing layout, then instantiates the layout prefab from the given LevelData.
+    /// Unloads any existing layout and instantiates the layout prefab from the given LevelData.
     /// </summary>
-    /// <returns>The LevelRoot of the newly instantiated layout, or null on failure.</returns>
     public LevelRoot LoadLevel(LevelData levelData)
     {
         if (levelData == null)
@@ -84,9 +66,7 @@ public class LevelLoader : MonoBehaviour
 
         currentLevelData = levelData;
 
-        var merger = tilemapMerger != null
-            ? tilemapMerger
-            : (RuntimeTilemapMerger.Instance != null ? RuntimeTilemapMerger.Instance : FindAnyObjectByType<RuntimeTilemapMerger>());
+        RuntimeTilemapMerger merger = ResolveTilemapMerger();
         if (merger != null)
         {
             merger.ProcessLevel(currentLayoutInstance);
@@ -105,43 +85,43 @@ public class LevelLoader : MonoBehaviour
     }
 
     /// <summary>
-    /// Destroys the currently instantiated layout and clears all references.
+    /// Destroys the active layout instance and optionally clears the shared global tilemaps.
     /// </summary>
-    public void UnloadCurrentLevel()
+    public void UnloadCurrentLevel(bool clearGlobalTilemaps = true)
     {
-        var merger = tilemapMerger != null
-            ? tilemapMerger
-            : (RuntimeTilemapMerger.Instance != null ? RuntimeTilemapMerger.Instance : FindAnyObjectByType<RuntimeTilemapMerger>());
-        merger?.ClearGlobalTilemaps();
+        if (clearGlobalTilemaps)
+            ResolveTilemapMerger()?.ClearGlobalTilemaps();
 
-        if (currentLayoutInstance != null)
-        {
-            if (Application.isPlaying)
-                Destroy(currentLayoutInstance);
-            else
-                DestroyImmediate(currentLayoutInstance);
+        if (currentLayoutInstance == null)
+            return;
 
-            currentLayoutInstance = null;
-            currentLevelRoot      = null;
-            currentLevelData      = null;
-        }
+        if (Application.isPlaying)
+            Destroy(currentLayoutInstance);
+        else
+            DestroyImmediate(currentLayoutInstance);
+
+        currentLayoutInstance = null;
+        currentLevelRoot = null;
+        currentLevelData = null;
     }
 
-    // ─────────────────────────────────────────────────────────────
-    //  Unity Lifecycle
-    // ─────────────────────────────────────────────────────────────
+    private RuntimeTilemapMerger ResolveTilemapMerger()
+    {
+        if (tilemapMerger != null)
+            return tilemapMerger;
+
+        return RuntimeTilemapMerger.Instance != null
+            ? RuntimeTilemapMerger.Instance
+            : FindAnyObjectByType<RuntimeTilemapMerger>();
+    }
 
     private void Start()
     {
-        // If LevelFlowController is present in the scene, it manages loading.
-        // Avoid double-loading the initial level.
+        // Skip standalone auto-load when LevelFlowController owns the lifecycle.
         if (LevelFlowController.ResolveInstance() != null)
             return;
 
-        // Auto-load the initialLevelData if assigned in standalone testing mode.
         if (initialLevelData != null && !IsLevelLoaded)
-        {
             LoadLevel(initialLevelData);
-        }
     }
 }

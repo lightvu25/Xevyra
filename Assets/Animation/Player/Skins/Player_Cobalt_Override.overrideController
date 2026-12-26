@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Player_Cobalt_Override
+  m_Controller: {fileID: 9100000, guid: 17244252b1d630642abea0d703f86e1f, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 14f10f561aab2204f85594ee9dd242af, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 101bd862200a2cc4a8ca421b11ec3f23, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 8043ed2aff63cc049b50b5f7078254d1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 18a53c103c541324e801bfb01ac91c00, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 4240593790195ef4c8f2d22ec831bc7e, type: 2}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 7400000, guid: 549de777d20328a479d0b255c0c30d98, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6b24e5f62eb5b684fa250b64a5956a1e, type: 2}

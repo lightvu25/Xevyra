@@ -1,0 +1,10 @@
+# Lineless polish (symmetric blades + enclosed chest organ maw)
+set 5,16 1
+set 27,16 3
+set 28,16 3
+set 4,17 .
+set 5,17 .
+fill 9,22,3,1 1
+fill 22,22,3,1 1
+fill 16,23,2,2 0
+fill 16,25,2,1 3

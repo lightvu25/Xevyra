@@ -1,0 +1,6 @@
+# Merge 5 unintentional 1px transition specks on amber shell/vent
+set 19,4 2
+set 3,11 3
+set 13,22 3
+set 14,23 2
+set 17,23 2

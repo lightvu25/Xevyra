@@ -61,6 +61,7 @@
     <Compile Include="Assets\Scripts\Editor\Events\GameEventDefinitionEditor.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\Economy\SaveAndTransactionLedgerTests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\Economy\MissionAndClockGuardTests.cs" />
+    <Compile Include="Assets\Scripts\Editor\PlayerSkinAssetBootstrap.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\MazeGen\MazeReferenceMapsTests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\MazeGen\MazeSlideGraphTests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\Economy\PowerSkillEconomyTests.cs" />
@@ -83,11 +84,14 @@
     <Compile Include="Assets\Scripts\Editor\Tests\AudioSystemVerificationTests.cs" />
     <Compile Include="Assets\Scripts\Editor\RunnerAssetBootstrap.cs" />
     <Compile Include="Assets\Scripts\Editor\PlayGamesAssetBootstrap.cs" />
+    <Compile Include="Assets\Scripts\Editor\Tests\ResultPanelUITests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\MazeGen\MazeScorerTests.cs" />
     <Compile Include="Assets\Scripts\Editor\PlayerAnimationAssetBootstrap.cs" />
+    <Compile Include="Assets\Scripts\Editor\Tests\UIButtonStateVisualTests.cs" />
     <Compile Include="Assets\Scripts\Editor\MazeGen\RunnerRoomBlueprintCatalog.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\MazeGen\MazePreviewStateTests.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\MazeGen\MazeValidatorTests.cs" />
+    <Compile Include="Assets\Scripts\Editor\MazeGen\RunnerBlueprintValidator.cs" />
     <Compile Include="Assets\Scripts\Editor\PersistentRootPrefabBuilder.cs" />
     <Compile Include="Assets\Scripts\Editor\AgentScripts\CyberAudioSetupTool.cs" />
     <Compile Include="Assets\Scripts\Editor\Tests\SceneSplitPhase1ContractTests.cs" />

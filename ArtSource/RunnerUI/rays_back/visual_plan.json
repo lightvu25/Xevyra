@@ -1,0 +1,183 @@
+{
+  "schema": "pixelsmith-visual-plan/1",
+  "intent": {
+    "subject": "runner_rays_back",
+    "role": "ui_fx_energy_rays",
+    "viewing_scale": "1x",
+    "canvas": [
+      270,
+      480
+    ],
+    "perspective": "isometric_3_4_lineless_ui",
+    "focal_hierarchy": [
+      "rays_back"
+    ],
+    "hard_constraints": [
+      "Locked palette (7 color(s)): #111b2b, #253449, #3c536b, #71869a, #a9b8c5, #42c6d9, #c77b3e",
+      "Strictly lineless: zero dark outer wrapping outline",
+      "Zero anti-aliasing and strictly binary alpha (0 or 255)",
+      "Canvas exact size 270x480"
+    ],
+    "acceptance_criteria": [
+      "Crisp per-pixel readability matching World.png architectural craft",
+      "Zero edge clipping or unintended outline halo",
+      "Clean separation for independent Unity parallax & Z-order tuning"
+    ]
+  },
+  "planes": {
+    "mode": "parallax",
+    "depth_order": [
+      "rays_back"
+    ],
+    "depth_density": {
+      "rays_back": "Sleek longitudinal stepped lineless digital breach shafts pulsing cleanly behind BG_Mid and Centerpiece."
+    },
+    "layer_roles": {
+      "rays_back": "props"
+    }
+  },
+  "anatomy": {
+    "mode": "none",
+    "reason": "Sci-fi architectural firewall matrix, digital energy conduits, or monochrome UI emblem"
+  },
+  "shape": {
+    "silhouette_goal": "Sleek longitudinal stepped lineless digital breach shafts pulsing cleanly behind BG_Mid and Centerpiece.",
+    "proportion_notes": "Authored natively at 270x480 with clean negative space for MainMenu.unity RunnerOverlay",
+    "negative_space_cues": "Calm runner text safe band y=95..205 on 270x480 layers; >=8px clean margin on 320x320 centerpiece",
+    "key_readability_features": [
+      "Strictly lineless plane-break form separation",
+      "Harmonizes natively with World.png 7-color sci-fi palette over #171d2b menu backdrop"
+    ]
+  },
+  "form": {
+    "mode": "volumetric_2d",
+    "primary_masses": [
+      "rays_back"
+    ],
+    "plane_breaks": [
+      "top_lit_face",
+      "left_mid_face",
+      "right_shadow_face",
+      "recessed_core"
+    ]
+  },
+  "materials": {
+    "rays_back_mat": {
+      "surface_class": "emissive",
+      "palette_hex": [
+        "#111b2b",
+        "#253449",
+        "#3c536b",
+        "#71869a",
+        "#a9b8c5",
+        "#42c6d9",
+        "#c77b3e"
+      ],
+      "assigned_layers": [
+        "rays_back"
+      ],
+      "strict_palette": true,
+      "palette_roles": {
+        "shadow": [
+          "#111b2b",
+          "#253449"
+        ],
+        "mid": [
+          "#3c536b",
+          "#71869a"
+        ],
+        "highlight": [
+          "#a9b8c5"
+        ],
+        "emissive": [
+          "#42c6d9",
+          "#c77b3e"
+        ]
+      },
+      "texture_conventions": {
+        "dither_allowed": false,
+        "cluster_scale": "crisp_modular_architectural_clusters",
+        "allow_repetition": true
+      },
+      "lighting_response": {
+        "response_type": "lineless_directional_with_emissive",
+        "emissive": true,
+        "specular": true
+      }
+    }
+  },
+  "palette_light": {
+    "palette_source": "world_png_locked_7",
+    "light_dir": "top-left",
+    "outline_mode": "lineless",
+    "strict_palette": true,
+    "value_hierarchy": "5 steel ramps (#111b2b..#a9b8c5) + #42c6d9 cyan data core + #c77b3e breach accents",
+    "hue_shift_notes": "Matches Assets/Sprites/UI/Element/Background/World.png exact cool steel ramp",
+    "lighting": {
+      "sources": [
+        {
+          "id": "key_top_left",
+          "kind": "directional",
+          "role": "primary",
+          "direction": "top-left",
+          "elevation_deg": 45,
+          "intensity": 1.0,
+          "color": "#a9b8c5",
+          "casts_shadow": false,
+          "affects_layers": [
+            "rays_back"
+          ]
+        }
+      ],
+      "ambient": {
+        "color": "#253449",
+        "intensity": 0.35
+      },
+      "atmospheric_perspective": {
+        "enabled": true,
+        "far_tint": "#253449",
+        "contrast_falloff": "Far layers remain low contrast so centerpiece and HUD typography pop"
+      }
+    }
+  },
+  "pixel_grammar": {
+    "cluster_strategy": "Form-following 2:1 isometric architectural planes, crisp specular ridges, and deliberate cyber micro-details",
+    "dither_policy": "none",
+    "no_dither_layers": [
+      "rays_back"
+    ],
+    "contour_rules": "Strictly lineless: zero outer wrapping dark ink outline",
+    "intentional_clusters": [
+      {
+        "label": "rays_back_cyber_micro_details",
+        "layer_id": "rays_back",
+        "kind": "particles",
+        "reason": "Deliberate floating debris shards, data packets, telemetry diodes, and energy sparks"
+      }
+    ]
+  },
+  "motion": {
+    "mode": "animated",
+    "action_intent": "8-frame closed-loop breathing light shafts and continuous outward cyan surge waves.",
+    "motion_hierarchy": {
+      "focal_layers": [
+        "rays_back"
+      ],
+      "primary_movers": [
+        "rays_back"
+      ],
+      "ambient_movers": [],
+      "quiet_layers": [],
+      "exempt_layers": []
+    }
+  },
+  "scene_coherence": {
+    "pixel_scale": "1px canonical native resolution (270x480)",
+    "perspective": "3/4 isometric sci-fi cyber infiltration UI",
+    "focal_hierarchy": [
+      "rays_back"
+    ],
+    "depth_structure": "Separated parallax stack: BG_Far -> Rays_Back -> BG_Mid -> Rays_Mid -> Centerpiece -> Rays_Front -> BG_Fore",
+    "detail_density_rules": "High craft density on hero centerpiece and mid framing; restrained top text band y=95..205"
+  }
+}

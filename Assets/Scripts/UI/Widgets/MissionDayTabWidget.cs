@@ -76,15 +76,26 @@ public class MissionDayTabWidget : MonoBehaviour
     {
         int clampedDay = Mathf.Clamp(dayIndex, 1, 7);
 
+        TryGetComponent(out UIButtonStateVisual rootStateVisual);
+
+        bool textManagedByStateVisual = UIButtonStateVisual.IsTextManaged(button, dayLabel)
+            || (rootStateVisual != null && rootStateVisual.TargetsText(dayLabel));
+
         if (dayLabel != null)
         {
             dayLabel.text = MissionService.GetDayShortName(clampedDay);
-            dayLabel.color = isUnlocked
-                ? (isSelected ? Color.white : new Color(0.82f, 0.86f, 0.94f, 1f))
-                : new Color(0.55f, 0.58f, 0.65f, 0.65f);
+            if (!isUnlocked || !textManagedByStateVisual)
+            {
+                dayLabel.color = isUnlocked
+                    ? (isSelected ? Color.white : new Color(0.82f, 0.86f, 0.94f, 1f))
+                    : new Color(0.55f, 0.58f, 0.65f, 0.65f);
+            }
         }
 
-        if (backgroundImage != null)
+        bool bgManagedByStateVisual = UIButtonStateVisual.IsImageManaged(button, backgroundImage)
+            || (rootStateVisual != null && rootStateVisual.TargetsImage(backgroundImage));
+
+        if (backgroundImage != null && (!isUnlocked || !bgManagedByStateVisual))
         {
             backgroundImage.color = !isUnlocked
                 ? lockedColor
@@ -107,6 +118,11 @@ public class MissionDayTabWidget : MonoBehaviour
         {
             button.interactable = isUnlocked;
         }
+
+        if (button != null && button.TryGetComponent(out UIButtonStateVisual buttonVisual))
+            buttonVisual.SetSelected(isSelected);
+        else if (TryGetComponent(out UIButtonStateVisual selfVisual))
+            selfVisual.SetSelected(isSelected);
 
         Transform scaleTarget = button != null ? button.transform : transform;
         scaleTarget.DOKill();

@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: ShopItem_Skin_Amber
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   itemId: shop_skin_amber
-  displayName: Solar Amber Skin
-  description: Permanent Subject G-0 Player Skin.
-  icon: {fileID: -303428692506811657, guid: 482ad6989c030764489fa12d6f82edda, type: 3}
+  displayName: Solar Carapace
+  description: Thermal scarab bio-armor with overlapping amber plates, wall-clamping
+    mandibles, and a blazing furnace core.
+  icon: {fileID: 1926855509002859690, guid: 548745c137eb27d4e80f9e7aa247510a, type: 3}
   category: 2
   shopTab: 2
   costType: 1
@@ -34,3 +35,5 @@ MonoBehaviour:
   - type: 4
     amount: 1
     itemId: skin_amber
+  lootPack: {fileID: 0}
+  lootRollsPerPurchase: 1

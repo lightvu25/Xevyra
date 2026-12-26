@@ -426,9 +426,13 @@ public class LevelFlowController : MonoBehaviour
             : (activeSessionMode == GameplaySessionMode.MazeRunner ? activeOriginatingEvent : null);
         pendingRunnerOriginatingEvent = null;
 
+        cutsceneManager?.StopActiveSequence();
+        UIManager.Instance?.ClosePanelIfOpen(UIPanelType.Revive);
+
         SetState(LevelState.Loading);
         UnhookCurrentRoot();
-        levelLoader?.UnloadCurrentLevel();
+        // Runner service owns and already rebuilt the global tilemaps.
+        levelLoader?.UnloadCurrentLevel(clearGlobalTilemaps: false);
         levelData = null;
         activeEventDefinition = null;
         activeEventStageIndex = -1;
@@ -884,15 +888,7 @@ public class LevelFlowController : MonoBehaviour
             player.Unfreeze();
             Physics2D.SyncTransforms();
 
-            if (player.TryGetComponent(out PlayerVisual visual))
-                visual.ResetToIdle();
-
-            Animator anim = player.GetComponentInChildren<Animator>();
-            if (anim != null && anim.isActiveAndEnabled && anim.runtimeAnimatorController != null)
-            {
-                anim.Rebind();
-                anim.Update(0f);
-            }
+            RestorePlayerVisualPresentation(player, resetToIdle: true);
         }
 
         if (GameInput.Instance != null)
@@ -946,12 +942,65 @@ public class LevelFlowController : MonoBehaviour
         if (player == null) return;
 
         BindPlayerTracking(player);
-        PlayerCosmeticApplier.EnsureAttached(player);
+        RestorePlayerVisualPresentation(player, resetToIdle: false);
 
         player.ResetDirectionHistory();
         player.TeleportTo(currentRoot != null ? currentRoot.PlayerSpawnPosition : player.transform.position);
         player.Unfreeze();
         OnPlayerRespawned?.Invoke();
+    }
+
+    /// <summary>
+    /// Ensures the player's equipped skin/default opaque color is restored BEFORE rebinding the
+    /// Animator so <c>WriteDefaultValues</c> never captures alpha = 0 from <c>Death.anim</c> / <c>Goal.anim</c>.
+    /// </summary>
+    private static void RestorePlayerVisualPresentation(PlayerMovement player, bool resetToIdle)
+    {
+        if (player == null)
+            return;
+
+        PlayerCosmeticApplier.EnsureAttached(player);
+
+        if (player.TryGetComponent(out PlayerVisual visual))
+        {
+            if (resetToIdle)
+                visual.ResetToIdle();
+            else
+                visual.RestoreVisualStateAndRebindAnimator();
+            return;
+        }
+
+        Animator anim = player.GetComponentInChildren<Animator>();
+        RuntimeAnimatorController savedController = null;
+        if (anim != null && anim.runtimeAnimatorController != null)
+        {
+            savedController = anim.runtimeAnimatorController;
+            anim.runtimeAnimatorController = null;
+        }
+
+        SpriteRenderer sr = player.GetComponentInChildren<SpriteRenderer>();
+        if (sr != null)
+        {
+            sr.enabled = true;
+            Color c = sr.color;
+            if (c.a < 0.999f)
+            {
+                c.a = 1f;
+                sr.color = c;
+            }
+        }
+
+        if (anim != null)
+        {
+            if (anim.runtimeAnimatorController == null && savedController != null)
+                anim.runtimeAnimatorController = savedController;
+
+            if (anim.isActiveAndEnabled && anim.runtimeAnimatorController != null)
+            {
+                anim.Rebind();
+                anim.Update(0f);
+            }
+        }
     }
 
     private void BindPlayerTracking(PlayerMovement player)

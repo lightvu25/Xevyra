@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: 1483abb5d980f0d42b23159990e225a4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7096261641426273353
+    second: Runner_Rays_Mid_07_0
+  - first:
+      213: -4310886684244081267
+    second: Runner_Rays_Mid_07_1
+  - first:
+      213: 8452932480395750715
+    second: Runner_Rays_Mid_07_2
+  - first:
+      213: -4757706427359096215
+    second: Runner_Rays_Mid_07_3
+  - first:
+      213: -7534825954580644505
+    second: Runner_Rays_Mid_07_4
+  - first:
+      213: 4192075055325975378
+    second: Runner_Rays_Mid_07_5
+  - first:
+      213: -6607130433265689680
+    second: Runner_Rays_Mid_07_6
+  - first:
+      213: 6006432871469228328
+    second: Runner_Rays_Mid_07_7
+  - first:
+      213: 2021253550687231077
+    second: Runner_Rays_Mid_07_8
+  - first:
+      213: 5219401203042534034
+    second: Runner_Rays_Mid_07_9
+  - first:
+      213: 8067124843766235669
+    second: Runner_Rays_Mid_07_10
+  - first:
+      213: 2202433297986101534
+    second: Runner_Rays_Mid_07_11
+  - first:
+      213: -1429212306156406612
+    second: Runner_Rays_Mid_07_12
+  - first:
+      213: -6886278429308333279
+    second: Runner_Rays_Mid_07_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 297
+        width: 11
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94481728d5cfa7260800000000000000
+      internalID: 7096261641426273353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_1
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 297
+        width: 11
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d858ba69667ac24c0800000000000000
+      internalID: -4310886684244081267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_2
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 212
+        width: 99
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3da95c2e49de4570800000000000000
+      internalID: 8452932480395750715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_3
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 203
+        width: 85
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9621ba3363b39fdb0800000000000000
+      internalID: -4757706427359096215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_4
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 230
+        width: 52
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76db3dc27bbee6790800000000000000
+      internalID: -7534825954580644505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_5
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 214
+        width: 97
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2531b706d0e3d2a30800000000000000
+      internalID: 4192075055325975378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_6
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 230
+        width: 52
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb968480e1ce44a0800000000000000
+      internalID: -6607130433265689680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_7
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 205
+        width: 83
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82127278fd22b5350800000000000000
+      internalID: 6006432871469228328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_8
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 151
+        width: 93
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c95b1356fec0c10800000000000000
+      internalID: 2021253550687231077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_9
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 105
+        width: 103
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 292c8979db90f6840800000000000000
+      internalID: 5219401203042534034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_10
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 107
+        width: 103
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5124a6fcd4f24ff60800000000000000
+      internalID: 8067124843766235669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_11
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 153
+        width: 91
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1124ff5a6d909e10800000000000000
+      internalID: 2202433297986101534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_12
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 16
+        width: 13
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca83ee6dafa6a2ce0800000000000000
+      internalID: -1429212306156406612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_07_13
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 16
+        width: 13
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12354ace0460f60a0800000000000000
+      internalID: -6886278429308333279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Runner_Rays_Mid_07_0: 7096261641426273353
+      Runner_Rays_Mid_07_1: -4310886684244081267
+      Runner_Rays_Mid_07_10: 8067124843766235669
+      Runner_Rays_Mid_07_11: 2202433297986101534
+      Runner_Rays_Mid_07_12: -1429212306156406612
+      Runner_Rays_Mid_07_13: -6886278429308333279
+      Runner_Rays_Mid_07_2: 8452932480395750715
+      Runner_Rays_Mid_07_3: -4757706427359096215
+      Runner_Rays_Mid_07_4: -7534825954580644505
+      Runner_Rays_Mid_07_5: 4192075055325975378
+      Runner_Rays_Mid_07_6: -6607130433265689680
+      Runner_Rays_Mid_07_7: 6006432871469228328
+      Runner_Rays_Mid_07_8: 2021253550687231077
+      Runner_Rays_Mid_07_9: 5219401203042534034
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

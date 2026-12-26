@@ -1,0 +1,8 @@
+# Lift dorsal hood & eye chamber (rows 3..17) up 1px; legs stay planted at y=28
+move 0,3,32,15 by 0,-1
+# Bridge vacated row 17 cleanly into leg shoulders
+at 2,17
+211102110011333311001110111
+# Brighten optic pupil horizontally
+at 14,11
+3333

@@ -1,0 +1,30 @@
+# Alternate trailing afterimage shards (matching 2 detached shards) & refract white core flash
+fill 0,23,32,9 .
+at 6,23
+2211...2211....1111
+at 7,24
+221....2211.....111
+at 7,25
+21.....2321......11
+at 14,26
+3321
+at 14,27
+2211
+at 15,28
+32
+at 15,29
+21
+at 15,30
+21
+at 9,27
+21............11
+at 9,28
+21............11
+at 15,1
+33
+at 15,2
+33
+set 13,13 3
+set 20,13 3
+set 13,14 3
+set 20,14 3

@@ -338,13 +338,14 @@ public class ShopUI : MonoBehaviour, IUIPanel
                 ? binding.tabBackground
                 : (binding.tabButton != null ? binding.tabButton.targetGraphic as Image : null);
 
-            if (targetBg != null)
+            if (targetBg != null && !UIButtonStateVisual.IsImageManaged(binding.tabButton, targetBg))
             {
                 targetBg.color = isSelected ? selectedCategoryTabColor : unselectedCategoryTabColor;
             }
 
             if (binding.tabButton != null)
             {
+                UIButtonStateVisual.TrySetSelected(binding.tabButton, isSelected);
                 Transform btnTransform = binding.tabButton.transform;
                 btnTransform.DOKill();
                 float targetScale = isSelected ? selectedTabScale : 1f;

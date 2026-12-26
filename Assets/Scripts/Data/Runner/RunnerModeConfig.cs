@@ -34,12 +34,23 @@ public struct RunnerRoomTemplateEntry
     [Tooltip("First room index where this template becomes eligible.")]
     public int minRoomIndex;
 
+    [Min(0)]
+    [Tooltip("Last room index where this template is eligible (0 = no upper cap).")]
+    public int maxRoomIndex;
+
     [Tooltip("Optional population override specific to this room prefab.")]
     public RunnerPopulationProfile populationOverride;
 
     public bool IsEligible(int roomNumber)
     {
-        return roomPrefab != null && weight > 0f && roomNumber >= Mathf.Max(1, minRoomIndex);
+        if (roomPrefab == null || weight <= 0f)
+            return false;
+        int minRoom = Mathf.Max(1, minRoomIndex);
+        if (roomNumber < minRoom)
+            return false;
+        if (maxRoomIndex > 0 && roomNumber > maxRoomIndex)
+            return false;
+        return true;
     }
 }
 
@@ -160,6 +171,7 @@ public class RunnerModeConfig : ScriptableObject
                 RunnerRoomTemplateEntry entry = roomTemplates[i];
                 entry.weight = Mathf.Max(0.01f, entry.weight);
                 entry.minRoomIndex = Mathf.Max(1, entry.minRoomIndex);
+                entry.maxRoomIndex = Mathf.Max(0, entry.maxRoomIndex);
                 roomTemplates[i] = entry;
             }
         }

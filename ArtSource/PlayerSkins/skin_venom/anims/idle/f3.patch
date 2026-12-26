@@ -1,0 +1,10 @@
+# Dome returns to neutral (from f0); caustic drip stretches 1px lower to y=28 & top eye pulses
+at 14,26
+2333
+at 14,27
+2332
+at 15,28
+22
+# Pulse top ocellus smaller/tighter before reopening
+set 14,9 0
+set 19,9 0

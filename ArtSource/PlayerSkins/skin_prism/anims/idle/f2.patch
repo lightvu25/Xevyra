@@ -1,0 +1,14 @@
+# Expand orbital shards 1px outward & refract bright white specular tips
+move 2,7,3,3 by -1,0
+move 27,7,3,3 by 1,0
+move 2,18,3,3 by -1,0
+move 27,18,3,3 by 1,0
+# Flash white tips on top-left & top crystals + brighten symmetric core diamond edges (cols 13 & 20)
+set 6,3 3
+set 7,3 3
+set 15,1 3
+set 16,1 3
+set 13,14 3
+set 20,14 3
+set 13,15 3
+set 20,15 3

@@ -1,0 +1,793 @@
+fileFormatVersion: 2
+guid: 3043d97a2f2002d4eb07d7c09fb4e9ef
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3402089759755017466
+    second: Area01_Lab_FX_Back_Sheet_0
+  - first:
+      213: -9186207536560229626
+    second: Area01_Lab_FX_Back_Sheet_1
+  - first:
+      213: 3087713205685275598
+    second: Area01_Lab_FX_Back_Sheet_2
+  - first:
+      213: 6666275730388830187
+    second: Area01_Lab_FX_Back_Sheet_3
+  - first:
+      213: 6376325471433308443
+    second: Area01_Lab_FX_Back_Sheet_4
+  - first:
+      213: -2784728411909188602
+    second: Area01_Lab_FX_Back_Sheet_5
+  - first:
+      213: 280359719930209129
+    second: Area01_Lab_FX_Back_Sheet_6
+  - first:
+      213: 8376269601244982953
+    second: Area01_Lab_FX_Back_Sheet_7
+  - first:
+      213: 2916090911116820024
+    second: Area01_Lab_FX_Back_Sheet_8
+  - first:
+      213: -7323008263220652627
+    second: Area01_Lab_FX_Back_Sheet_9
+  - first:
+      213: 7713300123455088286
+    second: Area01_Lab_FX_Back_Sheet_10
+  - first:
+      213: -4064630023316487323
+    second: Area01_Lab_FX_Back_Sheet_11
+  - first:
+      213: 5620330690926205616
+    second: Area01_Lab_FX_Back_Sheet_12
+  - first:
+      213: -1156657270325032079
+    second: Area01_Lab_FX_Back_Sheet_13
+  - first:
+      213: -3594028505271455431
+    second: Area01_Lab_FX_Back_Sheet_14
+  - first:
+      213: -7688301211381743111
+    second: Area01_Lab_FX_Back_Sheet_15
+  - first:
+      213: -758946751671078251
+    second: Area01_Lab_FX_Back_Sheet_16
+  - first:
+      213: 7401625597170087153
+    second: Area01_Lab_FX_Back_Sheet_17
+  - first:
+      213: 2476998487233285894
+    second: Area01_Lab_FX_Back_Sheet_18
+  - first:
+      213: -6427278270241227973
+    second: Area01_Lab_FX_Back_Sheet_19
+  - first:
+      213: -849166463341266834
+    second: Area01_Lab_FX_Back_Sheet_20
+  - first:
+      213: 4914009849541752917
+    second: Area01_Lab_FX_Back_Sheet_21
+  - first:
+      213: 8876862660992582848
+    second: Area01_Lab_FX_Back_Sheet_22
+  - first:
+      213: -922666585881045687
+    second: Area01_Lab_FX_Back_Sheet_23
+  - first:
+      213: -8374211186776406749
+    second: Area01_Lab_FX_Back_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 672
+        width: 201
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afc11388c96a63f20800000000000000
+      internalID: 3402089759755017466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 693
+        width: 13
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 603bf468ae8048080800000000000000
+      internalID: -9186207536560229626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 712
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecb47291dc2c9da20800000000000000
+      internalID: 3087713205685275598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 801
+        width: 201
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be742a4157e538c50800000000000000
+      internalID: 6666275730388830187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 685
+        width: 72
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19be09ab324d7850800000000000000
+      internalID: 6376325471433308443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 682
+        width: 14
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60417347348aa59d0800000000000000
+      internalID: -2784728411909188602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 663
+        width: 75
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963a4cb0ea904e300800000000000000
+      internalID: 280359719930209129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 670
+        width: 195
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae2c1da2dc7e3470800000000000000
+      internalID: 8376269601244982953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 772
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83efcd9cb39087820800000000000000
+      internalID: 2916090911116820024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 713
+        width: 10
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da59b7798c27f5a90800000000000000
+      internalID: -7323008263220652627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 677
+        width: 194
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e96648078952b0b60800000000000000
+      internalID: 7713300123455088286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 780
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56345d477888797c0800000000000000
+      internalID: -4064630023316487323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 701
+        width: 10
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bad1e05cfc6ffd40800000000000000
+      internalID: 5620330690926205616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 194
+        width: 197
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b4763475ab2ffe0800000000000000
+      internalID: -1156657270325032079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 179
+        width: 195
+        height: 210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 931baaecd127f1ec0800000000000000
+      internalID: -3594028505271455431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 186
+        width: 197
+        height: 210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f1c26958caad4590800000000000000
+      internalID: -7688301211381743111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 273
+        width: 10
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 592753f43fda775f0800000000000000
+      internalID: -758946751671078251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 329
+        width: 56
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f4f2cfd34bd7b660800000000000000
+      internalID: 7401625597170087153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 193
+        width: 193
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f48bc1001106220800000000000000
+      internalID: 2476998487233285894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 298
+        width: 38
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b3fa56778bdc6a0800000000000000
+      internalID: -6427278270241227973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 263
+        width: 8
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e687e55c9972734f0800000000000000
+      internalID: -849166463341266834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 237
+        width: 13
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 558f4b03ce1123440800000000000000
+      internalID: 4914009849541752917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 218
+        width: 13
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c4446cfe83f03b70800000000000000
+      internalID: 8876862660992582848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 262
+        width: 7
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 945107ee0a70233f0800000000000000
+      internalID: -922666585881045687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area01_Lab_FX_Back_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 198
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 325071a4b43d8cb80800000000000000
+      internalID: -8374211186776406749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Area01_Lab_FX_Back_Sheet_0: 3402089759755017466
+      Area01_Lab_FX_Back_Sheet_1: -9186207536560229626
+      Area01_Lab_FX_Back_Sheet_10: 7713300123455088286
+      Area01_Lab_FX_Back_Sheet_11: -4064630023316487323
+      Area01_Lab_FX_Back_Sheet_12: 5620330690926205616
+      Area01_Lab_FX_Back_Sheet_13: -1156657270325032079
+      Area01_Lab_FX_Back_Sheet_14: -3594028505271455431
+      Area01_Lab_FX_Back_Sheet_15: -7688301211381743111
+      Area01_Lab_FX_Back_Sheet_16: -758946751671078251
+      Area01_Lab_FX_Back_Sheet_17: 7401625597170087153
+      Area01_Lab_FX_Back_Sheet_18: 2476998487233285894
+      Area01_Lab_FX_Back_Sheet_19: -6427278270241227973
+      Area01_Lab_FX_Back_Sheet_2: 3087713205685275598
+      Area01_Lab_FX_Back_Sheet_20: -849166463341266834
+      Area01_Lab_FX_Back_Sheet_21: 4914009849541752917
+      Area01_Lab_FX_Back_Sheet_22: 8876862660992582848
+      Area01_Lab_FX_Back_Sheet_23: -922666585881045687
+      Area01_Lab_FX_Back_Sheet_24: -8374211186776406749
+      Area01_Lab_FX_Back_Sheet_3: 6666275730388830187
+      Area01_Lab_FX_Back_Sheet_4: 6376325471433308443
+      Area01_Lab_FX_Back_Sheet_5: -2784728411909188602
+      Area01_Lab_FX_Back_Sheet_6: 280359719930209129
+      Area01_Lab_FX_Back_Sheet_7: 8376269601244982953
+      Area01_Lab_FX_Back_Sheet_8: 2916090911116820024
+      Area01_Lab_FX_Back_Sheet_9: -7323008263220652627
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

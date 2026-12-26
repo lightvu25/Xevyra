@@ -9,12 +9,24 @@ GoogleService-Info.plist
 GoogleService-Info.plist.meta
 **/res/values/google-services.xml
 **/res/values/google-services.xml.meta
+*service-account*.json
+*firebase-adminsdk*.json
 user.keystore
+user.keystore.meta
 *.keystore
+*.keystore.meta
 *.jks
+*.jks.meta
 *.pem
+*.pem.meta
 *.p12
+*.p12.meta
 *.p8
+*.p8.meta
+*.key
+*.key.meta
+*.mobileprovision
+*.cer
 .env
 .env.*
 local.properties
@@ -27,6 +39,7 @@ local.properties
 /[Oo]bj/
 /[Bb]uild/
 /[Bb]uilds/
+/[Bb]uild[Rr]eport*/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
@@ -39,17 +52,23 @@ local.properties
 .utmp/
 ExportedObj/
 
-# Unity crash recovery & test runner temporary scenes
+# Unity crash recovery & test runner temporary scenes/reports
 /[Aa]ssets/_Recovery/
 /[Aa]ssets/_Recovery.meta
 InitTestScene*.unity
 InitTestScene*.unity.meta
+TestResults.xml
+nunit-*.xml
 
-# Unity crash reports & logs
+# Unity crash reports, dumps, logs & merge backups
 sysinfo.txt
 mono_crash.*
 *.crash
+*.stackdump
+*.dmp
+CrashReport*/
 *.log
+*.orig
 crashlytics-build.properties
 
 # Unity Addressables generated content
@@ -60,7 +79,7 @@ crashlytics-build.properties
 # ==============================================================================
 # Third-Party SDKs, Heavy Installers & Local Generated Assets
 # ==============================================================================
-/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/[Aa]sset[Ss]tore[Tt]ools*
 /[Aa]ssets/Editor Default Resources/
 /[Aa]ssets/Editor Default Resources.meta
 /[Aa]ssets/ExternalDependencyManager/
@@ -72,6 +91,7 @@ crashlytics-build.properties
 /[Aa]ssets/GoogleMobileAds/
 /[Aa]ssets/GoogleMobileAds.meta
 /[Aa]ssets/Plugins/
+/[Aa]ssets/Plugins.meta
 /[Aa]ssets/Plugins/Editor/JetBrains*
 /[Aa]ssets/StreamingAssets/
 /[Aa]ssets/StreamingAssets.meta
@@ -80,6 +100,7 @@ crashlytics-build.properties
 
 # Local/editor-only package caches
 /Packages/Coplay/
+/Packages/Coplay.meta
 
 # ==============================================================================
 # IDE, Solution & Project Files
@@ -94,6 +115,7 @@ crashlytics-build.properties
 *.csproj.user
 *.unityproj
 *.sln
+*.sln.iml
 *.slnx
 *.slnx.user
 *.suo
@@ -108,8 +130,11 @@ crashlytics-build.properties
 *.mdb
 *.opendb
 *.VC.db
-*.sln.DotSettings.user
+*.DotSettings.user
+.editorconfig.local
 UpgradeLog*.XML
+*.swp
+*.swo
 
 # Unity generated meta files for debug symbols
 *.pidb.meta
@@ -123,7 +148,14 @@ UpgradeLog*.XML
 .opencode/
 .ai/
 .claude/
+.cursor/
+.windsurf/
+.gemini/
+.codex/
+.aider*
 .arena/
+CLAUDE.local.md
+AGENTS.local.md
 /AgentScripts/
 /[Aa]ssets/Scripts/Editor/AgentScripts/
 /[Aa]ssets/Scripts/Editor/AgentScripts.meta
@@ -137,9 +169,27 @@ graphify-out/
 /compile_audit.log
 /docs/
 
-# Python bytecode cache
+# Python caches & virtual environments
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# ==============================================================================
+# ArtSource / PixelSmith Generated Renders & Previews
+# (Keeps lightweight _builders/*.py, specs, plans & masters; excludes ~28.5 MB
+# of generated frames/previews. Uncomment `/ArtSource/` to ignore all of it.)
+# ==============================================================================
+# /ArtSource/
+/ArtSource/**/out/
+/ArtSource/**/composite_out/
+/ArtSource/**/review_pack/
+/ArtSource/**/*_previews/
+/ArtSource/**/frames/
+/ArtSource/**/*.gif
+/ArtSource/**/*.apng
+/ArtSource/**/*.html
 
 # ==============================================================================
 # Build Artifacts & Packages

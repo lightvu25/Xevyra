@@ -1,0 +1,45 @@
+{
+  "name": "idle",
+  "master": "../../sprites/master.pgrid",
+  "style": "limited",
+  "loop": true,
+  "anchor": "bottom",
+  "ground_policy": "fixed_floor",
+  "root_motion": false,
+  "ppu": 32,
+  "pivot": "center",
+  "checks": {},
+  "frames": [
+    {
+      "id": "f0",
+      "kind": "key",
+      "base": "master",
+      "duration_ms": 180,
+      "note": "Neutral pressurized bio-pod in fixed industrial clamps."
+    },
+    {
+      "id": "f1",
+      "kind": "key",
+      "base": "f0",
+      "patch": "f1.patch",
+      "duration_ms": 140,
+      "note": "Inhale: toxic spore dome swells 1px up inside fixed clamps."
+    },
+    {
+      "id": "f2",
+      "kind": "key",
+      "base": "f1",
+      "patch": "f2.patch",
+      "duration_ms": 160,
+      "note": "Peak: side mutant ocelli blink to slits & acid bubble pops bright."
+    },
+    {
+      "id": "f3",
+      "kind": "key",
+      "base": "f0",
+      "patch": "f3.patch",
+      "duration_ms": 140,
+      "note": "Exhale: dome settles while caustic drip stretches 1px lower."
+    }
+  ]
+}

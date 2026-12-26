@@ -1,0 +1,163 @@
+{
+  "schema": "pixelsmith-visual-plan/1",
+  "intent": {
+    "subject": "runner_static_icon",
+    "role": "ui_static_emblem_icon",
+    "viewing_scale": "1x",
+    "canvas": [
+      32,
+      32
+    ],
+    "perspective": "isometric_3_4_lineless_ui",
+    "focal_hierarchy": [
+      "static_icon"
+    ],
+    "hard_constraints": [
+      "Locked palette (1 color(s)): #ffffff",
+      "Strictly lineless: zero dark outer wrapping outline",
+      "Zero anti-aliasing and strictly binary alpha (0 or 255)",
+      "Canvas exact size 32x32"
+    ],
+    "acceptance_criteria": [
+      "Crisp per-pixel readability matching World.png architectural craft",
+      "Zero edge clipping or unintended outline halo",
+      "Clean separation for independent Unity parallax & Z-order tuning"
+    ]
+  },
+  "planes": {
+    "mode": "flat",
+    "depth_order": [
+      "static_icon"
+    ],
+    "depth_density": {
+      "static_icon": "Crisp 1-color pure white (#ffffff) 32x32 Double Downward Breach Chevron piercing a split-maze outer bracket frame."
+    },
+    "layer_roles": {
+      "static_icon": "props"
+    }
+  },
+  "anatomy": {
+    "mode": "none",
+    "reason": "Sci-fi architectural firewall matrix, digital energy conduits, or monochrome UI emblem"
+  },
+  "shape": {
+    "silhouette_goal": "Crisp 1-color pure white (#ffffff) 32x32 Double Downward Breach Chevron piercing a split-maze outer bracket frame.",
+    "proportion_notes": "Authored natively at 32x32 with clean negative space for MainMenu.unity RunnerOverlay",
+    "negative_space_cues": "Calm runner text safe band y=95..205 on 270x480 layers; >=8px clean margin on 320x320 centerpiece",
+    "key_readability_features": [
+      "Strictly lineless plane-break form separation",
+      "Harmonizes natively with World.png 7-color sci-fi palette over #171d2b menu backdrop"
+    ]
+  },
+  "form": {
+    "mode": "flat_cel",
+    "primary_masses": [
+      "static_icon"
+    ],
+    "plane_breaks": [
+      "silhouette_cutout"
+    ]
+  },
+  "materials": {
+    "static_icon_mat": {
+      "surface_class": "emissive",
+      "palette_hex": [
+        "#ffffff"
+      ],
+      "assigned_layers": [
+        "static_icon"
+      ],
+      "strict_palette": true,
+      "palette_roles": {
+        "mid": [
+          "#ffffff"
+        ],
+        "highlight": [
+          "#ffffff"
+        ]
+      },
+      "texture_conventions": {
+        "dither_allowed": false,
+        "cluster_scale": "crisp_modular_architectural_clusters",
+        "allow_repetition": true
+      },
+      "lighting_response": {
+        "response_type": "monochrome_ui_glyph",
+        "emissive": true,
+        "specular": false
+      }
+    }
+  },
+  "palette_light": {
+    "palette_source": "ui_white_1_color",
+    "light_dir": "top-left",
+    "outline_mode": "lineless",
+    "strict_palette": true,
+    "value_hierarchy": "Pure #ffffff silhouette",
+    "hue_shift_notes": "Matches Assets/Sprites/UI/Element/Background/World.png exact cool steel ramp",
+    "lighting": {
+      "sources": [
+        {
+          "id": "key_top_left",
+          "kind": "directional",
+          "role": "primary",
+          "direction": "top-left",
+          "elevation_deg": 45,
+          "intensity": 1.0,
+          "color": "#ffffff",
+          "casts_shadow": false,
+          "affects_layers": [
+            "static_icon"
+          ]
+        }
+      ],
+      "ambient": {
+        "color": "#ffffff",
+        "intensity": 0.35
+      },
+      "atmospheric_perspective": {
+        "enabled": false,
+        "far_tint": "#ffffff",
+        "contrast_falloff": "Far layers remain low contrast so centerpiece and HUD typography pop"
+      }
+    }
+  },
+  "pixel_grammar": {
+    "cluster_strategy": "Form-following 2:1 isometric architectural planes, crisp specular ridges, and deliberate cyber micro-details",
+    "dither_policy": "none",
+    "no_dither_layers": [
+      "static_icon"
+    ],
+    "contour_rules": "Strictly lineless: zero outer wrapping dark ink outline",
+    "intentional_clusters": [
+      {
+        "label": "static_icon_cyber_micro_details",
+        "layer_id": "static_icon",
+        "kind": "particles",
+        "reason": "Deliberate floating debris shards, data packets, telemetry diodes, and energy sparks"
+      }
+    ]
+  },
+  "motion": {
+    "mode": "none",
+    "action_intent": "Static 1-frame monochrome white HUD emblem matching Flame.aseprite weight.",
+    "motion_hierarchy": {
+      "focal_layers": [],
+      "primary_movers": [],
+      "ambient_movers": [],
+      "quiet_layers": [
+        "static_icon"
+      ],
+      "exempt_layers": []
+    }
+  },
+  "scene_coherence": {
+    "pixel_scale": "1px canonical native resolution (32x32)",
+    "perspective": "3/4 isometric sci-fi cyber infiltration UI",
+    "focal_hierarchy": [
+      "static_icon"
+    ],
+    "depth_structure": "Separated parallax stack: BG_Far -> Rays_Back -> BG_Mid -> Rays_Mid -> Centerpiece -> Rays_Front -> BG_Fore",
+    "detail_density_rules": "High craft density on hero centerpiece and mid framing; restrained top text band y=95..205"
+  }
+}

@@ -397,11 +397,13 @@ public class MissionPanelUI : MonoBehaviour, IUIPanel
             if (tab.categoryLabel != null)
             {
                 tab.categoryLabel.text = GetCategoryDisplayName(tab.category);
-                tab.categoryLabel.color = isSelected ? Color.white : new Color(0.82f, 0.86f, 0.94f, 1f);
+                if (!UIButtonStateVisual.IsTextManaged(tab.button, tab.categoryLabel))
+                    tab.categoryLabel.color = isSelected ? Color.white : new Color(0.82f, 0.86f, 0.94f, 1f);
             }
 
             if (tab.button != null)
             {
+                UIButtonStateVisual.TrySetSelected(tab.button, isSelected);
                 tab.button.interactable = true;
                 tab.button.transform.DOKill();
                 float targetScale = isSelected ? 1.04f : 1f;
@@ -412,7 +414,7 @@ public class MissionPanelUI : MonoBehaviour, IUIPanel
                     .SetLink(tab.button.gameObject);
             }
 
-            if (tab.backgroundImage != null)
+            if (tab.backgroundImage != null && !UIButtonStateVisual.IsImageManaged(tab.button, tab.backgroundImage))
                 tab.backgroundImage.color = isSelected ? selectedDayColor : unlockedDayColor;
         }
     }

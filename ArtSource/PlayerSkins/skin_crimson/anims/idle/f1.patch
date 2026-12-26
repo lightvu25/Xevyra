@@ -1,0 +1,10 @@
+# Lift bone hood & crimson V-visor (rows 2..17) up 1px; talons stay planted at y=28
+move 0,2,32,16 by 0,-1
+# Bridge vacated row 17 with ribbed arterial muscle (no outer 0)
+at 5,17
+2222111000000001112211
+# Widen V-visor glare 1px on brow
+set 11,10 2
+set 12,10 2
+set 21,10 2
+set 22,10 2

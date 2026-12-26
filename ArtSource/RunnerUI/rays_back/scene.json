@@ -1,0 +1,48 @@
+{
+  "schema": "pixelsmith-scene/1",
+  "name": "runner_rays_back",
+  "canvas": {
+    "width": 270,
+    "height": 480
+  },
+  "color_mode": "indexed",
+  "palette": [
+    "#111b2b",
+    "#253449",
+    "#3c536b",
+    "#71869a",
+    "#a9b8c5",
+    "#42c6d9",
+    "#c77b3e"
+  ],
+  "frames": 8,
+  "duration_ms": 125,
+  "loop": true,
+  "direction": "forward",
+  "layers": [
+    {
+      "id": "rays_back",
+      "name": "Rays_Back",
+      "kind": "sprite",
+      "z": 0,
+      "opacity": 255,
+      "blend_mode": "normal",
+      "sources": [
+        "frames/f00.pgrid",
+        "frames/f01.pgrid",
+        "frames/f02.pgrid",
+        "frames/f03.pgrid",
+        "frames/f04.pgrid",
+        "frames/f05.pgrid",
+        "frames/f06.pgrid",
+        "frames/f07.pgrid"
+      ],
+      "semantic_role": "vfx",
+      "material": "rays_back_mat",
+      "connectivity_policy": "scatter",
+      "allow_holes": true,
+      "allow_manual_continuous_patches": true,
+      "strict_palette": true
+    }
+  ]
+}

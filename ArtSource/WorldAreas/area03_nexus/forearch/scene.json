@@ -1,0 +1,41 @@
+{
+  "schema": "pixelsmith-scene/1",
+  "name": "Area03_Nexus_ForeArch",
+  "canvas": {
+    "width": 270,
+    "height": 480
+  },
+  "color_mode": "indexed",
+  "palette": [
+    "#111b2b",
+    "#253449",
+    "#3c536b",
+    "#a9b8c5",
+    "#174d59",
+    "#42c6d9",
+    "#ffad52"
+  ],
+  "frames": 1,
+  "duration_ms": 125,
+  "loop": false,
+  "direction": "forward",
+  "layers": [
+    {
+      "id": "nexus_forearch",
+      "name": "Area03 Nexus ForeArch",
+      "kind": "sprite",
+      "z": 0,
+      "opacity": 255,
+      "blend_mode": "normal",
+      "sources": [
+        "frames/f00.pgrid"
+      ],
+      "semantic_role": "foreground",
+      "material": "nexus_forearch_mat",
+      "connectivity_policy": "scatter",
+      "allow_holes": true,
+      "allow_manual_continuous_patches": true,
+      "strict_palette": true
+    }
+  ]
+}

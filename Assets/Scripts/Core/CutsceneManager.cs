@@ -191,10 +191,29 @@ public class CutsceneManager : MonoBehaviour
             activeSequence = null;
         }
 
+        StopDirectorIfActive(openingDirector);
+        StopDirectorIfActive(deathDirector);
+        StopDirectorIfActive(goalDirector);
+
         deathSequenceControlsRenderOrder = false;
         RestoreDeathRenderOrder();
         UnlockPlayer(unfreezePlayer: false);
         ScreenTransition.Instance?.InstantReveal();
+    }
+
+    private void StopDirectorIfActive(PlayableDirector director)
+    {
+        if (director == null)
+            return;
+
+        if (director.state == PlayState.Playing)
+            director.Stop();
+
+        director.time = 0d;
+        if (director.gameObject.activeSelf)
+            director.gameObject.SetActive(false);
+
+        HandleDirectorStopped(director);
     }
 
     private bool TryStartSequence(IEnumerator routine)

@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: ShopItem_Skin_Cobalt
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   itemId: shop_skin_cobalt
-  displayName: Cobalt Core Skin
-  description: Permanent Subject G-0 Player Skin.
-  icon: {fileID: 2104871234969671618, guid: b9f400740ed6490449ce0dca9c483974, type: 3}
+  displayName: Cryo-Arachnid
+  description: Angular cryo-ceramic spider carapace with four magnetic grapple claws
+    and a pulsing cyan optic.
+  icon: {fileID: -467245831615387014, guid: dc6886cdf7a147343b2c08833cca5c49, type: 3}
   category: 2
   shopTab: 2
   costType: 0
@@ -34,3 +35,5 @@ MonoBehaviour:
   - type: 4
     amount: 1
     itemId: skin_cobalt
+  lootPack: {fileID: 0}
+  lootRollsPerPurchase: 1

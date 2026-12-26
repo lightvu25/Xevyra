@@ -1,0 +1,41 @@
+{
+  "schema": "pixelsmith-scene/1",
+  "name": "World_Station_BG_Mid",
+  "canvas": {
+    "width": 270,
+    "height": 480
+  },
+  "color_mode": "indexed",
+  "palette": [
+    "#080c14",
+    "#111b2b",
+    "#253449",
+    "#3c536b",
+    "#71869a",
+    "#174d59",
+    "#42c6d9"
+  ],
+  "frames": 1,
+  "duration_ms": 125,
+  "loop": false,
+  "direction": "forward",
+  "layers": [
+    {
+      "id": "bg_mid",
+      "name": "World Station BG Mid",
+      "kind": "sprite",
+      "z": 0,
+      "opacity": 255,
+      "blend_mode": "normal",
+      "sources": [
+        "frames/f00.pgrid"
+      ],
+      "semantic_role": "background",
+      "material": "bg_mid_mat",
+      "connectivity_policy": "scatter",
+      "allow_holes": true,
+      "allow_manual_continuous_patches": true,
+      "strict_palette": true
+    }
+  ]
+}

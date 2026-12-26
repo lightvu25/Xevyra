@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 6011024214512224504}
   - component: {fileID: 8634185262175785494}
   - component: {fileID: 3870746560485425401}
-  - component: {fileID: 6208939141297869156}
   - component: {fileID: 8642067459805090636}
   - component: {fileID: 6400145495310572695}
   m_Layer: 5
@@ -101,24 +100,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6208939141297869156
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5205020127651143446}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42a4172aabcea7f499a102ca4f8e71b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UISpriteLoopAnimator
-  targetImage: {fileID: 8634185262175785494}
-  frames: []
-  framesPerSecond: 8
-  playOnEnable: 1
-  resetOnEnable: 1
-  useUnscaledTime: 1
 --- !u!114 &8642067459805090636
 MonoBehaviour:
   m_ObjectHideFlags: 0

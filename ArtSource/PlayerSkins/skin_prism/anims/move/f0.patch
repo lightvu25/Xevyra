@@ -1,0 +1,44 @@
+# Clear canvas regions and sculpt aerodynamic +Y crystal lance from master core
+move 5,2,22,20 by 0,-1
+fill 0,0,5,32 .
+fill 27,0,5,32 .
+fill 0,21,32,11 .
+# Sharpen upper crown into piercing +Y crystal spearhead (y=1..7)
+fill 5,1,22,6 .
+at 15,1
+33
+at 14,2
+3321
+at 13,3
+322211
+at 12,4
+32222111
+at 10,5
+222222211111
+at 8,6
+2222222221111111
+# Trailing swept crystal fins + 2 balanced trailing prism afterimage shards (-Y, y=21..30)
+set 12,20 1
+set 19,20 1
+at 6,21
+222111.222111.111111
+at 6,22
+22111..22211...11111
+at 7,23
+2211...2211....1111
+at 8,24
+21....2321......11
+at 14,25
+2321
+at 14,26
+2211
+at 8,26
+21..............11
+at 8,27
+21..............11
+at 15,27
+32
+at 15,28
+21
+at 15,29
+21

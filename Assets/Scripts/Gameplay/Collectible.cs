@@ -52,6 +52,8 @@ public class Collectible : MonoBehaviour, IPlayerInteractable
     private Collider2D triggerCollider;
     private Vector3 initialLocalPosition;
     private bool hasInitialPosition;
+    private int defaultValue = 1;
+    private bool hasDefaultValue;
 
     protected void SetCollectibleType(CollectibleType type)
     {
@@ -62,6 +64,12 @@ public class Collectible : MonoBehaviour, IPlayerInteractable
     {
         initialLocalPosition = transform.localPosition;
         hasInitialPosition = true;
+
+        if (!hasDefaultValue)
+        {
+            defaultValue = Mathf.Max(1, value);
+            hasDefaultValue = true;
+        }
 
         levelRoot = GetComponentInParent<LevelRoot>();
 
@@ -173,9 +181,23 @@ public class Collectible : MonoBehaviour, IPlayerInteractable
     /// <summary>Hook invoked after this pickup is collected — override for special pickups.</summary>
     protected virtual void OnCollected() { }
 
-    /// <summary>Updates spawn baseline when pulled from an ObjectPool for runtime room population.</summary>
-    public void PrepareForRuntimeSpawn(Vector3 worldPosition)
+    /// <summary>Overrides the pickup value at runtime.</summary>
+    public void SetValue(int newValue)
     {
+        value = Mathf.Max(1, newValue);
+    }
+
+    /// <summary>Updates spawn baseline when pulled from an ObjectPool for runtime room population.</summary>
+    public void PrepareForRuntimeSpawn(Vector3 worldPosition, int? valueOverride = null)
+    {
+        if (!hasDefaultValue)
+        {
+            defaultValue = Mathf.Max(1, value);
+            hasDefaultValue = true;
+        }
+
+        value = valueOverride.HasValue ? Mathf.Max(1, valueOverride.Value) : defaultValue;
+
         transform.position = worldPosition;
         initialLocalPosition = transform.localPosition;
         hasInitialPosition = true;

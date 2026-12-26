@@ -1,0 +1,25 @@
+# Sputter trailing acid droplets (keeping exact same 2 detached droplets) & flare eyes
+fill 0,24,32,8 .
+at 5,24
+221......2333332......122
+at 5,25
+33........23332........23
+at 6,26
+22.......23332.......22
+at 14,27
+23332
+at 15,28
+33
+at 15,29
+33
+at 15,30
+22
+at 8,28
+32............22
+at 8,29
+22............22
+# Flare side ocelli taller
+set 12,11 3
+set 13,11 3
+set 20,11 3
+set 21,11 3

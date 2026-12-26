@@ -1,0 +1,9 @@
+# Lineless polish (enclose inner leg arch seams)
+set 6,18 1
+set 25,18 1
+set 5,19 1
+fill 14,19,4,1 1
+set 8,20 1
+set 13,20 1
+set 18,20 1
+set 23,20 1

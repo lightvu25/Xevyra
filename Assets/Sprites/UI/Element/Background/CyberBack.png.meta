@@ -135,7 +135,7 @@ TextureImporter:
         height: 100
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 86, y: 34, z: 86, w: 36}
+      border: {x: 84, y: 43, z: 84, w: 43}
       customData: 
       outline: []
       physicsShape: []
@@ -143,6 +143,28 @@ TextureImporter:
       bones: []
       spriteID: b5f246ed665e404a0800000000000000
       internalID: -6627920521601994917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CyberBack_1
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 180
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 84, y: 43, z: 84, w: 43}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b380e0d250bc2a47b4920b2002341d6
+      internalID: 1596197962
       vertices: []
       indices: 
       edges: []
@@ -159,9 +181,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":1.0},"gridSpriteSize":{"x":180.0,"y":100.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       CyberBack_0: -6627920521601994917
+      CyberBack_1: 1596197962
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

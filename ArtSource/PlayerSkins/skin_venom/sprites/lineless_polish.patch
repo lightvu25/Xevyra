@@ -1,0 +1,9 @@
+# Lineless polish + orphan cleanup
+fill 7,21,6,1 1
+fill 20,21,5,1 1
+set 12,22 .
+set 19,22 .
+set 13,24 .
+set 18,24 .
+set 14,26 .
+set 17,26 .

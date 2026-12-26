@@ -1,0 +1,2067 @@
+fileFormatVersion: 2
+guid: 309badfd8226da04d9ffaf19a973f816
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8609968718694778440
+    second: Area04_Breach_Hero_Sheet_0
+  - first:
+      213: -8743138857734421689
+    second: Area04_Breach_Hero_Sheet_1
+  - first:
+      213: -4335453569593306965
+    second: Area04_Breach_Hero_Sheet_2
+  - first:
+      213: -8020478263585660860
+    second: Area04_Breach_Hero_Sheet_3
+  - first:
+      213: -6642725027102218238
+    second: Area04_Breach_Hero_Sheet_4
+  - first:
+      213: 7711290501222800
+    second: Area04_Breach_Hero_Sheet_5
+  - first:
+      213: -949528234786663356
+    second: Area04_Breach_Hero_Sheet_6
+  - first:
+      213: 8824685421005975583
+    second: Area04_Breach_Hero_Sheet_7
+  - first:
+      213: 441684972240924725
+    second: Area04_Breach_Hero_Sheet_8
+  - first:
+      213: 4079597748346217479
+    second: Area04_Breach_Hero_Sheet_9
+  - first:
+      213: -811215194851386188
+    second: Area04_Breach_Hero_Sheet_10
+  - first:
+      213: 4999422273239346520
+    second: Area04_Breach_Hero_Sheet_11
+  - first:
+      213: 2637316085470095743
+    second: Area04_Breach_Hero_Sheet_12
+  - first:
+      213: 3048068095193902761
+    second: Area04_Breach_Hero_Sheet_13
+  - first:
+      213: 717685751539994293
+    second: Area04_Breach_Hero_Sheet_14
+  - first:
+      213: -617084510403899000
+    second: Area04_Breach_Hero_Sheet_15
+  - first:
+      213: 7875785881331867487
+    second: Area04_Breach_Hero_Sheet_16
+  - first:
+      213: 6908829737199063390
+    second: Area04_Breach_Hero_Sheet_17
+  - first:
+      213: 3479259237979073101
+    second: Area04_Breach_Hero_Sheet_18
+  - first:
+      213: -6462800279389940506
+    second: Area04_Breach_Hero_Sheet_19
+  - first:
+      213: -301789850778099521
+    second: Area04_Breach_Hero_Sheet_20
+  - first:
+      213: -4380377484674588733
+    second: Area04_Breach_Hero_Sheet_21
+  - first:
+      213: 4960267601249713415
+    second: Area04_Breach_Hero_Sheet_22
+  - first:
+      213: 3813711486916883608
+    second: Area04_Breach_Hero_Sheet_23
+  - first:
+      213: 2562292806904939093
+    second: Area04_Breach_Hero_Sheet_24
+  - first:
+      213: 2133383135333623262
+    second: Area04_Breach_Hero_Sheet_25
+  - first:
+      213: 800949048997144811
+    second: Area04_Breach_Hero_Sheet_26
+  - first:
+      213: -1662485506529151440
+    second: Area04_Breach_Hero_Sheet_27
+  - first:
+      213: -3199502076830601399
+    second: Area04_Breach_Hero_Sheet_28
+  - first:
+      213: -8051015415428362950
+    second: Area04_Breach_Hero_Sheet_29
+  - first:
+      213: 2001125182302286632
+    second: Area04_Breach_Hero_Sheet_30
+  - first:
+      213: 8773333651325126676
+    second: Area04_Breach_Hero_Sheet_31
+  - first:
+      213: 115351753674085466
+    second: Area04_Breach_Hero_Sheet_32
+  - first:
+      213: -4719949340684705258
+    second: Area04_Breach_Hero_Sheet_33
+  - first:
+      213: -3846234786048424204
+    second: Area04_Breach_Hero_Sheet_34
+  - first:
+      213: 8593266854648932403
+    second: Area04_Breach_Hero_Sheet_35
+  - first:
+      213: 8031605938639736093
+    second: Area04_Breach_Hero_Sheet_36
+  - first:
+      213: -4714749133758067283
+    second: Area04_Breach_Hero_Sheet_37
+  - first:
+      213: 5219946816758905048
+    second: Area04_Breach_Hero_Sheet_38
+  - first:
+      213: 7988642664354475862
+    second: Area04_Breach_Hero_Sheet_39
+  - first:
+      213: 1611003127765941087
+    second: Area04_Breach_Hero_Sheet_40
+  - first:
+      213: 3822481755910926269
+    second: Area04_Breach_Hero_Sheet_41
+  - first:
+      213: 1769826671136495148
+    second: Area04_Breach_Hero_Sheet_42
+  - first:
+      213: 8005713755704594975
+    second: Area04_Breach_Hero_Sheet_43
+  - first:
+      213: -10054630823593434
+    second: Area04_Breach_Hero_Sheet_44
+  - first:
+      213: 7896525506380232246
+    second: Area04_Breach_Hero_Sheet_45
+  - first:
+      213: -5584349086211110253
+    second: Area04_Breach_Hero_Sheet_46
+  - first:
+      213: 8153438353664640374
+    second: Area04_Breach_Hero_Sheet_47
+  - first:
+      213: 5163685542629735691
+    second: Area04_Breach_Hero_Sheet_48
+  - first:
+      213: 7390794518315778014
+    second: Area04_Breach_Hero_Sheet_49
+  - first:
+      213: -8858213000586065583
+    second: Area04_Breach_Hero_Sheet_50
+  - first:
+      213: -1884251543490879084
+    second: Area04_Breach_Hero_Sheet_51
+  - first:
+      213: -3306973720690838125
+    second: Area04_Breach_Hero_Sheet_52
+  - first:
+      213: 970930704213667565
+    second: Area04_Breach_Hero_Sheet_53
+  - first:
+      213: 5470868176390455946
+    second: Area04_Breach_Hero_Sheet_54
+  - first:
+      213: -2011349150744873245
+    second: Area04_Breach_Hero_Sheet_55
+  - first:
+      213: -8563485615734540540
+    second: Area04_Breach_Hero_Sheet_56
+  - first:
+      213: 8283687504131956363
+    second: Area04_Breach_Hero_Sheet_57
+  - first:
+      213: 4009732413420962587
+    second: Area04_Breach_Hero_Sheet_58
+  - first:
+      213: -2499329041190268855
+    second: Area04_Breach_Hero_Sheet_59
+  - first:
+      213: 2060053162664199857
+    second: Area04_Breach_Hero_Sheet_60
+  - first:
+      213: 8688223270386652368
+    second: Area04_Breach_Hero_Sheet_61
+  - first:
+      213: 4975965167894443417
+    second: Area04_Breach_Hero_Sheet_62
+  - first:
+      213: 539132134343418440
+    second: Area04_Breach_Hero_Sheet_63
+  - first:
+      213: 5616165524141545918
+    second: Area04_Breach_Hero_Sheet_64
+  - first:
+      213: 1230141925787680919
+    second: Area04_Breach_Hero_Sheet_65
+  - first:
+      213: -5950496678363850234
+    second: Area04_Breach_Hero_Sheet_66
+  - first:
+      213: -3237117635659137817
+    second: Area04_Breach_Hero_Sheet_67
+  - first:
+      213: 1746907945747113661
+    second: Area04_Breach_Hero_Sheet_68
+  - first:
+      213: 3381364676362962964
+    second: Area04_Breach_Hero_Sheet_69
+  - first:
+      213: 1192692584884616414
+    second: Area04_Breach_Hero_Sheet_70
+  - first:
+      213: 2272680344043397092
+    second: Area04_Breach_Hero_Sheet_71
+  - first:
+      213: -3650213677922117990
+    second: Area04_Breach_Hero_Sheet_72
+  - first:
+      213: -5454726800864876797
+    second: Area04_Breach_Hero_Sheet_73
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 850
+        width: 144
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9f8f2611f338880800000000000000
+      internalID: -8609968718694778440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 850
+        width: 144
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74343d238812aa680800000000000000
+      internalID: -8743138857734421689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 850
+        width: 144
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba0113cd2ff55d3c0800000000000000
+      internalID: -4335453569593306965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 850
+        width: 144
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4402c3a738981b090800000000000000
+      internalID: -8020478263585660860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 813
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208a9f258cc40d3a0800000000000000
+      internalID: -6642725027102218238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 751
+        width: 65
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 091d51bb0656b1000800000000000000
+      internalID: 7711290501222800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 801
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 444565de91992d2f0800000000000000
+      internalID: -949528234786663356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 810
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1031ad92a4977a70800000000000000
+      internalID: 8824685421005975583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 804
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5307c01642e212600800000000000000
+      internalID: 441684972240924725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 809
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 704e8a89984ad9830800000000000000
+      internalID: 4079597748346217479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 807
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bcdb7a041cfdb4f0800000000000000
+      internalID: -811215194851386188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 810
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d6b96c114816540800000000000000
+      internalID: 4999422273239346520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 809
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f796ed2b101a99420800000000000000
+      internalID: 2637316085470095743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 750
+        width: 59
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aeeb3188c9ec4a20800000000000000
+      internalID: 3048068095193902761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 771
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5be86e8736bb5f900800000000000000
+      internalID: 717685751539994293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 749
+        width: 54
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 881daf048ecaf67f0800000000000000
+      internalID: -617084510403899000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 750
+        width: 59
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5f92d708896c4d60800000000000000
+      internalID: 7875785881331867487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 733
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e51d76b9a0811ef50800000000000000
+      internalID: 6908829737199063390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 624
+        width: 146
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4a2d31d7dfc84030800000000000000
+      internalID: 3479259237979073101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 733
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e4daa423658f46a0800000000000000
+      internalID: -6462800279389940506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 736
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb0ad8bcab3dfcbf0800000000000000
+      internalID: -301789850778099521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 624
+        width: 146
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cf1adbc2e5c533c0800000000000000
+      internalID: -4380377484674588733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 733
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d3e5b4a1966d440800000000000000
+      internalID: 4960267601249713415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 739
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894f18534660de430800000000000000
+      internalID: 3813711486916883608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 624
+        width: 146
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5528b167bb71f8320800000000000000
+      internalID: 2562292806904939093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 732
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed5ae5f88ac4b9d10800000000000000
+      internalID: 2133383135333623262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 741
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be869ac9aea8d1b00800000000000000
+      internalID: 800949048997144811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 624
+        width: 146
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03638137d3aade8e0800000000000000
+      internalID: -1662485506529151440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 729
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94f236410d51993d0800000000000000
+      internalID: -3199502076830601399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 674
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3dc232c22c054090800000000000000
+      internalID: -8051015415428362950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 675
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823773a30cc65cb10800000000000000
+      internalID: 2001125182302286632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 674
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4180737097421c970800000000000000
+      internalID: 8773333651325126676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_32
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 672
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5456fd0fcfc99100800000000000000
+      internalID: 115351753674085466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_33
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 673
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61226aef41f5f7eb0800000000000000
+      internalID: -4719949340684705258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_34
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 671
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f645de17dd6f9ac0800000000000000
+      internalID: -3846234786048424204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_35
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 670
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 338ec7bdcaa614770800000000000000
+      internalID: 8593266854648932403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_36
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 672
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d0a844c0ff57f60800000000000000
+      internalID: 8031605938639736093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_37
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 370
+        width: 144
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dad054584a8d19eb0800000000000000
+      internalID: -4714749133758067283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_38
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 370
+        width: 144
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d8785f29f9f07840800000000000000
+      internalID: 5219946816758905048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_39
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 370
+        width: 144
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65fe0667d2c5dde60800000000000000
+      internalID: 7988642664354475862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_40
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 370
+        width: 144
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b388a2fce6b5610800000000000000
+      internalID: 1611003127765941087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_41
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 333
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf6b7597ee2c0530800000000000000
+      internalID: 3822481755910926269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_42
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 329
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c265a1ffaffaf8810800000000000000
+      internalID: 1769826671136495148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_43
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 336
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f121b36ae320a1f60800000000000000
+      internalID: 8005713755704594975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_44
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 326
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a7965dd574cdff0800000000000000
+      internalID: -10054630823593434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_45
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 337
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 636fa974c18169d60800000000000000
+      internalID: 7896525506380232246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_46
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 323
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a0c9ed7186082b0800000000000000
+      internalID: -5584349086211110253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_47
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 336
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6750a30ebf4d62170800000000000000
+      internalID: 8153438353664640374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_48
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 321
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0df34484a819a740800000000000000
+      internalID: 5163685542629735691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_49
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 271
+        width: 65
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edfbd10d470619660800000000000000
+      internalID: 7390794518315778014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_50
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 272
+        width: 59
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1590253753e411580800000000000000
+      internalID: -8858213000586065583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_51
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 273
+        width: 53
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491aeb2543bc9d5e0800000000000000
+      internalID: -1884251543490879084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_52
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 300
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 395bba01ce44b12d0800000000000000
+      internalID: -3306973720690838125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_53
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 272
+        width: 59
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deeec2ec450797d00800000000000000
+      internalID: 970930704213667565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_54
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 261
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a820ebade9d6ceb40800000000000000
+      internalID: 5470868176390455946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_55
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 144
+        width: 146
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6719e9a904614e0800000000000000
+      internalID: -2011349150744873245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_56
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 247
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407b9fa2433682980800000000000000
+      internalID: -8563485615734540540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_57
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 258
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e902a65e195f270800000000000000
+      internalID: 8283687504131956363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_58
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 144
+        width: 146
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b138352b26e65a730800000000000000
+      internalID: 4009732413420962587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_59
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 247
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9405903aa79905dd0800000000000000
+      internalID: -2499329041190268855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_60
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 255
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b60503df67c69c10800000000000000
+      internalID: 2060053162664199857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_61
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 144
+        width: 146
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d4dda04805c29870800000000000000
+      internalID: 8688223270386652368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_62
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 248
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 995b017d4fd2e0540800000000000000
+      internalID: 4975965167894443417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_63
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 253
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 842a98ad1d16b7700800000000000000
+      internalID: 539132134343418440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_64
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 144
+        width: 146
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb9904ad9c0a0fd40800000000000000
+      internalID: 5616165524141545918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_65
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 251
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 790c3ed5097521110800000000000000
+      internalID: 1230141925787680919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_66
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 188
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a1bf05cc69b6da0800000000000000
+      internalID: -5950496678363850234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_67
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 195
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec726e49a27313d0800000000000000
+      internalID: -3237117635659137817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_68
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 188
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db6609965834e3810800000000000000
+      internalID: 1746907945747113661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_69
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 198
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4180ba602450dee20800000000000000
+      internalID: 3381364676362962964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_70
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 189
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edc3a48369b4d8010800000000000000
+      internalID: 1192692584884616414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_71
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 199
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef18b25bbe2a8f10800000000000000
+      internalID: 2272680344043397092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_72
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 192
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a961e25eff5d75dc0800000000000000
+      internalID: -3650213677922117990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_Hero_Sheet_73
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 198
+        width: 37
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30765afffdaec44b0800000000000000
+      internalID: -5454726800864876797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Area04_Breach_Hero_Sheet_0: -8609968718694778440
+      Area04_Breach_Hero_Sheet_1: -8743138857734421689
+      Area04_Breach_Hero_Sheet_10: -811215194851386188
+      Area04_Breach_Hero_Sheet_11: 4999422273239346520
+      Area04_Breach_Hero_Sheet_12: 2637316085470095743
+      Area04_Breach_Hero_Sheet_13: 3048068095193902761
+      Area04_Breach_Hero_Sheet_14: 717685751539994293
+      Area04_Breach_Hero_Sheet_15: -617084510403899000
+      Area04_Breach_Hero_Sheet_16: 7875785881331867487
+      Area04_Breach_Hero_Sheet_17: 6908829737199063390
+      Area04_Breach_Hero_Sheet_18: 3479259237979073101
+      Area04_Breach_Hero_Sheet_19: -6462800279389940506
+      Area04_Breach_Hero_Sheet_2: -4335453569593306965
+      Area04_Breach_Hero_Sheet_20: -301789850778099521
+      Area04_Breach_Hero_Sheet_21: -4380377484674588733
+      Area04_Breach_Hero_Sheet_22: 4960267601249713415
+      Area04_Breach_Hero_Sheet_23: 3813711486916883608
+      Area04_Breach_Hero_Sheet_24: 2562292806904939093
+      Area04_Breach_Hero_Sheet_25: 2133383135333623262
+      Area04_Breach_Hero_Sheet_26: 800949048997144811
+      Area04_Breach_Hero_Sheet_27: -1662485506529151440
+      Area04_Breach_Hero_Sheet_28: -3199502076830601399
+      Area04_Breach_Hero_Sheet_29: -8051015415428362950
+      Area04_Breach_Hero_Sheet_3: -8020478263585660860
+      Area04_Breach_Hero_Sheet_30: 2001125182302286632
+      Area04_Breach_Hero_Sheet_31: 8773333651325126676
+      Area04_Breach_Hero_Sheet_32: 115351753674085466
+      Area04_Breach_Hero_Sheet_33: -4719949340684705258
+      Area04_Breach_Hero_Sheet_34: -3846234786048424204
+      Area04_Breach_Hero_Sheet_35: 8593266854648932403
+      Area04_Breach_Hero_Sheet_36: 8031605938639736093
+      Area04_Breach_Hero_Sheet_37: -4714749133758067283
+      Area04_Breach_Hero_Sheet_38: 5219946816758905048
+      Area04_Breach_Hero_Sheet_39: 7988642664354475862
+      Area04_Breach_Hero_Sheet_4: -6642725027102218238
+      Area04_Breach_Hero_Sheet_40: 1611003127765941087
+      Area04_Breach_Hero_Sheet_41: 3822481755910926269
+      Area04_Breach_Hero_Sheet_42: 1769826671136495148
+      Area04_Breach_Hero_Sheet_43: 8005713755704594975
+      Area04_Breach_Hero_Sheet_44: -10054630823593434
+      Area04_Breach_Hero_Sheet_45: 7896525506380232246
+      Area04_Breach_Hero_Sheet_46: -5584349086211110253
+      Area04_Breach_Hero_Sheet_47: 8153438353664640374
+      Area04_Breach_Hero_Sheet_48: 5163685542629735691
+      Area04_Breach_Hero_Sheet_49: 7390794518315778014
+      Area04_Breach_Hero_Sheet_5: 7711290501222800
+      Area04_Breach_Hero_Sheet_50: -8858213000586065583
+      Area04_Breach_Hero_Sheet_51: -1884251543490879084
+      Area04_Breach_Hero_Sheet_52: -3306973720690838125
+      Area04_Breach_Hero_Sheet_53: 970930704213667565
+      Area04_Breach_Hero_Sheet_54: 5470868176390455946
+      Area04_Breach_Hero_Sheet_55: -2011349150744873245
+      Area04_Breach_Hero_Sheet_56: -8563485615734540540
+      Area04_Breach_Hero_Sheet_57: 8283687504131956363
+      Area04_Breach_Hero_Sheet_58: 4009732413420962587
+      Area04_Breach_Hero_Sheet_59: -2499329041190268855
+      Area04_Breach_Hero_Sheet_6: -949528234786663356
+      Area04_Breach_Hero_Sheet_60: 2060053162664199857
+      Area04_Breach_Hero_Sheet_61: 8688223270386652368
+      Area04_Breach_Hero_Sheet_62: 4975965167894443417
+      Area04_Breach_Hero_Sheet_63: 539132134343418440
+      Area04_Breach_Hero_Sheet_64: 5616165524141545918
+      Area04_Breach_Hero_Sheet_65: 1230141925787680919
+      Area04_Breach_Hero_Sheet_66: -5950496678363850234
+      Area04_Breach_Hero_Sheet_67: -3237117635659137817
+      Area04_Breach_Hero_Sheet_68: 1746907945747113661
+      Area04_Breach_Hero_Sheet_69: 3381364676362962964
+      Area04_Breach_Hero_Sheet_7: 8824685421005975583
+      Area04_Breach_Hero_Sheet_70: 1192692584884616414
+      Area04_Breach_Hero_Sheet_71: 2272680344043397092
+      Area04_Breach_Hero_Sheet_72: -3650213677922117990
+      Area04_Breach_Hero_Sheet_73: -5454726800864876797
+      Area04_Breach_Hero_Sheet_8: 441684972240924725
+      Area04_Breach_Hero_Sheet_9: 4079597748346217479
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

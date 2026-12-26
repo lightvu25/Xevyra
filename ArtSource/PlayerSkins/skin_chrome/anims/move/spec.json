@@ -1,0 +1,32 @@
+{
+  "name": "move",
+  "master": "../../sprites/master.pgrid",
+  "style": "limited",
+  "loop": true,
+  "anchor": "none",
+  "ground_policy": "unconstrained",
+  "root_motion": false,
+  "ppu": 32,
+  "pivot": "center",
+  "checks": {
+    "max_changed_ratio": 0.95
+  },
+  "frames": [
+    {
+      "id": "f0",
+      "kind": "key",
+      "base": "master",
+      "patch": "f0.patch",
+      "duration_ms": 80,
+      "note": "Locked +Y ceramic nose cowl with white/red scanner exhaust streaks (-Y)."
+    },
+    {
+      "id": "f1",
+      "kind": "key",
+      "base": "f0",
+      "patch": "f1.patch",
+      "duration_ms": 80,
+      "note": "Alternating afterburner streaks & bright laser lock."
+    }
+  ]
+}

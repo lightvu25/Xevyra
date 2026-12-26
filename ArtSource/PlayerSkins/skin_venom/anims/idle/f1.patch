@@ -1,0 +1,8 @@
+# Swell bubbling spore dome (rows 2..7, cols 5..27) up 1px while clamps remain rigid
+move 5,2,22,6 by 0,-1
+# Fill vacated row 7 cleanly (no outer 0)
+at 5,7
+2222222200000002221111
+# Bubble pop highlight shift on dome top-right
+set 19,2 3
+set 20,2 3

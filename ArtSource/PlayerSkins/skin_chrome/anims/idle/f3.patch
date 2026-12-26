@@ -1,0 +1,6 @@
+# Docked at neutral height (from f0): crisp robotic vertical aperture shutter blink
+fill 13,11,8,1 0
+fill 13,17,8,1 0
+# Flash bright white glint inside laser optic
+set 14,13 2
+set 15,13 2

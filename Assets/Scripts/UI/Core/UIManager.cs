@@ -262,6 +262,7 @@ public class UIManager : MonoBehaviour
         }
 
         UIAudio.NotifyPanelClosed(closing);
+        OnScreenChanged?.Invoke(currentScreen);
     }
 
     /// <summary>

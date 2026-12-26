@@ -63,6 +63,7 @@ public class MazeRunnerService : MonoBehaviour
 
     private RunnerRoomController currentRoom;
     private RunnerModeKind lastUsedMode = RunnerModeKind.Endless;
+    private string lastSelectedTemplateId;
     private bool isInThroatTransit;
     private bool coinSubscribed;
 
@@ -299,6 +300,7 @@ public class MazeRunnerService : MonoBehaviour
         carvedFloorCells.Clear();
         sealedWallCells.Clear();
         currentRoom = null;
+        lastSelectedTemplateId = null;
 
         if (tilemapMerger != null)
             tilemapMerger.ClearGlobalTilemaps();
@@ -352,6 +354,8 @@ public class MazeRunnerService : MonoBehaviour
             AlignAndConnectRooms(prevEntry, entry, requiredEntryDir);
         }
 
+        room.RebindBakedEntitiesAfterAlignment();
+
         RunnerPopulationProfile effectiveProfile = ResolvePopulationProfile(popOverride);
         if (levelPopulator != null && effectiveProfile != null)
         {
@@ -395,6 +399,9 @@ public class MazeRunnerService : MonoBehaviour
                 if (roomNumber > 1 && prefabRoom.StartNode.PortalDirection != requiredEntryDir)
                     continue;
 
+                if (WouldPrefabRoomOverlapActiveRooms(prefabRoom, requiredEntryDir))
+                    continue;
+
                 eligible.Add(candidate);
                 totalWeight += candidate.weight;
             }
@@ -409,6 +416,25 @@ public class MazeRunnerService : MonoBehaviour
             return true;
         }
 
+        if (eligible.Count > 1 && !string.IsNullOrEmpty(lastSelectedTemplateId))
+        {
+            var filtered = new List<RunnerRoomTemplateEntry>(eligible.Count);
+            float filteredWeight = 0f;
+            for (int i = 0; i < eligible.Count; i++)
+            {
+                if (eligible[i].roomId == lastSelectedTemplateId)
+                    continue;
+                filtered.Add(eligible[i]);
+                filteredWeight += eligible[i].weight;
+            }
+
+            if (filtered.Count > 0)
+            {
+                eligible = filtered;
+                totalWeight = filteredWeight;
+            }
+        }
+
         float roll = (float)(rng.NextDouble() * totalWeight);
         float acc = 0f;
         for (int i = 0; i < eligible.Count; i++)
@@ -417,11 +443,13 @@ public class MazeRunnerService : MonoBehaviour
             if (roll <= acc)
             {
                 chosen = eligible[i];
+                lastSelectedTemplateId = chosen.roomId;
                 return false;
             }
         }
 
         chosen = eligible[eligible.Count - 1];
+        lastSelectedTemplateId = chosen.roomId;
         return false;
     }
 
@@ -735,16 +763,73 @@ public class MazeRunnerService : MonoBehaviour
 
     private static CardinalDirection[] BuildAllowedExitDirectionOrder(CardinalDirection requiredEntryDir)
     {
-        if (requiredEntryDir == CardinalDirection.Up)
-            return new[] { CardinalDirection.Up, CardinalDirection.Right, CardinalDirection.Left };
+        return requiredEntryDir switch
+        {
+            CardinalDirection.Up    => new[] { CardinalDirection.Up, CardinalDirection.Right, CardinalDirection.Left },
+            CardinalDirection.Right => new[] { CardinalDirection.Right, CardinalDirection.Up, CardinalDirection.Down },
+            CardinalDirection.Left  => new[] { CardinalDirection.Left, CardinalDirection.Up, CardinalDirection.Down },
+            _                       => new[] { CardinalDirection.Down, CardinalDirection.Right, CardinalDirection.Left },
+        };
+    }
 
-        if (requiredEntryDir == CardinalDirection.Right)
-            return new[] { CardinalDirection.Up, CardinalDirection.Right };
+    private bool WouldPrefabRoomOverlapActiveRooms(RunnerRoomController prefabRoom, CardinalDirection requiredEntryDir)
+    {
+        if (windowEntries.Count == 0 || prefabRoom == null || prefabRoom.StartNode == null)
+            return false;
 
-        if (requiredEntryDir == CardinalDirection.Left)
-            return new[] { CardinalDirection.Up, CardinalDirection.Left };
+        RoomWindowEntry prevEntry = windowEntries[windowEntries.Count - 1];
+        if (prevEntry.Room == null)
+            return false;
 
-        return new[] { CardinalDirection.Right, CardinalDirection.Left, CardinalDirection.Up };
+        Vector2Int origin = prefabRoom.LocalGridOrigin;
+        int width = prefabRoom.LogicalWidth;
+        int height = prefabRoom.LogicalHeight;
+        if (width <= 0 || height <= 0)
+        {
+            Tilemap source = prefabRoom.WallTilemap != null ? prefabRoom.WallTilemap : prefabRoom.BackgroundTilemap;
+            if (source == null)
+                return false;
+
+            BoundsInt bounds = source.cellBounds;
+            if (bounds.size.x <= 0 || bounds.size.y <= 0)
+                return false;
+
+            origin = new Vector2Int(bounds.xMin, bounds.yMin);
+            width = bounds.size.x;
+            height = bounds.size.y;
+        }
+
+        Vector2Int localStart = new Vector2Int(
+            Mathf.FloorToInt(prefabRoom.StartNode.transform.localPosition.x) - origin.x,
+            Mathf.FloorToInt(prefabRoom.StartNode.transform.localPosition.y) - origin.y);
+
+        Vector2Int step = ToCellStep(requiredEntryDir);
+        Vector3Int prevGoal3 = prevEntry.Room.WorldGoalCell;
+        var prevGoal = new Vector2Int(prevGoal3.x, prevGoal3.y);
+        Vector2Int prevExitBorder = FindLastRoomCellAlongDirection(prevEntry.Room, prevGoal, step);
+
+        int gap = Mathf.Max(2, modeConfig != null ? modeConfig.throatLengthCells : 2);
+        Vector2Int targetEntryBorder = prevExitBorder + step * (gap + 1);
+
+        Vector2Int localEntryBorder = localStart;
+        Vector2Int cur = localStart - step;
+        while (cur.x >= 0 && cur.x < width && cur.y >= 0 && cur.y < height)
+        {
+            localEntryBorder = cur;
+            cur -= step;
+        }
+
+        Vector2Int worldOrigin = targetEntryBorder - localEntryBorder;
+        var candidateRect = new RectInt(worldOrigin.x, worldOrigin.y, width, height);
+        for (int i = 0; i < windowEntries.Count; i++)
+        {
+            RunnerRoomController existing = windowEntries[i].Room;
+            if (existing == null) continue;
+            if (RectsOverlap(candidateRect, existing.WorldCellBounds))
+                return true;
+        }
+
+        return false;
     }
 
     private bool WouldOverlapActiveRooms(MazeGrid candidateGrid, Vector2Int candidateSpawn, CardinalDirection entryDir)

@@ -339,6 +339,85 @@ public class RunnerRoomController : MonoBehaviour
             levelRoot.RebuildCachedElements();
     }
 
+    public bool HasBakedGameplayLayout =>
+        HasBakedComponent<Collectible>() ||
+        HasBakedComponent<Hazard>() ||
+        HasBakedComponent<CrackedBlock>() ||
+        HasBakedComponent<MazeTile>() ||
+        HasBakedComponent<EnergyGate>() ||
+        HasBakedComponent<CircuitSwitch>();
+
+    public void CollectBakedOccupiedCells(HashSet<Vector2Int> output)
+    {
+        if (output == null)
+            return;
+
+        Vector2Int origin = WorldGridOriginOffset;
+        CollectBakedCellsOfType<Collectible>(origin, output);
+        CollectBakedCellsOfType<Hazard>(origin, output);
+        CollectBakedCellsOfType<CrackedBlock>(origin, output);
+        CollectBakedCellsOfType<MazeTile>(origin, output);
+        CollectBakedCellsOfType<EnergyGate>(origin, output);
+        CollectBakedCellsOfType<CircuitSwitch>(origin, output);
+    }
+
+    public void RebindBakedEntitiesAfterAlignment()
+    {
+        SentinelDronePatrol[] drones = GetComponentsInChildren<SentinelDronePatrol>(true);
+        for (int i = 0; i < drones.Length; i++)
+        {
+            if (drones[i] != null)
+                drones[i].RebindOriginToCurrentTransform();
+        }
+
+        RefreshLevelRootCaches();
+    }
+
+    private bool HasBakedComponent<T>() where T : Component
+    {
+        T[] components = GetComponentsInChildren<T>(true);
+        for (int i = 0; i < components.Length; i++)
+        {
+            T c = components[i];
+            if (c != null && IsBakedGameplayObject(c.gameObject))
+                return true;
+        }
+        return false;
+    }
+
+    private void CollectBakedCellsOfType<T>(Vector2Int origin, HashSet<Vector2Int> output) where T : Component
+    {
+        T[] components = GetComponentsInChildren<T>(true);
+        for (int i = 0; i < components.Length; i++)
+        {
+            T c = components[i];
+            if (c == null || !IsBakedGameplayObject(c.gameObject))
+                continue;
+
+            var cell = new Vector2Int(
+                Mathf.FloorToInt(c.transform.position.x) - origin.x,
+                Mathf.FloorToInt(c.transform.position.y) - origin.y);
+            if (cell.x >= 0 && cell.x < logicalWidth && cell.y >= 0 && cell.y < logicalHeight)
+                output.Add(cell);
+        }
+    }
+
+    private bool IsBakedGameplayObject(GameObject go)
+    {
+        if (go == null)
+            return false;
+        if (startNode != null && go == startNode.gameObject)
+            return false;
+        if (goalNode != null && go == goalNode.gameObject)
+            return false;
+        for (int i = 0; i < spawnedEntities.Count; i++)
+        {
+            if (spawnedEntities[i].Instance == go)
+                return false;
+        }
+        return true;
+    }
+
     public void ReleaseRoomEntities()
     {
         for (int i = spawnedEntities.Count - 1; i >= 0; i--)

@@ -1,0 +1,38 @@
+# Shift body up 2px for +Y leading spearhead; clear bottom for propulsion wake
+move 0,3,32,20 by 0,-2
+fill 0,21,32,11 .
+# Reshape top into streamlined +Y heat-ram prow (y=1..5)
+fill 0,1,32,4 .
+at 13,1
+332221
+at 11,2
+3322222111
+at 9,3
+32222233221111
+at 7,4
+322222233221111111
+# Tuck side mandibles sleekly inward & fire dual + central solar exhaust jets downward (-Y)
+at 4,19
+222111000233332000111111
+at 5,20
+2211111223333221111111
+at 6,21
+2211..23333332..1111
+at 6,22
+331...23333332...122
+at 7,23
+33....2333332....22
+at 7,24
+22.....23332.....22
+at 7,25
+22.....23332.....11
+at 7,26
+11......232......11
+at 14,27
+2332
+at 14,28
+2332
+at 15,29
+33
+at 15,30
+22

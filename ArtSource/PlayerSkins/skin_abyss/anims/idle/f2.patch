@@ -1,0 +1,12 @@
+# Bioluminescent cyan circuit pulse surges down upper tentacles (y=18..21)
+at 5,18
+222....22211222....222
+at 4,19
+222.....222..222.....222
+at 4,20
+222.....222..222.....222
+# Gold glints flash on dome apex circuit
+set 15,2 3
+set 16,2 3
+set 15,3 3
+set 16,3 3

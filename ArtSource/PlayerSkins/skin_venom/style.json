@@ -1,0 +1,17 @@
+{
+  "palette": [
+    "#0f1f19",
+    "#23523a",
+    "#4bb843",
+    "#d8ff4d"
+  ],
+  "size": [
+    32,
+    32
+  ],
+  "ppu": 32,
+  "light": "top-left",
+  "outline": "none (lineless, matching Ex01 and Ex02)",
+  "notes": "Edit freely. Agents read this before drawing so every sprite in the game matches.",
+  "shading": "flat 2-layer cel-shading (3-5 colors total, matching Ex01 and Ex02)"
+}

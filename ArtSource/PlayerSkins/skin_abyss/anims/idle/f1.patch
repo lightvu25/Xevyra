@@ -1,0 +1,8 @@
+# Billow translucent dome bell (rows 2..16) up 1px while tentacles stay anchored at y=28
+move 0,2,32,15 by 0,-1
+# Bridge vacated row 16 cleanly into tentacle shoulders (no outer 0)
+at 4,16
+222211111222222111112222
+# Expand pale-gold diamond core glow
+set 12,9 3
+set 19,9 3

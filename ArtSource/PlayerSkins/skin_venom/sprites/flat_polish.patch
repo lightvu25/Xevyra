@@ -1,0 +1,2 @@
+# Align right clamp flush with row 21 (cols 24..28)
+move 25,22,5,7 by -1,0

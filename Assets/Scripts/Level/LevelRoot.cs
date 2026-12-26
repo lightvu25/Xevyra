@@ -2,36 +2,13 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Marker and coordinator for a maze Layout Prefab.
-/// This component MUST be on the root GameObject of every Layout Prefab.
-///
-/// Responsibilities:
-///   - Own the authoritative <see cref="LevelClock"/> for deterministic timed mechanics.
-///   - Cache all gameplay elements in the layout (collectibles, hazards, exits,
-///     maze tiles, cell interactions, switchables, clock listeners, cracked blocks,
-///     spawn point) at Awake.
-///   - Forward gameplay notifications (pickup collected, exit reached,
-///     hazard hit) to listeners like the ObjectiveSystem and LevelFlowController.
-///   - Coordinate a level-wide reset without knowing about LevelLoader or LevelData.
+/// Owns a layout's LevelClock, caches gameplay elements, and forwards level-wide resets/events.
 /// </summary>
 public class LevelRoot : MonoBehaviour
 {
-    // ─────────────────────────────────────────────────────────────
-    //  Events
-    // ─────────────────────────────────────────────────────────────
-
-    /// <summary>Fired when the player collects a Collectible.</summary>
     public event Action<Collectible> OnCollectibleCollected;
-
-    /// <summary>Fired when the player reaches a LevelExit.</summary>
     public event Action<LevelExit> OnExitReached;
-
-    /// <summary>Fired when the player touches a Hazard.</summary>
     public event Action<Hazard> OnHazardTriggered;
-
-    // ─────────────────────────────────────────────────────────────
-    //  Cached References (populated at Awake)
-    // ─────────────────────────────────────────────────────────────
 
     private readonly LevelClock clock = new LevelClock();
 
@@ -52,10 +29,6 @@ public class LevelRoot : MonoBehaviour
     private int collectedCoinCount;
     private int totalCoinCount;
 
-    // ─────────────────────────────────────────────────────────────
-    //  Public Accessors
-    // ─────────────────────────────────────────────────────────────
-
     public LevelClock Clock => clock;
     public Collectible[] Collectibles => collectibles;
     public Hazard[] Hazards => hazards;
@@ -66,30 +39,13 @@ public class LevelRoot : MonoBehaviour
     public ISwitchable[] Switchables => switchables;
     public Grid LayoutGrid => layoutGrid;
 
-    /// <summary>World position where the player (re)spawns.</summary>
     public Vector3 PlayerSpawnPosition => spawnPoint != null ? spawnPoint.Position : transform.position;
-
-    /// <summary>Total collectibles placed in this layout.</summary>
     public int TotalCollectibles => collectibles != null ? collectibles.Length : 0;
-
-    /// <summary>Collectibles picked up since the last reset.</summary>
     public int CollectedCount => collectedCount;
-
-    /// <summary>Star collectibles picked up since the last reset — feeds the completion rating.</summary>
     public int CollectedStarCount => collectedStarCount;
-
-    /// <summary>Star collectibles placed in this layout. 0 = level uses the objective-based rating.</summary>
     public int TotalStarCount => totalStarCount;
-
-    /// <summary>Coin collectibles picked up since the last reset.</summary>
     public int CollectedCoinCount => collectedCoinCount;
-
-    /// <summary>Total Coin collectibles placed in this layout.</summary>
     public int TotalCoinCount => totalCoinCount;
-
-    // ─────────────────────────────────────────────────────────────
-    //  Unity Lifecycle
-    // ─────────────────────────────────────────────────────────────
 
     private void Awake()
     {
@@ -103,11 +59,13 @@ public class LevelRoot : MonoBehaviour
 
         if (spawnPoint == null)
             Debug.LogWarning($"[LevelRoot] '{name}': No PlayerSpawnPoint found — the player will not be repositioned.", this);
-        if (exits == null || exits.Length == 0)
+
+        bool isRunnerRoom = GetComponent<RunnerRoomController>() != null;
+        if (!isRunnerRoom && (exits == null || exits.Length == 0))
             Debug.LogWarning($"[LevelRoot] '{name}': No LevelExit found — ReachExit objectives can never complete.", this);
     }
 
-    /// <summary>Re-scans child collectibles, hazards, tiles, and clock listeners (used after runtime population).</summary>
+    /// <summary>Re-scans child gameplay elements after runtime population.</summary>
     public void RebuildCachedElements()
     {
         collectibles = GetComponentsInChildren<Collectible>(includeInactive: true);
@@ -137,11 +95,7 @@ public class LevelRoot : MonoBehaviour
 
     public float ClockTimeScale { get; set; } = 1f;
 
-    /// <summary>
-    /// Advances the deterministic <see cref="LevelClock"/> and notifies all active
-    /// <see cref="ILevelClockListener"/> components in the layout.
-    /// Driven exclusively by <see cref="LevelFlowController"/> while Playing.
-    /// </summary>
+    /// <summary>Advances the deterministic LevelClock and notifies active listeners.</summary>
     public void TickClock(float deltaTime)
     {
         if (deltaTime <= 0f) return;
@@ -161,10 +115,6 @@ public class LevelRoot : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Halts all active hazards and timed obstacles while keeping their Idle animations alive
-    /// when the player dies.
-    /// </summary>
     public void HaltHazardsOnPlayerDeath()
     {
         EnsureInitialized();
@@ -189,9 +139,6 @@ public class LevelRoot : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Restores halted hazards and timed obstacles when the player revives.
-    /// </summary>
     public void RestoreHazardsAfterRevive()
     {
         EnsureInitialized();
@@ -216,10 +163,6 @@ public class LevelRoot : MonoBehaviour
         }
     }
 
-    // ─────────────────────────────────────────────────────────────
-    //  Notifications (called by gameplay elements)
-    // ─────────────────────────────────────────────────────────────
-
     public void NotifyCollectibleCollected(Collectible collectible)
     {
         collectedCount++;
@@ -243,14 +186,7 @@ public class LevelRoot : MonoBehaviour
         OnHazardTriggered?.Invoke(hazard);
     }
 
-    // ─────────────────────────────────────────────────────────────
-    //  Level-Wide Reset
-    // ─────────────────────────────────────────────────────────────
-
-    /// <summary>
-    /// Resets every gameplay element in this layout to its initial state.
-    /// Called by LevelFlowController.ResetLevel().
-    /// </summary>
+    /// <summary>Resets all cached gameplay elements in this layout to their initial state.</summary>
     public void ResetAll()
     {
         EnsureInitialized();

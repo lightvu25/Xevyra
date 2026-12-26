@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 1f242806e6f934e4b9d02cd62cadb39d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1561556055493124930
+    second: Area03_Nexus_Hero_Sheet_0
+  - first:
+      213: 4528378100064288489
+    second: Area03_Nexus_Hero_Sheet_1
+  - first:
+      213: 964511334925024158
+    second: Area03_Nexus_Hero_Sheet_2
+  - first:
+      213: 3529979187453300863
+    second: Area03_Nexus_Hero_Sheet_3
+  - first:
+      213: -8503892027641350516
+    second: Area03_Nexus_Hero_Sheet_4
+  - first:
+      213: 8222571095183870244
+    second: Area03_Nexus_Hero_Sheet_5
+  - first:
+      213: 2747750295395750309
+    second: Area03_Nexus_Hero_Sheet_6
+  - first:
+      213: 343424695115342597
+    second: Area03_Nexus_Hero_Sheet_7
+  - first:
+      213: -7382350095102566497
+    second: Area03_Nexus_Hero_Sheet_8
+  - first:
+      213: -615018076195047164
+    second: Area03_Nexus_Hero_Sheet_9
+  - first:
+      213: 8363570009395951091
+    second: Area03_Nexus_Hero_Sheet_10
+  - first:
+      213: 5220788357850046494
+    second: Area03_Nexus_Hero_Sheet_11
+  - first:
+      213: -6755915810071210889
+    second: Area03_Nexus_Hero_Sheet_12
+  - first:
+      213: -4026456852006734190
+    second: Area03_Nexus_Hero_Sheet_13
+  - first:
+      213: -2876149228619127452
+    second: Area03_Nexus_Hero_Sheet_14
+  - first:
+      213: -2920858457297664329
+    second: Area03_Nexus_Hero_Sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 634
+        width: 173
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebcd87f7a0d345ae0800000000000000
+      internalID: -1561556055493124930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 624
+        width: 114
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ee7dfeb3e708de30800000000000000
+      internalID: 4528378100064288489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 634
+        width: 173
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b3b0ce2f1a26d00800000000000000
+      internalID: 964511334925024158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 624
+        width: 114
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f701dac4e510df030800000000000000
+      internalID: 3529979187453300863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 634
+        width: 173
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c863924a14b1cf980800000000000000
+      internalID: -8503892027641350516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 624
+        width: 114
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42944d498d07c1270800000000000000
+      internalID: 8222571095183870244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 634
+        width: 173
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1d980e558f12620800000000000000
+      internalID: 2747750295395750309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 624
+        width: 114
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503627fc0f614c400800000000000000
+      internalID: 343424695115342597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 154
+        width: 173
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9f17dda3bf9c8990800000000000000
+      internalID: -7382350095102566497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 144
+        width: 114
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40933f571540777f0800000000000000
+      internalID: -615018076195047164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 154
+        width: 173
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5f7288c9e511470800000000000000
+      internalID: 8363570009395951091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 144
+        width: 114
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10a52db957f37840800000000000000
+      internalID: 5220788357850046494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 154
+        width: 173
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77492487d5a2e32a0800000000000000
+      internalID: -6755915810071210889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 144
+        width: 114
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29673b083d62f18c0800000000000000
+      internalID: -4026456852006734190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 154
+        width: 173
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 465a42bd38dd518d0800000000000000
+      internalID: -2876149228619127452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_Hero_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 144
+        width: 114
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6c39d55b60777d0800000000000000
+      internalID: -2920858457297664329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Area03_Nexus_Hero_Sheet_0: -1561556055493124930
+      Area03_Nexus_Hero_Sheet_1: 4528378100064288489
+      Area03_Nexus_Hero_Sheet_10: 8363570009395951091
+      Area03_Nexus_Hero_Sheet_11: 5220788357850046494
+      Area03_Nexus_Hero_Sheet_12: -6755915810071210889
+      Area03_Nexus_Hero_Sheet_13: -4026456852006734190
+      Area03_Nexus_Hero_Sheet_14: -2876149228619127452
+      Area03_Nexus_Hero_Sheet_15: -2920858457297664329
+      Area03_Nexus_Hero_Sheet_2: 964511334925024158
+      Area03_Nexus_Hero_Sheet_3: 3529979187453300863
+      Area03_Nexus_Hero_Sheet_4: -8503892027641350516
+      Area03_Nexus_Hero_Sheet_5: 8222571095183870244
+      Area03_Nexus_Hero_Sheet_6: 2747750295395750309
+      Area03_Nexus_Hero_Sheet_7: 343424695115342597
+      Area03_Nexus_Hero_Sheet_8: -7382350095102566497
+      Area03_Nexus_Hero_Sheet_9: -615018076195047164
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

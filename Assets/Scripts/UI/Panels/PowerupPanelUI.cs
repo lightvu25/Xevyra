@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -46,9 +47,11 @@ public class PowerupPanelUI : MonoBehaviour, IUIPanel
     [Header("Skin Tab")]
     [SerializeField] private CosmeticDatabase cosmeticDatabase;
     [SerializeField] private Sprite defaultSkinIcon;
+    [SerializeField] private string defaultSkinName = "Subject G-0";
     [SerializeField] private Transform skinContainer;
     [SerializeField] private GameObject skinItemPrefab;
     [SerializeField] private Image selectedSkinPreviewImage;
+    [SerializeField] private TMP_Text selectedSkinNameText;
 
     [Header("Optional Animation")]
     [SerializeField] private UIPanelAnimator panelAnimator;
@@ -242,6 +245,7 @@ public class PowerupPanelUI : MonoBehaviour, IUIPanel
     private void AnimateTabButton(Button btn, bool selected, bool instant)
     {
         if (btn == null) return;
+        UIButtonStateVisual.TrySetSelected(btn, selected);
         Transform tr = btn.transform;
         tr.DOKill();
         Vector3 target = selected ? Vector3.one * selectedTabScale : Vector3.one;
@@ -478,19 +482,39 @@ public class PowerupPanelUI : MonoBehaviour, IUIPanel
 
     private void RefreshSelectedSkinPreview()
     {
-        if (selectedSkinPreviewImage == null)
+        if (selectedSkinPreviewImage == null && selectedSkinNameText == null)
             return;
 
         CosmeticDatabase db = ResolveCosmeticDatabase();
-        CosmeticDefinition equippedDef = CosmeticService.GetEquippedPlayerSkinDefinition();
-        Sprite icon = equippedDef != null && equippedDef.Icon != null
-            ? equippedDef.Icon
-            : ResolveDefaultSkinIcon(db);
-        Color tint = equippedDef != null ? equippedDef.PlayerTint : Color.white;
+        string equippedId = CosmeticService.GetEquippedPlayerSkinId();
+        CosmeticDefinition equippedDef = !string.IsNullOrEmpty(equippedId)
+            ? (db != null ? db.GetById(equippedId) : null) ?? CosmeticService.ResolveDefinition(equippedId)
+            : null;
 
-        selectedSkinPreviewImage.SetSpriteNative(icon);
-        selectedSkinPreviewImage.color = tint;
-        selectedSkinPreviewImage.enabled = icon != null;
+        if (selectedSkinPreviewImage != null)
+        {
+            Sprite icon = equippedDef != null && equippedDef.Icon != null
+                ? equippedDef.Icon
+                : ResolveDefaultSkinIcon(db);
+            Color tint = equippedDef != null ? equippedDef.PlayerTint : Color.white;
+
+            selectedSkinPreviewImage.SetSpriteNative(icon);
+            selectedSkinPreviewImage.color = tint;
+            selectedSkinPreviewImage.enabled = icon != null;
+        }
+
+        if (selectedSkinNameText != null)
+        {
+            selectedSkinNameText.text = ResolveSkinDisplayName(equippedDef);
+        }
+    }
+
+    private string ResolveSkinDisplayName(CosmeticDefinition skinDef)
+    {
+        if (skinDef != null && !string.IsNullOrWhiteSpace(skinDef.DisplayName))
+            return skinDef.DisplayName;
+
+        return !string.IsNullOrWhiteSpace(defaultSkinName) ? defaultSkinName : "Subject G-0";
     }
 
     private void OnSkinSelected(string cosmeticId)

@@ -1,6 +1,7 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class ResultPanelUI : MonoBehaviour, IUIPanel
@@ -24,6 +25,10 @@ public class ResultPanelUI : MonoBehaviour, IUIPanel
     [Header("Completion Panel")]
     [SerializeField] private GameObject completionPanel;
     [SerializeField] private TMP_Text completionTitleText;
+    [Tooltip("Optional Runner best record text on the Completion panel (hidden outside Runner mode).")]
+    [SerializeField] private TMP_Text completionBestText;
+    [Tooltip("Optional 'NEW BEST!' badge GameObject on the Completion panel (shown only on a new Runner record).")]
+    [SerializeField] private GameObject completionNewBestObject;
     [SerializeField] private TMP_Text coinsEarnedText;
     [SerializeField] private Button nextLevelButton;
     [SerializeField] private Button completionRestartButton;
@@ -42,7 +47,17 @@ public class ResultPanelUI : MonoBehaviour, IUIPanel
     [Header("Failure Panel")]
     [SerializeField] private GameObject failurePanel;
     [SerializeField] private TMP_Text failTitleText;
-    [SerializeField] private TMP_Text failureReasonText;
+    [FormerlySerializedAs("failureReasonText")]
+    [Tooltip("Runner rooms-cleared summary text on the Failure panel (e.g. 'CLEARED: 4'). Hidden in Campaign/Event failure.")]
+    [SerializeField] private TMP_Text failRoomsText;
+    [Tooltip("Optional Runner best record text on the Failure panel (e.g. 'BEST: 4' or 'NEW BEST: 4'). Hidden in Campaign/Event failure.")]
+    [SerializeField] private TMP_Text failBestText;
+    [Tooltip("Optional 'NEW BEST!' badge GameObject on the Failure panel (shown only on a new Runner record).")]
+    [SerializeField] private GameObject failNewBestObject;
+    [Tooltip("Optional container wrapping the Failure panel Coin icon + Fail Coins Text (hidden in Campaign/Event failure).")]
+    [SerializeField] private GameObject failRewardRoot;
+    [Tooltip("Separate Coin count text on the Failure panel (e.g. '+318', or animated via CurrencyUI if attached).")]
+    [SerializeField] private TMP_Text failCoinsText;
     [SerializeField] private Button retryButton;
     [SerializeField] private Button failureMapButton;
 
@@ -224,11 +239,9 @@ public class ResultPanelUI : MonoBehaviour, IUIPanel
         {
             SetStarVisibility(false);
             if (completionTitleText != null)
-            {
-                completionTitleText.text = runnerSummary.IsNewBest
-                    ? $"CLEARED {runnerSummary.ClearedRooms} ROOMS \u2022 NEW BEST!"
-                    : $"CLEARED {runnerSummary.ClearedRooms} ROOMS";
-            }
+                completionTitleText.text = $"{runnerSummary.ClearedRooms} ROOMS";
+
+            ApplyRunnerBestDisplay(completionBestText, completionNewBestObject, runnerSummary);
 
             lastDisplayedCoins = runnerSummary.TotalCoinsGranted;
             CurrencyUI.Animate(coinsEarnedText, 0, lastDisplayedCoins);
@@ -239,6 +252,7 @@ public class ResultPanelUI : MonoBehaviour, IUIPanel
             return;
         }
 
+        HideRunnerBestDisplay(completionBestText, completionNewBestObject);
         SetStarVisibility(true);
         var level = flowController != null ? flowController.CurrentLevelData : null;
         int earnedStars = Mathf.Clamp(flowController != null ? flowController.LastCompletedStars : 0, 0, 3);
@@ -437,17 +451,17 @@ public class ResultPanelUI : MonoBehaviour, IUIPanel
         if (TryGetActiveRunnerSummary(out RunnerRunSummary runnerSummary))
         {
             if (failTitleText != null)
-            {
-                failTitleText.text = runnerSummary.IsNewBest
-                    ? $"NEW BEST: {runnerSummary.ClearedRooms} ROOMS!"
-                    : $"ROOMS CLEARED: {runnerSummary.ClearedRooms}";
-            }
+                failTitleText.text = $"ROOM {runnerSummary.ClearedRooms + 1}";
 
-            if (failureReasonText != null)
-            {
-                failureReasonText.text =
-                    $"REACHED ROOM {runnerSummary.ClearedRooms + 1}  \u2022  +{runnerSummary.TotalCoinsGranted} COINS";
-            }
+            SetOptionalObjectActive(failRoomsText, true);
+            if (failRoomsText != null)
+                failRoomsText.text = $"CLEARED: {runnerSummary.ClearedRooms}";
+
+            ApplyRunnerBestDisplay(failBestText, failNewBestObject, runnerSummary);
+
+            SetOptionalObjectActive(failRewardRoot, true);
+            SetOptionalObjectActive(failCoinsText, true);
+            ApplyCoinDisplay(failCoinsText, runnerSummary.TotalCoinsGranted);
             return;
         }
 
@@ -458,8 +472,67 @@ public class ResultPanelUI : MonoBehaviour, IUIPanel
         if (failTitleText != null)
             failTitleText.text = $"STAGE {failedStage}";
 
-        if (failureReasonText != null)
-            failureReasonText.text = string.IsNullOrEmpty(reason) ? "LEVEL FAILED" : reason;
+        SetOptionalObjectActive(failRoomsText, false);
+        HideRunnerBestDisplay(failBestText, failNewBestObject);
+        SetOptionalObjectActive(failRewardRoot, false);
+        SetOptionalObjectActive(failCoinsText, false);
+    }
+
+    private void ApplyRunnerBestDisplay(TMP_Text bestText, GameObject newBestObject, in RunnerRunSummary summary)
+    {
+        SetOptionalObjectActive(bestText, true);
+        if (bestText != null)
+        {
+            bestText.text = summary.IsNewBest
+                ? $"NEW BEST: {summary.BestRoomsRecord}"
+                : $"BEST: {summary.BestRoomsRecord}";
+        }
+
+        SetOptionalObjectActive(newBestObject, summary.IsNewBest);
+    }
+
+    private void HideRunnerBestDisplay(TMP_Text bestText, GameObject newBestObject)
+    {
+        SetOptionalObjectActive(bestText, false);
+        SetOptionalObjectActive(newBestObject, false);
+    }
+
+    private static void ApplyCoinDisplay(TMP_Text targetText, int coins)
+    {
+        if (targetText == null)
+            return;
+
+        int safeCoins = Mathf.Max(0, coins);
+        if (targetText.TryGetComponent(out CurrencyUI _))
+            CurrencyUI.Animate(targetText, 0, safeCoins);
+        else
+            targetText.text = $"+{safeCoins}";
+    }
+
+    private void SetOptionalObjectActive(Component target, bool active)
+    {
+        if (target != null)
+            SetOptionalObjectActive(target.gameObject, active);
+    }
+
+    private void SetOptionalObjectActive(GameObject target, bool active)
+    {
+        if (target == null)
+            return;
+
+        if (gameObject.scene.IsValid() && !target.scene.IsValid())
+            return;
+
+        if (target == gameObject
+            || target == completionPanel
+            || target == failurePanel
+            || transform.IsChildOf(target.transform))
+        {
+            return;
+        }
+
+        if (target.activeSelf != active)
+            target.SetActive(active);
     }
 
     private void SetStarVisibility(bool visible)

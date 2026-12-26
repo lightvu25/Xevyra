@@ -1,0 +1,45 @@
+{
+  "name": "idle",
+  "master": "../../sprites/master.pgrid",
+  "style": "limited",
+  "loop": true,
+  "anchor": "bottom",
+  "ground_policy": "fixed_floor",
+  "root_motion": false,
+  "ppu": 32,
+  "pivot": "center",
+  "checks": {},
+  "frames": [
+    {
+      "id": "f0",
+      "kind": "key",
+      "base": "master",
+      "duration_ms": 180,
+      "note": "Neutral predator stance on 3 bone talons."
+    },
+    {
+      "id": "f1",
+      "kind": "key",
+      "base": "f0",
+      "patch": "f1.patch",
+      "duration_ms": 140,
+      "note": "Inhale: cranial bone hood rises 1px, crimson V-visor flares."
+    },
+    {
+      "id": "f2",
+      "kind": "key",
+      "base": "f1",
+      "patch": "f2.patch",
+      "duration_ms": 160,
+      "note": "Peak: arterial crimson energy surges down chest muscle ribs."
+    },
+    {
+      "id": "f3",
+      "kind": "key",
+      "base": "f0",
+      "patch": "f3.patch",
+      "duration_ms": 140,
+      "note": "Exhale: bone hood settles while crimson veins linger on lower ribs."
+    }
+  ]
+}

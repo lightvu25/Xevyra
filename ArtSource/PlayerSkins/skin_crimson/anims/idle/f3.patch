@@ -1,0 +1,10 @@
+# Settle back to neutral hood height (from f0) with crimson pulse lagging in lower chest
+at 12,19
+22222222
+at 12,20
+22111122
+set 12,21 2
+set 19,21 2
+# Subtle visor narrow on exhale
+set 11,11 0
+set 22,11 0

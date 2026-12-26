@@ -1,0 +1,665 @@
+fileFormatVersion: 2
+guid: 980d0eeb86cb3eb4aa2a192b57be1c6e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1440867158954665819
+    second: Runner_Rays_Mid_Sheet_0
+  - first:
+      213: -4074323761638900912
+    second: Runner_Rays_Mid_Sheet_1
+  - first:
+      213: 1542782433507385301
+    second: Runner_Rays_Mid_Sheet_2
+  - first:
+      213: -4095743355022517472
+    second: Runner_Rays_Mid_Sheet_3
+  - first:
+      213: 8957805655117226857
+    second: Runner_Rays_Mid_Sheet_4
+  - first:
+      213: 2174763247701107943
+    second: Runner_Rays_Mid_Sheet_5
+  - first:
+      213: -3796373266581002326
+    second: Runner_Rays_Mid_Sheet_6
+  - first:
+      213: 8220695449483773127
+    second: Runner_Rays_Mid_Sheet_7
+  - first:
+      213: -443051461412929478
+    second: Runner_Rays_Mid_Sheet_8
+  - first:
+      213: 1976696699679149599
+    second: Runner_Rays_Mid_Sheet_9
+  - first:
+      213: 6831677082529156487
+    second: Runner_Rays_Mid_Sheet_10
+  - first:
+      213: 1233754754181778039
+    second: Runner_Rays_Mid_Sheet_11
+  - first:
+      213: 7195365794424771467
+    second: Runner_Rays_Mid_Sheet_12
+  - first:
+      213: 4666309120334758927
+    second: Runner_Rays_Mid_Sheet_13
+  - first:
+      213: 3967961924763192814
+    second: Runner_Rays_Mid_Sheet_14
+  - first:
+      213: 5121898115701014996
+    second: Runner_Rays_Mid_Sheet_15
+  - first:
+      213: -3937608744976092196
+    second: Runner_Rays_Mid_Sheet_16
+  - first:
+      213: -4986896770152634594
+    second: Runner_Rays_Mid_Sheet_17
+  - first:
+      213: 2680437305788363711
+    second: Runner_Rays_Mid_Sheet_18
+  - first:
+      213: -6817717649062667624
+    second: Runner_Rays_Mid_Sheet_19
+  - first:
+      213: 3294926910045647746
+    second: Runner_Rays_Mid_Sheet_20
+  - first:
+      213: 2119397990683346288
+    second: Runner_Rays_Mid_Sheet_21
+  - first:
+      213: -815905331333211130
+    second: Runner_Rays_Mid_Sheet_22
+  - first:
+      213: -3913736306936273895
+    second: Runner_Rays_Mid_Sheet_23
+  - first:
+      213: 3407956786259734608
+    second: Runner_Rays_Mid_Sheet_24
+  - first:
+      213: 9133481115307515057
+    second: Runner_Rays_Mid_Sheet_25
+  - first:
+      213: -5089925021922856019
+    second: Runner_Rays_Mid_Sheet_26
+  - first:
+      213: 1423580084878043534
+    second: Runner_Rays_Mid_Sheet_27
+  - first:
+      213: -4930006782778502292
+    second: Runner_Rays_Mid_Sheet_28
+  - first:
+      213: -7370084242486174681
+    second: Runner_Rays_Mid_Sheet_29
+  - first:
+      213: -1598498019019747732
+    second: Runner_Rays_Mid_Sheet_30
+  - first:
+      213: -8876061587462632559
+    second: Runner_Rays_Mid_Sheet_31
+  - first:
+      213: -727251933551739432
+    second: Runner_Rays_Mid_Sheet_32
+  - first:
+      213: 352491492547172961
+    second: Runner_Rays_Mid_Sheet_33
+  - first:
+      213: -7317362603049954547
+    second: Runner_Rays_Mid_Sheet_34
+  - first:
+      213: 6201468548246603324
+    second: Runner_Rays_Mid_Sheet_35
+  - first:
+      213: 7031539858536987046
+    second: Runner_Rays_Mid_Sheet_36
+  - first:
+      213: -3947322524964835784
+    second: Runner_Rays_Mid_Sheet_37
+  - first:
+      213: -6737713577612008940
+    second: Runner_Rays_Mid_Sheet_38
+  - first:
+      213: -3774027364615579689
+    second: Runner_Rays_Mid_Sheet_39
+  - first:
+      213: -7972758169935874479
+    second: Runner_Rays_Mid_Sheet_40
+  - first:
+      213: -8377148640212814642
+    second: Runner_Rays_Mid_Sheet_41
+  - first:
+      213: -7994526373410800723
+    second: Runner_Rays_Mid_Sheet_42
+  - first:
+      213: 5805509395284575836
+    second: Runner_Rays_Mid_Sheet_43
+  - first:
+      213: -1274876479856390730
+    second: Runner_Rays_Mid_Sheet_44
+  - first:
+      213: 8896346448801986199
+    second: Runner_Rays_Mid_Sheet_45
+  - first:
+      213: -6679684188486918923
+    second: Runner_Rays_Mid_Sheet_46
+  - first:
+      213: 5330848765072901508
+    second: Runner_Rays_Mid_Sheet_47
+  - first:
+      213: -7643862493459892674
+    second: Runner_Rays_Mid_Sheet_48
+  - first:
+      213: 5193863293854228426
+    second: Runner_Rays_Mid_Sheet_49
+  - first:
+      213: -6847635068423384691
+    second: Runner_Rays_Mid_Sheet_50
+  - first:
+      213: -6812959612772565764
+    second: Runner_Rays_Mid_Sheet_51
+  - first:
+      213: 5858155123645667491
+    second: Runner_Rays_Mid_Sheet_52
+  - first:
+      213: 6806555912595259587
+    second: Runner_Rays_Mid_Sheet_53
+  - first:
+      213: -2366926480901547547
+    second: Runner_Rays_Mid_Sheet_54
+  - first:
+      213: 940408538241390662
+    second: Runner_Rays_Mid_Sheet_55
+  - first:
+      213: -5526291577679668435
+    second: Runner_Rays_Mid_Sheet_56
+  - first:
+      213: -683574950995872068
+    second: Runner_Rays_Mid_Sheet_57
+  - first:
+      213: 6611503413342661090
+    second: Runner_Rays_Mid_Sheet_58
+  - first:
+      213: -5511731325696661449
+    second: Runner_Rays_Mid_Sheet_59
+  - first:
+      213: -5690337081547917575
+    second: Runner_Rays_Mid_Sheet_60
+  - first:
+      213: 3326422090422881244
+    second: Runner_Rays_Mid_Sheet_61
+  - first:
+      213: -2936161320265602503
+    second: Runner_Rays_Mid_Sheet_62
+  - first:
+      213: 9104045558004688052
+    second: Runner_Rays_Mid_Sheet_63
+  - first:
+      213: 3776969516222832871
+    second: Runner_Rays_Mid_Sheet_64
+  - first:
+      213: -3103301056378516567
+    second: Runner_Rays_Mid_Sheet_65
+  - first:
+      213: 5207420415847534189
+    second: Runner_Rays_Mid_Sheet_66
+  - first:
+      213: 5619081237849363189
+    second: Runner_Rays_Mid_Sheet_67
+  - first:
+      213: -8735069570602459528
+    second: Runner_Rays_Mid_Sheet_68
+  - first:
+      213: 2779251736166437193
+    second: Runner_Rays_Mid_Sheet_69
+  - first:
+      213: -533692418487482881
+    second: Runner_Rays_Mid_Sheet_70
+  - first:
+      213: -5565894786772575531
+    second: Runner_Rays_Mid_Sheet_71
+  - first:
+      213: 5258237089202232802
+    second: Runner_Rays_Mid_Sheet_72
+  - first:
+      213: -2348293872116014285
+    second: Runner_Rays_Mid_Sheet_73
+  - first:
+      213: 3752732764610907769
+    second: Runner_Rays_Mid_Sheet_74
+  - first:
+      213: -7382743274616184302
+    second: Runner_Rays_Mid_Sheet_75
+  - first:
+      213: -7064964900384773654
+    second: Runner_Rays_Mid_Sheet_76
+  - first:
+      213: 3131494798024324154
+    second: Runner_Rays_Mid_Sheet_77
+  - first:
+      213: 8478223718346643055
+    second: Runner_Rays_Mid_Sheet_78
+  - first:
+      213: 4659179396103881397
+    second: Runner_Rays_Mid_Sheet_79
+  - first:
+      213: 7702449661765866223
+    second: Runner_Rays_Mid_Sheet_80
+  - first:
+      213: -7979598963854810095
+    second: Runner_Rays_Mid_Sheet_81
+  - first:
+      213: -5207420505256744960
+    second: Runner_Rays_Mid_Sheet_82
+  - first:
+      213: 6071852353379202288
+    second: Runner_Rays_Mid_Sheet_83
+  - first:
+      213: 5825822405474271385
+    second: Runner_Rays_Mid_Sheet_84
+  - first:
+      213: 3837177684815395753
+    second: Runner_Rays_Mid_Sheet_85
+  - first:
+      213: -1822820585470979746
+    second: Runner_Rays_Mid_Sheet_86
+  - first:
+      213: -2226352741283248429
+    second: Runner_Rays_Mid_Sheet_87
+  - first:
+      213: -3807156227403628445
+    second: Runner_Rays_Mid_Sheet_88
+  - first:
+      213: -4983849740733831398
+    second: Runner_Rays_Mid_Sheet_89
+  - first:
+      213: 8053429141196495793
+    second: Runner_Rays_Mid_Sheet_90
+  - first:
+      213: -2634673320848684283
+    second: Runner_Rays_Mid_Sheet_91
+  - first:
+      213: -2353117026457953347
+    second: Runner_Rays_Mid_Sheet_92
+  - first:
+      213: -2120829747066632661
+    second: Runner_Rays_Mid_Sheet_93
+  - first:
+      213: -7870101128595023802
+    second: Runner_Rays_Mid_Sheet_94
+  - first:
+      213: -5657074550385978022
+    second: Runner_Rays_Mid_Sheet_95
+  - first:
+      213: 2232709618504425746
+    second: Runner_Rays_Mid_Sheet_96
+  - first:
+      213: -2427822106079476197
+    second: Runner_Rays_Mid_Sheet_97
+  - first:
+      213: 6579038141718522686
+    second: Runner_Rays_Mid_Sheet_98
+  - first:
+      213: -3716609539367434806
+    second: Runner_Rays_Mid_Sheet_99
+  - first:
+      213: -7485988076720055850
+    second: Runner_Rays_Mid_Sheet_100
+  - first:
+      213: -3983173819820081562
+    second: Runner_Rays_Mid_Sheet_101
+  - first:
+      213: 3323667830039466470
+    second: Runner_Rays_Mid_Sheet_102
+  - first:
+      213: -8759908412332460128
+    second: Runner_Rays_Mid_Sheet_103
+  - first:
+      213: 992366616135185250
+    second: Runner_Rays_Mid_Sheet_104
+  - first:
+      213: 8147184992805482093
+    second: Runner_Rays_Mid_Sheet_105
+  - first:
+      213: 7457479363827642876
+    second: Runner_Rays_Mid_Sheet_106
+  - first:
+      213: 6799864587829723037
+    second: Runner_Rays_Mid_Sheet_107
+  - first:
+      213: 4303581192458911181
+    second: Runner_Rays_Mid_Sheet_108
+  - first:
+      213: 8029617191057589613
+    second: Runner_Rays_Mid_Sheet_109
+  - first:
+      213: 2543051180748279764
+    second: Runner_Rays_Mid_Sheet_110
+  - first:
+      213: 8724164702818707421
+    second: Runner_Rays_Mid_Sheet_111
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 270
+        height: 480
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b57e40a0c0dfef310800000000000000
+      internalID: 1440867158954665819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 480
+        width: 270
+        height: 480
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05b749f10281577c0800000000000000
+      internalID: -4074323761638900912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 480
+        width: 270
+        height: 480
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5df9be20370196510800000000000000
+      internalID: 1542782433507385301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 480
+        width: 270
+        height: 480
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02b57b86e1ff827c0800000000000000
+      internalID: -4095743355022517472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 270
+        height: 480
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9636f3868c4805c70800000000000000
+      internalID: 8957805655117226857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 0
+        width: 270
+        height: 480
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4acc1c6af4e2e10800000000000000
+      internalID: 2174763247701107943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 0
+        width: 270
+        height: 480
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa766aac0a2905bc0800000000000000
+      internalID: -3796373266581002326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Runner_Rays_Mid_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 0
+        width: 270
+        height: 480
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c48629c4f6c51270800000000000000
+      internalID: 8220695449483773127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 51e392e87b8f1f946b37cc5b84f56f92
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":2.0},"gridSpriteSize":{"x":270.0,"y":480.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Runner_Rays_Mid_Sheet_0: 1440867158954665819
+      Runner_Rays_Mid_Sheet_1: -4074323761638900912
+      Runner_Rays_Mid_Sheet_2: 1542782433507385301
+      Runner_Rays_Mid_Sheet_3: -4095743355022517472
+      Runner_Rays_Mid_Sheet_4: 8957805655117226857
+      Runner_Rays_Mid_Sheet_5: 2174763247701107943
+      Runner_Rays_Mid_Sheet_6: -3796373266581002326
+      Runner_Rays_Mid_Sheet_7: 8220695449483773127
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

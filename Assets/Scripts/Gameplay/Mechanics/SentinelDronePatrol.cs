@@ -8,13 +8,7 @@ public enum DronePatrolMode
 }
 
 /// <summary>
-/// Sentinel Drone Patrol: deterministic grid-aligned security unit driven by <see cref="LevelClock"/>.
-///
-/// Rules:
-///   - Position is a pure function of local patrol time (pauses cleanly under EMP Pulse / Freeze,
-///     and resets to t = 0 on level restart).
-///   - Supports either grid cell offsets from start cell OR explicit Transform waypoints.
-///   - Validates route segments against the Wall layer and draws route gizmos in Scene View.
+/// Deterministic grid-aligned patrol unit driven by <see cref="LevelClock"/>.
 /// </summary>
 [RequireComponent(typeof(Hazard))]
 public class SentinelDronePatrol : MonoBehaviour, ILevelClockListener
@@ -60,12 +54,23 @@ public class SentinelDronePatrol : MonoBehaviour, ILevelClockListener
         }
 
         CaptureOriginAndBuildWaypoints();
+    }
 
+    private void Start()
+    {
+        // Validate after room alignment/stitching completes so translated rooms don't hit Room 1 walls at (0,0).
+        ValidatePatrolRoute(logWarning: true);
+    }
+
+    public bool ValidatePatrolRoute(bool logWarning = true)
+    {
         int wallMask = LayerMask.GetMask("Wall");
-        if (wallMask != 0 && HasBlockedSegment(resolvedWaypoints, patrolMode, wallMask, out int seg))
-        {
+        if (wallMask == 0 || !HasBlockedSegment(resolvedWaypoints, patrolMode, wallMask, out int seg))
+            return true;
+
+        if (logWarning)
             Debug.LogWarning($"[SentinelDronePatrol] '{name}': Patrol segment #{seg} intersects a Wall collider.", this);
-        }
+        return false;
     }
 
     private void CaptureOriginAndBuildWaypoints()
@@ -104,10 +109,29 @@ public class SentinelDronePatrol : MonoBehaviour, ILevelClockListener
             output.Add(origin);
     }
 
-    /// <summary>
-    /// Reconfigures patrol origin and relative cell waypoints when spawned/reused by <see cref="RuntimeLevelPopulator"/>.
-    /// </summary>
-    public void ConfigureRuntimeRoute(Vector2 worldOrigin, Vector2Int[] cellOffsets, DronePatrolMode mode = DronePatrolMode.PingPong)
+    /// <summary>Rebinds patrol origin to the current transform (e.g. after stitched room translation).</summary>
+    public void RebindOriginToCurrentTransform()
+    {
+        if (hazard == null) hazard = GetComponent<Hazard>();
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
+
+        initialWorldOrigin = transform.position;
+        originCaptured = true;
+        localPatrolTime = 0f;
+
+        if (rb != null)
+            rb.position = initialWorldOrigin;
+
+        BuildWaypoints(initialWorldOrigin, resolvedWaypoints);
+    }
+
+    /// <summary>Reconfigures patrol origin and relative offsets for runtime-spawned drones.</summary>
+    public void ConfigureRuntimeRoute(
+        Vector2 worldOrigin,
+        Vector2Int[] cellOffsets,
+        DronePatrolMode mode = DronePatrolMode.PingPong,
+        float? cellsPerSecondOverride = null,
+        float? startDelayOverride = null)
     {
         if (hazard == null) hazard = GetComponent<Hazard>();
         if (rb == null) rb = GetComponent<Rigidbody2D>();
@@ -117,6 +141,11 @@ public class SentinelDronePatrol : MonoBehaviour, ILevelClockListener
         waypointCellOffsets = (cellOffsets != null && cellOffsets.Length > 0)
             ? cellOffsets
             : new[] { Vector2Int.zero };
+
+        if (cellsPerSecondOverride.HasValue && cellsPerSecondOverride.Value > 0f)
+            cellsPerSecond = cellsPerSecondOverride.Value;
+        if (startDelayOverride.HasValue && startDelayOverride.Value >= 0f)
+            startDelay = startDelayOverride.Value;
 
         initialWorldOrigin = worldOrigin;
         originCaptured = true;
@@ -129,10 +158,6 @@ public class SentinelDronePatrol : MonoBehaviour, ILevelClockListener
         BuildWaypoints(initialWorldOrigin, resolvedWaypoints);
     }
 
-    /// <summary>
-    /// Pure deterministic evaluator mapping <paramref name="patrolTime"/> to an exact world-space position
-    /// along <paramref name="waypoints"/>.
-    /// </summary>
     public static Vector2 EvaluatePatrolPosition(
         IReadOnlyList<Vector2> waypoints,
         DronePatrolMode mode,

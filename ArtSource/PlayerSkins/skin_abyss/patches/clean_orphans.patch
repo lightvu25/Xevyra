@@ -1,0 +1,5 @@
+# Connect 4 stray rim pixels along row 16 of jelly-drone bell
+set 7,16 2
+set 12,16 2
+set 20,16 2
+set 24,16 2

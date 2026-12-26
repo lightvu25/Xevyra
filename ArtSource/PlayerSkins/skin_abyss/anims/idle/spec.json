@@ -1,0 +1,45 @@
+{
+  "name": "idle",
+  "master": "../../sprites/master.pgrid",
+  "style": "limited",
+  "loop": true,
+  "anchor": "bottom",
+  "ground_policy": "fixed_floor",
+  "root_motion": false,
+  "ppu": 32,
+  "pivot": "center",
+  "checks": {},
+  "frames": [
+    {
+      "id": "f0",
+      "kind": "key",
+      "base": "master",
+      "duration_ms": 180,
+      "note": "Neutral bioluminescent jellyfish bell on 4 anchored tentacles."
+    },
+    {
+      "id": "f1",
+      "kind": "key",
+      "base": "f0",
+      "patch": "f1.patch",
+      "duration_ms": 140,
+      "note": "Billow: translucent dome lifts 1px up & gold diamond eye brightens."
+    },
+    {
+      "id": "f2",
+      "kind": "key",
+      "base": "f1",
+      "patch": "f2.patch",
+      "duration_ms": 160,
+      "note": "Pulse: bioluminescent cyan wave surges down upper tentacle stems."
+    },
+    {
+      "id": "f3",
+      "kind": "key",
+      "base": "f0",
+      "patch": "f3.patch",
+      "duration_ms": 140,
+      "note": "Contract: bell settles while cyan glow cascades to lower tentacles."
+    }
+  ]
+}

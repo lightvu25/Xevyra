@@ -1,0 +1,3 @@
+# Merge 2 orphan rim pixels into flat cyan bell rim
+set 11,14 2
+set 20,14 2

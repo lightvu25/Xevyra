@@ -1,0 +1,183 @@
+{
+  "schema": "pixelsmith-visual-plan/1",
+  "intent": {
+    "subject": "Area02_Reactor_FX_Front",
+    "role": "world_area_reactor_fx_front",
+    "viewing_scale": "1x",
+    "canvas": [
+      270,
+      480
+    ],
+    "perspective": "one_point_interior_chamber_lineless_world_map",
+    "focal_hierarchy": [
+      "reactor_fx_front"
+    ],
+    "hard_constraints": [
+      "Locked 7-color GDD_DES palette: #111b2b, #253449, #3c536b, #71869a, #a9b8c5, #c77b3e, #ffad52",
+      "Strictly lineless: zero dark outer wrapping outline",
+      "Zero anti-aliasing and strictly binary alpha (0 or 255)",
+      "Dual-scale safe chamfered viewport x=12..257 y=40..438, calm label band y=336..407"
+    ],
+    "acceptance_criteria": [
+      "Crisp 1x1 pixel craft matching or exceeding World.png weathered steel density",
+      "Zero unintended edge clipping, parallax holes, or dark outline halos",
+      "Clean multi-layer separation for Unity horizontal parallax and Normal UI.Image blending"
+    ]
+  },
+  "planes": {
+    "mode": "layered",
+    "depth_order": [
+      "reactor_fx_front"
+    ],
+    "depth_density": {
+      "reactor_fx_front": "Twin synchronized superheated plasma/steam exhaust plumes, ascending foreground embers & pressure-relief vent sparks (0 silver in LOCK_BOX, 0 in LABEL_BAND)"
+    },
+    "layer_roles": {
+      "reactor_fx_front": "props"
+    }
+  },
+  "anatomy": {
+    "mode": "none",
+    "reason": "Sci-fi interior laboratory chamber, station corridor bulkhead, machinery, or calibration VFX"
+  },
+  "shape": {
+    "silhouette_goal": "Twin synchronized superheated plasma/steam exhaust plumes, ascending foreground embers & pressure-relief vent sparks (0 silver in LOCK_BOX, 0 in LABEL_BAND)",
+    "proportion_notes": "Native 270x480 dual-scale safe for 810x1440 (3x) and 843.75x1500 (3.125x) WorldPrefab",
+    "negative_space_cues": "Quiet lower catwalk floor deck y=336..407 x=56..214; full-bleed wrap-X Station BG",
+    "key_readability_features": [
+      "Strictly lineless value-plane separation",
+      "Harmonizes with live MainMenuScreen #212938 backdrop and World.png 7-color palette"
+    ]
+  },
+  "form": {
+    "mode": "volumetric_2d",
+    "primary_masses": [
+      "reactor_fx_front"
+    ],
+    "plane_breaks": [
+      "receding_side_walls",
+      "overhead_girders",
+      "grated_catwalk_floor",
+      "beveled_bulkhead"
+    ]
+  },
+  "materials": {
+    "reactor_fx_front_mat": {
+      "surface_class": "emissive",
+      "palette_hex": [
+        "#111b2b",
+        "#253449",
+        "#3c536b",
+        "#71869a",
+        "#a9b8c5",
+        "#c77b3e",
+        "#ffad52"
+      ],
+      "assigned_layers": [
+        "reactor_fx_front"
+      ],
+      "strict_palette": true,
+      "palette_roles": {
+        "shadow": [
+          "#111b2b",
+          "#253449"
+        ],
+        "mid": [
+          "#3c536b",
+          "#71869a"
+        ],
+        "highlight": [
+          "#a9b8c5"
+        ],
+        "emissive": [
+          "#c77b3e",
+          "#ffad52"
+        ]
+      },
+      "texture_conventions": {
+        "dither_allowed": false,
+        "cluster_scale": "high_density_industrial_interior",
+        "allow_repetition": true
+      },
+      "lighting_response": {
+        "response_type": "lineless_directional_with_emissive",
+        "emissive": true,
+        "specular": true
+      }
+    }
+  },
+  "palette_light": {
+    "palette_source": "gdd_des_locked_7",
+    "light_dir": "top-left",
+    "outline_mode": "lineless",
+    "strict_palette": true,
+    "value_hierarchy": "Weathered cool steel interior ramp with bright silver bevel highlights and cyan/amber energy accents",
+    "hue_shift_notes": "Follows docs/GDD_DES.md Xevyra Station master palette",
+    "lighting": {
+      "sources": [
+        {
+          "id": "key_chamber_top",
+          "kind": "directional",
+          "role": "primary",
+          "direction": "top-left",
+          "elevation_deg": 45,
+          "intensity": 1.0,
+          "color": "#a9b8c5",
+          "casts_shadow": false,
+          "affects_layers": [
+            "reactor_fx_front"
+          ]
+        }
+      ],
+      "ambient": {
+        "color": "#253449",
+        "intensity": 0.35
+      },
+      "atmospheric_perspective": {
+        "enabled": true,
+        "far_tint": "#253449",
+        "contrast_falloff": "Shared Station BG stays low-contrast so chamfered Area interiors dominate"
+      }
+    }
+  },
+  "pixel_grammar": {
+    "cluster_strategy": "High-density bolted steel paneling, riveted joints, pipes, cables, and crisp 1-point interior bevels",
+    "dither_policy": "none",
+    "no_dither_layers": [
+      "reactor_fx_front"
+    ],
+    "contour_rules": "Strictly lineless: zero outer wrapping dark outline",
+    "intentional_clusters": [
+      {
+        "label": "reactor_fx_front_industrial_micro_details",
+        "layer_id": "reactor_fx_front",
+        "kind": "particles",
+        "reason": "Deliberate rivets, LEDs, rising energy motes, data packets, and electrical cable sparks"
+      }
+    ]
+  },
+  "motion": {
+    "mode": "animated",
+    "action_intent": "Seamless 8-frame rhythmic steam/plasma vent bursts, rising embers & intermittent relief sparks",
+    "motion_hierarchy": {
+      "focal_layers": [
+        "reactor_fx_front"
+      ],
+      "primary_movers": [
+        "reactor_fx_front"
+      ],
+      "ambient_movers": [],
+      "quiet_layers": [],
+      "exempt_layers": []
+    }
+  },
+  "scene_coherence": {
+    "pixel_scale": "1px canonical native 270x480 portrait resolution",
+    "perspective": "Front-facing 1-point perspective interior sector chamber inside Xevyra Station",
+    "focal_hierarchy": [
+      "reactor_fx_front"
+    ],
+    "depth_structure": "Station BG (Far->Mid) -> Area BackWall -> Area FX_Back -> Area Hero -> Area FX_Front -> Area ForeArch",
+    "detail_density_rules": "Matches or exceeds World.png density; calm floor y=336..407; maskless +-6px parallax behind ForeArch"
+  }
+}

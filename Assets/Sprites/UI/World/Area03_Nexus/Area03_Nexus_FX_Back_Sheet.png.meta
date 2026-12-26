@@ -1,0 +1,1963 @@
+fileFormatVersion: 2
+guid: 8363f4b27abb36645adc947cde561b45
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -866726745064258889
+    second: Area03_Nexus_FX_Back_Sheet_0
+  - first:
+      213: -5212176457253644398
+    second: Area03_Nexus_FX_Back_Sheet_1
+  - first:
+      213: 8514089397502521620
+    second: Area03_Nexus_FX_Back_Sheet_2
+  - first:
+      213: -7262488595270836967
+    second: Area03_Nexus_FX_Back_Sheet_3
+  - first:
+      213: 5106380415155873726
+    second: Area03_Nexus_FX_Back_Sheet_4
+  - first:
+      213: -5707492308635797628
+    second: Area03_Nexus_FX_Back_Sheet_5
+  - first:
+      213: -2556648215408442008
+    second: Area03_Nexus_FX_Back_Sheet_6
+  - first:
+      213: 3534795691159353443
+    second: Area03_Nexus_FX_Back_Sheet_7
+  - first:
+      213: 8677978346574121035
+    second: Area03_Nexus_FX_Back_Sheet_8
+  - first:
+      213: -8723614676808184578
+    second: Area03_Nexus_FX_Back_Sheet_9
+  - first:
+      213: -6640312378541815284
+    second: Area03_Nexus_FX_Back_Sheet_10
+  - first:
+      213: -1757541153545854362
+    second: Area03_Nexus_FX_Back_Sheet_11
+  - first:
+      213: 8340207626023974110
+    second: Area03_Nexus_FX_Back_Sheet_12
+  - first:
+      213: -4882367340573015737
+    second: Area03_Nexus_FX_Back_Sheet_13
+  - first:
+      213: 9005342285249090467
+    second: Area03_Nexus_FX_Back_Sheet_14
+  - first:
+      213: 5202300035559732703
+    second: Area03_Nexus_FX_Back_Sheet_15
+  - first:
+      213: 5325777862806119717
+    second: Area03_Nexus_FX_Back_Sheet_16
+  - first:
+      213: 8485385995054588120
+    second: Area03_Nexus_FX_Back_Sheet_17
+  - first:
+      213: -4126249262264256866
+    second: Area03_Nexus_FX_Back_Sheet_18
+  - first:
+      213: -9103634007696915487
+    second: Area03_Nexus_FX_Back_Sheet_19
+  - first:
+      213: -8522110173467474819
+    second: Area03_Nexus_FX_Back_Sheet_20
+  - first:
+      213: -4139914995690675365
+    second: Area03_Nexus_FX_Back_Sheet_21
+  - first:
+      213: -2169245886167983600
+    second: Area03_Nexus_FX_Back_Sheet_22
+  - first:
+      213: 3063320726683962967
+    second: Area03_Nexus_FX_Back_Sheet_23
+  - first:
+      213: -105809226715121346
+    second: Area03_Nexus_FX_Back_Sheet_24
+  - first:
+      213: 548381350900897075
+    second: Area03_Nexus_FX_Back_Sheet_25
+  - first:
+      213: 6763225953175810875
+    second: Area03_Nexus_FX_Back_Sheet_26
+  - first:
+      213: -8004976654032437890
+    second: Area03_Nexus_FX_Back_Sheet_27
+  - first:
+      213: -8448260757489571888
+    second: Area03_Nexus_FX_Back_Sheet_28
+  - first:
+      213: -4008387077535495363
+    second: Area03_Nexus_FX_Back_Sheet_29
+  - first:
+      213: -2252687438290457661
+    second: Area03_Nexus_FX_Back_Sheet_30
+  - first:
+      213: -959195966940553792
+    second: Area03_Nexus_FX_Back_Sheet_31
+  - first:
+      213: -8826678456322498156
+    second: Area03_Nexus_FX_Back_Sheet_32
+  - first:
+      213: -6009359769763928315
+    second: Area03_Nexus_FX_Back_Sheet_33
+  - first:
+      213: 7553216627733784608
+    second: Area03_Nexus_FX_Back_Sheet_34
+  - first:
+      213: 2804996118537978556
+    second: Area03_Nexus_FX_Back_Sheet_35
+  - first:
+      213: -1250251909033150509
+    second: Area03_Nexus_FX_Back_Sheet_36
+  - first:
+      213: 6836967273861577876
+    second: Area03_Nexus_FX_Back_Sheet_37
+  - first:
+      213: 3779587501563895487
+    second: Area03_Nexus_FX_Back_Sheet_38
+  - first:
+      213: -4486231064395229227
+    second: Area03_Nexus_FX_Back_Sheet_39
+  - first:
+      213: 4765787393669570343
+    second: Area03_Nexus_FX_Back_Sheet_40
+  - first:
+      213: -2070114853489105235
+    second: Area03_Nexus_FX_Back_Sheet_41
+  - first:
+      213: -7868834972618008007
+    second: Area03_Nexus_FX_Back_Sheet_42
+  - first:
+      213: -4664977061639470715
+    second: Area03_Nexus_FX_Back_Sheet_43
+  - first:
+      213: -744515509257605211
+    second: Area03_Nexus_FX_Back_Sheet_44
+  - first:
+      213: 1034456462969108997
+    second: Area03_Nexus_FX_Back_Sheet_45
+  - first:
+      213: 3305871261084191437
+    second: Area03_Nexus_FX_Back_Sheet_46
+  - first:
+      213: 4509345440714002204
+    second: Area03_Nexus_FX_Back_Sheet_47
+  - first:
+      213: 5916916899617054449
+    second: Area03_Nexus_FX_Back_Sheet_48
+  - first:
+      213: 3126774783975683469
+    second: Area03_Nexus_FX_Back_Sheet_49
+  - first:
+      213: 6845568364334139995
+    second: Area03_Nexus_FX_Back_Sheet_50
+  - first:
+      213: 3093826376782209374
+    second: Area03_Nexus_FX_Back_Sheet_51
+  - first:
+      213: -7758405317035515701
+    second: Area03_Nexus_FX_Back_Sheet_52
+  - first:
+      213: 4698806168317297310
+    second: Area03_Nexus_FX_Back_Sheet_53
+  - first:
+      213: -410933023283871296
+    second: Area03_Nexus_FX_Back_Sheet_54
+  - first:
+      213: 9101908902414890584
+    second: Area03_Nexus_FX_Back_Sheet_55
+  - first:
+      213: 2267243892831729228
+    second: Area03_Nexus_FX_Back_Sheet_56
+  - first:
+      213: -2892686087364665777
+    second: Area03_Nexus_FX_Back_Sheet_57
+  - first:
+      213: 6281857941614578583
+    second: Area03_Nexus_FX_Back_Sheet_58
+  - first:
+      213: -6317621153790955158
+    second: Area03_Nexus_FX_Back_Sheet_59
+  - first:
+      213: -8830466337405768445
+    second: Area03_Nexus_FX_Back_Sheet_60
+  - first:
+      213: -3224729356395107342
+    second: Area03_Nexus_FX_Back_Sheet_61
+  - first:
+      213: 4153922740412460070
+    second: Area03_Nexus_FX_Back_Sheet_62
+  - first:
+      213: 2211072803224815715
+    second: Area03_Nexus_FX_Back_Sheet_63
+  - first:
+      213: 8283768878837788232
+    second: Area03_Nexus_FX_Back_Sheet_64
+  - first:
+      213: 8128514450828860304
+    second: Area03_Nexus_FX_Back_Sheet_65
+  - first:
+      213: -3165630569831459386
+    second: Area03_Nexus_FX_Back_Sheet_66
+  - first:
+      213: -3427322725450644799
+    second: Area03_Nexus_FX_Back_Sheet_67
+  - first:
+      213: -8579178741599558576
+    second: Area03_Nexus_FX_Back_Sheet_68
+  - first:
+      213: 617695418118586793
+    second: Area03_Nexus_FX_Back_Sheet_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 810
+        width: 88
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b24d131e94c8f3f0800000000000000
+      internalID: -866726745064258889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 762
+        width: 25
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2971ebe9021aaa7b0800000000000000
+      internalID: -5212176457253644398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 762
+        width: 70
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 411be0c823f182670800000000000000
+      internalID: 8514089397502521620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 798
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91d5e85d915763b90800000000000000
+      internalID: -7262488595270836967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 783
+        width: 88
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb7a06dcee18dd640800000000000000
+      internalID: 5106380415155873726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 808
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4873d712cf9eac0b0800000000000000
+      internalID: -5707492308635797628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 828
+        width: 40
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86581f86ef5f48cd0800000000000000
+      internalID: -2556648215408442008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 783
+        width: 67
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3687225f3fd1e0130800000000000000
+      internalID: 3534795691159353443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 780
+        width: 70
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b48051c045f5e6870800000000000000
+      internalID: 8677978346574121035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 828
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efcc67fcbae7fe680800000000000000
+      internalID: -8723614676808184578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 780
+        width: 85
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0ac267d21fd8d3a0800000000000000
+      internalID: -6640312378541815284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 814
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 662e4c8f1a5fb97e0800000000000000
+      internalID: -1757541153545854362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 777
+        width: 88
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4b926c5ae5eb370800000000000000
+      internalID: 8340207626023974110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 753
+        width: 85
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7414d2a85c85e3cb0800000000000000
+      internalID: -4882367340573015737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 754
+        width: 54
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a39319981769fc70800000000000000
+      internalID: 9005342285249090467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 734
+        width: 32
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd53a82c158423840800000000000000
+      internalID: 5202300035559732703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 759
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 525a231cfb6f8e940800000000000000
+      internalID: 5325777862806119717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 741
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0ad41ea9522c570800000000000000
+      internalID: 8485385995054588120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 756
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e967504682e9cb6c0800000000000000
+      internalID: -4126249262264256866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 756
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e34f066a1569a180800000000000000
+      internalID: -9103634007696915487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 731
+        width: 33
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d748ab503f16bb980800000000000000
+      internalID: -8522110173467474819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 761
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b536b81ee311c86c0800000000000000
+      internalID: -4139914995690675365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 712
+        width: 51
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ada741c5a45e1e0800000000000000
+      internalID: -2169245886167983600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 718
+        width: 74
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ec61388f9138a20800000000000000
+      internalID: 3063320726683962967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 718
+        width: 51
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e39bfa3a117188ef0800000000000000
+      internalID: -105809226715121346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 723
+        width: 52
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33595e5eeed3c9700800000000000000
+      internalID: 548381350900897075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 724
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b333fbadb2ecbdd50800000000000000
+      internalID: 6763225953175810875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 706
+        width: 33
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7df915352c98e090800000000000000
+      internalID: -8004976654032437890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 706
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d726f31a9fb1ca80800000000000000
+      internalID: -8448260757489571888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 712
+        width: 33
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b0b39b0395f58c0800000000000000
+      internalID: -4008387077535495363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 658
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb66bac5b8dcb0e0800000000000000
+      internalID: -2252687438290457661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 664
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd5580a95040b2f0800000000000000
+      internalID: -959195966940553792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_32
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 670
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491ed40b5b6518580800000000000000
+      internalID: -8826678456322498156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_33
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 670
+        width: 32
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507a2bbd0277a9ca0800000000000000
+      internalID: -6009359769763928315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_34
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 676
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02865a7118a62d860800000000000000
+      internalID: 7553216627733784608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_35
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 676
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb24ec9bb195de620800000000000000
+      internalID: 2804996118537978556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_36
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 658
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d7335a438636aee0800000000000000
+      internalID: -1250251909033150509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_37
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 664
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49c7d730389c1ee50800000000000000
+      internalID: 6836967273861577876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_38
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 258
+        width: 80
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbed83cbecac37430800000000000000
+      internalID: 3779587501563895487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_39
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 318
+        width: 40
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d75662bd94bdb1c0800000000000000
+      internalID: -4486231064395229227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_40
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 231
+        width: 84
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72f95b2626a732240800000000000000
+      internalID: 4765787393669570343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_41
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 233
+        width: 84
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da6a58932897543e0800000000000000
+      internalID: -2070114853489105235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_42
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 288
+        width: 86
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93adee488484cc290800000000000000
+      internalID: -7868834972618008007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_43
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 240
+        width: 84
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58142ab141ca24fb0800000000000000
+      internalID: -4664977061639470715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_44
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 333
+        width: 41
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af6ee4c613faa5f0800000000000000
+      internalID: -744515509257605211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_45
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 333
+        width: 86
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50a71ea1ca02b5e00800000000000000
+      internalID: 1034456462969108997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_46
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 298
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dca881e8560d0ed20800000000000000
+      internalID: 3305871261084191437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_47
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 226
+        width: 74
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1f094b69c9649e30800000000000000
+      internalID: 4509345440714002204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_48
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 265
+        width: 33
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fe1e2f229c1d1250800000000000000
+      internalID: 5916916899617054449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_49
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 299
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d85f4838919846b20800000000000000
+      internalID: 3126774783975683469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_50
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 216
+        width: 74
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ac9c17828500f50800000000000000
+      internalID: 6845568364334139995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_51
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 300
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5166d8a2ba7fea20800000000000000
+      internalID: 3093826376782209374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_52
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 288
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0a89e487b945490800000000000000
+      internalID: -7758405317035515701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_53
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 279
+        width: 70
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9287f29053853140800000000000000
+      internalID: 4698806168317297310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_54
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 279
+        width: 65
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c100b0b7921c4af0800000000000000
+      internalID: -410933023283871296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_55
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 250
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 856b76a3ce9705e70800000000000000
+      internalID: 9101908902414890584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_56
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 250
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c46b863ee4ed67f10800000000000000
+      internalID: 2267243892831729228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_57
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 256
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e1ae3645d1bd7d0800000000000000
+      internalID: -2892686087364665777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_58
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 256
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b4763e384ad2750800000000000000
+      internalID: 6281857941614578583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_59
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 262
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a61fbc6680d4358a0800000000000000
+      internalID: -6317621153790955158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_60
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 245
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30d62e5e6a1e37580800000000000000
+      internalID: -8830466337405768445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_61
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 247
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fbab475cb57f33d0800000000000000
+      internalID: -3224729356395107342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_62
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 202
+        width: 18
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ca3b659b2b5a930800000000000000
+      internalID: 4153922740412460070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_63
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 214
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3680eb0fffe4fae10800000000000000
+      internalID: 2211072803224815715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_64
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 214
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84eef80f7ebd5f270800000000000000
+      internalID: 8283768878837788232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_65
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 220
+        width: 33
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b984983d84ec070800000000000000
+      internalID: 8128514450828860304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_66
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 220
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c5141bd4cb6114d0800000000000000
+      internalID: -3165630569831459386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_67
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 200
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c204e2d324bf60d0800000000000000
+      internalID: -3427322725450644799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_68
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 208
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05420629362a0f880800000000000000
+      internalID: -8579178741599558576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area03_Nexus_FX_Back_Sheet_69
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 207
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a14858c5be729800800000000000000
+      internalID: 617695418118586793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Area03_Nexus_FX_Back_Sheet_0: -866726745064258889
+      Area03_Nexus_FX_Back_Sheet_1: -5212176457253644398
+      Area03_Nexus_FX_Back_Sheet_10: -6640312378541815284
+      Area03_Nexus_FX_Back_Sheet_11: -1757541153545854362
+      Area03_Nexus_FX_Back_Sheet_12: 8340207626023974110
+      Area03_Nexus_FX_Back_Sheet_13: -4882367340573015737
+      Area03_Nexus_FX_Back_Sheet_14: 9005342285249090467
+      Area03_Nexus_FX_Back_Sheet_15: 5202300035559732703
+      Area03_Nexus_FX_Back_Sheet_16: 5325777862806119717
+      Area03_Nexus_FX_Back_Sheet_17: 8485385995054588120
+      Area03_Nexus_FX_Back_Sheet_18: -4126249262264256866
+      Area03_Nexus_FX_Back_Sheet_19: -9103634007696915487
+      Area03_Nexus_FX_Back_Sheet_2: 8514089397502521620
+      Area03_Nexus_FX_Back_Sheet_20: -8522110173467474819
+      Area03_Nexus_FX_Back_Sheet_21: -4139914995690675365
+      Area03_Nexus_FX_Back_Sheet_22: -2169245886167983600
+      Area03_Nexus_FX_Back_Sheet_23: 3063320726683962967
+      Area03_Nexus_FX_Back_Sheet_24: -105809226715121346
+      Area03_Nexus_FX_Back_Sheet_25: 548381350900897075
+      Area03_Nexus_FX_Back_Sheet_26: 6763225953175810875
+      Area03_Nexus_FX_Back_Sheet_27: -8004976654032437890
+      Area03_Nexus_FX_Back_Sheet_28: -8448260757489571888
+      Area03_Nexus_FX_Back_Sheet_29: -4008387077535495363
+      Area03_Nexus_FX_Back_Sheet_3: -7262488595270836967
+      Area03_Nexus_FX_Back_Sheet_30: -2252687438290457661
+      Area03_Nexus_FX_Back_Sheet_31: -959195966940553792
+      Area03_Nexus_FX_Back_Sheet_32: -8826678456322498156
+      Area03_Nexus_FX_Back_Sheet_33: -6009359769763928315
+      Area03_Nexus_FX_Back_Sheet_34: 7553216627733784608
+      Area03_Nexus_FX_Back_Sheet_35: 2804996118537978556
+      Area03_Nexus_FX_Back_Sheet_36: -1250251909033150509
+      Area03_Nexus_FX_Back_Sheet_37: 6836967273861577876
+      Area03_Nexus_FX_Back_Sheet_38: 3779587501563895487
+      Area03_Nexus_FX_Back_Sheet_39: -4486231064395229227
+      Area03_Nexus_FX_Back_Sheet_4: 5106380415155873726
+      Area03_Nexus_FX_Back_Sheet_40: 4765787393669570343
+      Area03_Nexus_FX_Back_Sheet_41: -2070114853489105235
+      Area03_Nexus_FX_Back_Sheet_42: -7868834972618008007
+      Area03_Nexus_FX_Back_Sheet_43: -4664977061639470715
+      Area03_Nexus_FX_Back_Sheet_44: -744515509257605211
+      Area03_Nexus_FX_Back_Sheet_45: 1034456462969108997
+      Area03_Nexus_FX_Back_Sheet_46: 3305871261084191437
+      Area03_Nexus_FX_Back_Sheet_47: 4509345440714002204
+      Area03_Nexus_FX_Back_Sheet_48: 5916916899617054449
+      Area03_Nexus_FX_Back_Sheet_49: 3126774783975683469
+      Area03_Nexus_FX_Back_Sheet_5: -5707492308635797628
+      Area03_Nexus_FX_Back_Sheet_50: 6845568364334139995
+      Area03_Nexus_FX_Back_Sheet_51: 3093826376782209374
+      Area03_Nexus_FX_Back_Sheet_52: -7758405317035515701
+      Area03_Nexus_FX_Back_Sheet_53: 4698806168317297310
+      Area03_Nexus_FX_Back_Sheet_54: -410933023283871296
+      Area03_Nexus_FX_Back_Sheet_55: 9101908902414890584
+      Area03_Nexus_FX_Back_Sheet_56: 2267243892831729228
+      Area03_Nexus_FX_Back_Sheet_57: -2892686087364665777
+      Area03_Nexus_FX_Back_Sheet_58: 6281857941614578583
+      Area03_Nexus_FX_Back_Sheet_59: -6317621153790955158
+      Area03_Nexus_FX_Back_Sheet_6: -2556648215408442008
+      Area03_Nexus_FX_Back_Sheet_60: -8830466337405768445
+      Area03_Nexus_FX_Back_Sheet_61: -3224729356395107342
+      Area03_Nexus_FX_Back_Sheet_62: 4153922740412460070
+      Area03_Nexus_FX_Back_Sheet_63: 2211072803224815715
+      Area03_Nexus_FX_Back_Sheet_64: 8283768878837788232
+      Area03_Nexus_FX_Back_Sheet_65: 8128514450828860304
+      Area03_Nexus_FX_Back_Sheet_66: -3165630569831459386
+      Area03_Nexus_FX_Back_Sheet_67: -3427322725450644799
+      Area03_Nexus_FX_Back_Sheet_68: -8579178741599558576
+      Area03_Nexus_FX_Back_Sheet_69: 617695418118586793
+      Area03_Nexus_FX_Back_Sheet_7: 3534795691159353443
+      Area03_Nexus_FX_Back_Sheet_8: 8677978346574121035
+      Area03_Nexus_FX_Back_Sheet_9: -8723614676808184578
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

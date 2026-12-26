@@ -1,0 +1,35 @@
+{
+  "schema": "pixelsmith-scene/1",
+  "name": "runner_static_icon",
+  "canvas": {
+    "width": 32,
+    "height": 32
+  },
+  "color_mode": "indexed",
+  "palette": [
+    "#ffffff"
+  ],
+  "frames": 1,
+  "duration_ms": 125,
+  "loop": false,
+  "direction": "forward",
+  "layers": [
+    {
+      "id": "static_icon",
+      "name": "StaticIcon",
+      "kind": "sprite",
+      "z": 0,
+      "opacity": 255,
+      "blend_mode": "normal",
+      "sources": [
+        "frames/f00.pgrid"
+      ],
+      "semantic_role": "props",
+      "material": "static_icon_mat",
+      "connectivity_policy": "scatter",
+      "allow_holes": true,
+      "allow_manual_continuous_patches": true,
+      "strict_palette": true
+    }
+  ]
+}

@@ -63,17 +63,26 @@ MonoBehaviour:
     spawnChance: 0.6
     weight: 1.8
     countRange: {x: 1, y: 2}
-    minRoomIndex: 2
+    minRoomIndex: 4
     maxRoomIndex: 0
     blocksSlideTraversal: 0
   enemyEntries:
+  - entryId: enemy_hazard
+    category: 1
+    prefab: {fileID: 5909852432008664779, guid: d856a3f5ed35dad4b98801ce02ec8fcd, type: 3}
+    spawnChance: 0.55
+    weight: 1.2
+    countRange: {x: 0, y: 1}
+    minRoomIndex: 1
+    maxRoomIndex: 0
+    blocksSlideTraversal: 0
   - entryId: enemy_drone
     category: 1
     prefab: {fileID: 2004868660783803794, guid: 244251f38fb3a2f4f914e185c4794203, type: 3}
     spawnChance: 0.85
     weight: 3
     countRange: {x: 1, y: 2}
-    minRoomIndex: 1
+    minRoomIndex: 2
     maxRoomIndex: 0
     blocksSlideTraversal: 0
   - entryId: enemy_overloaded
@@ -82,7 +91,7 @@ MonoBehaviour:
     spawnChance: 0.75
     weight: 2.2
     countRange: {x: 1, y: 2}
-    minRoomIndex: 1
+    minRoomIndex: 2
     maxRoomIndex: 0
     blocksSlideTraversal: 0
   - entryId: enemy_pulse_laser
@@ -94,43 +103,25 @@ MonoBehaviour:
     minRoomIndex: 3
     maxRoomIndex: 0
     blocksSlideTraversal: 0
-  - entryId: enemy_hazard
-    category: 1
-    prefab: {fileID: 5909852432008664779, guid: d856a3f5ed35dad4b98801ce02ec8fcd, type: 3}
-    spawnChance: 0.55
-    weight: 1.2
-    countRange: {x: 0, y: 1}
+  eventEntries:
+  - entryId: event_gravity_block
+    category: 2
+    prefab: {fileID: 6819397213223654684, guid: 9ac406918d65c5d419c858abc11b7c5d, type: 3}
+    spawnChance: 0.6
+    weight: 1.8
+    countRange: {x: 1, y: 1}
     minRoomIndex: 2
     maxRoomIndex: 0
     blocksSlideTraversal: 0
-  eventEntries:
   - entryId: event_vector_pad
     category: 2
     prefab: {fileID: 7176296512647490985, guid: 5ede7c9565c1585418f09558bda0b9b2, type: 3}
     spawnChance: 0.75
     weight: 2.5
     countRange: {x: 1, y: 2}
-    minRoomIndex: 1
+    minRoomIndex: 5
     maxRoomIndex: 0
     blocksSlideTraversal: 0
-  - entryId: event_brake_stop
-    category: 2
-    prefab: {fileID: 1417832908994950428, guid: 0bbca558e6e40c241baac65c49beb3f4, type: 3}
-    spawnChance: 0.6
-    weight: 1.8
-    countRange: {x: 1, y: 1}
-    minRoomIndex: 1
-    maxRoomIndex: 0
-    blocksSlideTraversal: 0
-  - entryId: event_cracked_shortcut
-    category: 2
-    prefab: {fileID: 1417832908994950428, guid: ae532af4960a9284b85814302ae07531, type: 3}
-    spawnChance: 0.55
-    weight: 1.5
-    countRange: {x: 1, y: 1}
-    minRoomIndex: 2
-    maxRoomIndex: 0
-    blocksSlideTraversal: 1
   pickupEntries:
   - entryId: pickup_coin
     category: 3

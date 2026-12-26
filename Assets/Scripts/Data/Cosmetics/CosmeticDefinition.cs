@@ -36,6 +36,16 @@ public class CosmeticDefinition : ScriptableObject
     [Tooltip("Optional Animator Controller override for animated skins. Never modifies Rigidbody2D or Collider2D.")]
     [SerializeField] private RuntimeAnimatorController animatorOverride;
 
+    [Header("Shader Glow Override (VFX_Glow / Glow Player.mat)")]
+    [Tooltip("When true, PlayerCosmeticApplier overrides _GlowColor and _GlowIntensity via MaterialPropertyBlock instead of using Glow Player.mat's default cyan tint.")]
+    [SerializeField] private bool overrideGlowColor;
+
+    [ColorUsage(true, true)]
+    [SerializeField] private Color glowColor = Color.white;
+
+    [Min(0f)]
+    [SerializeField] private float glowIntensity = 1.25f;
+
     public string CosmeticId => !string.IsNullOrWhiteSpace(cosmeticId) ? cosmeticId : name;
     public string DisplayName => !string.IsNullOrWhiteSpace(displayName) ? displayName : name;
     public string Description => description ?? string.Empty;
@@ -45,6 +55,9 @@ public class CosmeticDefinition : ScriptableObject
     public Sprite PlayerSprite => playerSprite;
     public Color PlayerTint => playerTint;
     public RuntimeAnimatorController AnimatorOverride => animatorOverride;
+    public bool OverrideGlowColor => overrideGlowColor;
+    public Color GlowColor => glowColor;
+    public float GlowIntensity => glowIntensity;
 
     public void Configure(
         string id,
@@ -55,7 +68,10 @@ public class CosmeticDefinition : ScriptableObject
         Sprite previewIcon = null,
         Sprite skinSprite = null,
         Color? tint = null,
-        RuntimeAnimatorController animOverride = null)
+        RuntimeAnimatorController animOverride = null,
+        bool overrideGlow = false,
+        Color? hdrGlowColor = null,
+        float hdrGlowIntensity = 1.25f)
     {
         cosmeticId = id;
         displayName = nameLabel;
@@ -66,6 +82,9 @@ public class CosmeticDefinition : ScriptableObject
         playerSprite = skinSprite;
         playerTint = tint ?? Color.white;
         animatorOverride = animOverride;
+        overrideGlowColor = overrideGlow;
+        glowColor = hdrGlowColor ?? Color.white;
+        glowIntensity = Mathf.Max(0f, hdrGlowIntensity);
     }
 }
 

@@ -1,0 +1,10 @@
+# Lift upper shell & furnace (rows 3..19) up by 1px; mandibles stay anchored at y=28
+move 0,3,32,17 by 0,-1
+# Bridge vacated row 19 cleanly into lower chassis (no outer index 0)
+at 3,19
+1110001100000000001100111
+# Brighten dorsal reactor slit at y=3..4
+at 14,3
+3333
+at 14,4
+3333

@@ -103,6 +103,7 @@
     <Compile Include="Assets\Scripts\UI\Panels\PowerupPanelUI.cs" />
     <Compile Include="Assets\Scripts\Tests\FirebaseSmokeTest.cs" />
     <Compile Include="Assets\Scripts\UI\Core\UITextGlowPulse.cs" />
+    <Compile Include="Assets\Scripts\UI\Core\UIPanelVisibilityRelay.cs" />
     <Compile Include="Assets\Scripts\Feedback\Haptics\IHapticsBackend.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
     <Compile Include="Assets\Scripts\UI\Core\ScreenTransition.cs" />
@@ -114,6 +115,7 @@
     <Compile Include="Assets\Scripts\Services\Ads\AdMob\GoogleMobileAdsConsentController.cs" />
     <Compile Include="Assets\Scripts\UI\Widgets\EventBannerCardWidget.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexZoom.cs" />
+    <Compile Include="Assets\Scripts\UI\Core\UIButtonStateVisual.cs" />
     <Compile Include="Assets\Scripts\Services\PlayGames\PlayGamesConfig.cs" />
     <Compile Include="Assets\Scripts\Services\RewardS\NetworkTimeGuard.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SkewTextExample.cs" />

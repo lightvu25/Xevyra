@@ -4,13 +4,19 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class EventDetailPopupUI : MonoBehaviour, IUIPanel
 {
     [Header("Header & Rules")]
     [SerializeField] private Button closeButton;
-    [SerializeField] private Image heroBannerImage;
+    [Tooltip("Event banner background Image (e.g. MaskBackground/Background). Falls back to child 'Background' under Backdrop Layer if left unassigned.")]
+    [SerializeField] private Image eventBannerBackgroundImage;
+    [FormerlySerializedAs("heroBannerImage")]
+    [SerializeField] private Image eventBannerIconImage;
+    [Tooltip("Automatically apply SetNativeSize() whenever the event banner icon sprite/frames update.")]
+    [SerializeField] private bool setIconNativeSize = true;
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text rulesDescriptionText;
     [SerializeField] private TMP_Text daysLeftText;
@@ -71,11 +77,30 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
     private bool subscribed;
     private bool isAnimatingRowClaim;
     private int leaderboardRequestVersion;
+    private struct BannerImageDefaultVisual
+    {
+        public bool captured;
+        public Image target;
+        public Sprite defaultSprite;
+        public Color defaultColor;
+        public Vector2 defaultSizeDelta;
+        public bool hadLoopAnimator;
+        public bool hadUnityAnimator;
+        public float defaultFps;
+        public bool defaultSetNativeSize;
+        public List<Sprite> defaultFrames;
+    }
+
+    private BannerImageDefaultVisual defaultBackgroundVisual;
+    private BannerImageDefaultVisual defaultIconVisual;
     private Sequence contentSequence;
     private bool isClosingTransition;
     private bool suppressExternalHideNotification;
 
     public GameEventDefinition BoundEvent => boundEvent;
+    public Image EventBannerBackgroundImage => ResolveEventBannerBackgroundImage();
+    public Image EventBannerIconImage => eventBannerIconImage;
+    public Image HeroBannerImage => eventBannerIconImage;
     public IReadOnlyList<MissionRowWidget> SpawnedRows => spawnedRows;
     public GameObject LeaderboardSectionRoot => leaderboardSectionRoot;
     public IReadOnlyList<EventLeaderboardRowWidget> SpawnedLeaderboardRows => spawnedLeaderboardRows;
@@ -88,6 +113,9 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
     private void Awake()
     {
         SuppressLegacyPanelAnimatorIfNeeded();
+        ResolveLayerRefs();
+        CaptureDefaultBannerVisual(ResolveEventBannerBackgroundImage(), ref defaultBackgroundVisual);
+        CaptureDefaultBannerVisual(eventBannerIconImage, ref defaultIconVisual);
         ConfigureNonBlockingSlider();
         if (topRewardChestButton != null)
             MissionMilestoneWidget.EnsureOpaqueButtonColors(topRewardChestButton);
@@ -202,11 +230,21 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
 
     private void RefreshHeaderAndSummary()
     {
-        UISpriteLoopAnimator.Bind(
-            heroBannerImage,
+        BindBannerVisual(
+            ResolveEventBannerBackgroundImage(),
             boundEvent.DetailBannerFrames,
             boundEvent.DetailBannerSprite,
-            boundEvent.BannerAnimationFps);
+            boundEvent.BannerAnimationFps,
+            useNativeSize: false,
+            ref defaultBackgroundVisual);
+
+        BindBannerVisual(
+            eventBannerIconImage,
+            boundEvent.BannerIconFrames,
+            boundEvent.BannerIconSprite,
+            boundEvent.BannerAnimationFps,
+            useNativeSize: setIconNativeSize,
+            ref defaultIconVisual);
 
         if (titleText != null)
             titleText.text = boundEvent.Title;
@@ -926,6 +964,157 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
             frameLayer = transform.Find("Frame") as RectTransform;
     }
 
+    private Image ResolveEventBannerBackgroundImage()
+    {
+        if (eventBannerBackgroundImage != null)
+            return eventBannerBackgroundImage;
+
+        ResolveLayerRefs();
+        if (backdropLayer != null)
+        {
+            Transform nestedBg = backdropLayer.Find("Background");
+            if (nestedBg != null && nestedBg.TryGetComponent(out Image nestedBgImage))
+                return nestedBgImage;
+        }
+
+        Transform maskBg = transform.Find("MaskBackground/Background");
+        if (maskBg != null && maskBg.TryGetComponent(out Image maskBgImage))
+            return maskBgImage;
+
+        Transform directBg = transform.Find("Background");
+        if (directBg != null
+            && directBg.GetComponent<Mask>() == null
+            && directBg.TryGetComponent(out Image directBgImage))
+        {
+            return directBgImage;
+        }
+
+        return null;
+    }
+
+    private static void CaptureDefaultBannerVisual(Image img, ref BannerImageDefaultVisual snapshot)
+    {
+        if (img == null || (snapshot.captured && snapshot.target == img))
+            return;
+
+        snapshot.captured = true;
+        snapshot.target = img;
+        snapshot.defaultSprite = img.sprite;
+        snapshot.defaultColor = img.color;
+        snapshot.defaultSizeDelta = img.rectTransform != null ? img.rectTransform.sizeDelta : Vector2.zero;
+        snapshot.hadLoopAnimator = false;
+        snapshot.hadUnityAnimator = img.TryGetComponent(out Animator unityAnim) && unityAnim.runtimeAnimatorController != null;
+        snapshot.defaultFps = 8f;
+        snapshot.defaultSetNativeSize = false;
+        snapshot.defaultFrames?.Clear();
+
+        if (img.TryGetComponent(out UISpriteLoopAnimator loop))
+        {
+            snapshot.hadLoopAnimator = true;
+            snapshot.defaultFps = loop.FramesPerSecond;
+            snapshot.defaultSetNativeSize = loop.SetNativeSizeOnApply;
+
+            IReadOnlyList<Sprite> configured = loop.ConfiguredFrames;
+            if (configured != null && configured.Count > 0)
+            {
+                snapshot.defaultFrames ??= new List<Sprite>(configured.Count);
+                for (int i = 0; i < configured.Count; i++)
+                {
+                    if (configured[i] != null)
+                        snapshot.defaultFrames.Add(configured[i]);
+                }
+            }
+        }
+    }
+
+    private static void BindBannerVisual(
+        Image img,
+        IReadOnlyList<Sprite> frames,
+        Sprite staticSprite,
+        float fps,
+        bool useNativeSize,
+        ref BannerImageDefaultVisual snapshot)
+    {
+        if (img == null)
+            return;
+
+        CaptureDefaultBannerVisual(img, ref snapshot);
+
+        bool hasVisual = HasAnyValidSprite(frames) || staticSprite != null;
+        if (hasVisual)
+        {
+            UISpriteLoopAnimator.Bind(img, frames, staticSprite, fps, useNativeSize: useNativeSize);
+            return;
+        }
+
+        if (img.TryGetComponent(out UISpriteLoopAnimator existing))
+        {
+            if (existing.HasValidAnimator)
+            {
+                existing.ClearFrames(allowAnimatorResume: true);
+                if (existing.IsUsingAnimator)
+                    return;
+            }
+            else if (snapshot.hadLoopAnimator && snapshot.defaultFrames != null && snapshot.defaultFrames.Count >= 2)
+            {
+                UISpriteLoopAnimator.Bind(
+                    img,
+                    snapshot.defaultFrames,
+                    snapshot.defaultSprite,
+                    snapshot.defaultFps,
+                    useNativeSize: snapshot.defaultSetNativeSize);
+                return;
+            }
+            else
+            {
+                existing.ClearFrames();
+            }
+        }
+        else if (snapshot.hadUnityAnimator
+                 && img.TryGetComponent(out Animator standaloneAnim)
+                 && standaloneAnim.runtimeAnimatorController != null)
+        {
+            standaloneAnim.enabled = true;
+            return;
+        }
+        else if (snapshot.hadLoopAnimator && snapshot.defaultFrames != null && snapshot.defaultFrames.Count >= 2)
+        {
+            UISpriteLoopAnimator.Bind(
+                img,
+                snapshot.defaultFrames,
+                snapshot.defaultSprite,
+                snapshot.defaultFps,
+                useNativeSize: snapshot.defaultSetNativeSize);
+            return;
+        }
+
+        if (snapshot.defaultSprite != null)
+            img.sprite = snapshot.defaultSprite;
+
+        img.color = snapshot.defaultColor;
+        if (useNativeSize
+            && img.rectTransform != null
+            && snapshot.defaultSizeDelta.x > 0f
+            && snapshot.defaultSizeDelta.y > 0f)
+        {
+            img.rectTransform.sizeDelta = snapshot.defaultSizeDelta;
+        }
+    }
+
+    private static bool HasAnyValidSprite(IReadOnlyList<Sprite> frames)
+    {
+        if (frames == null)
+            return false;
+
+        for (int i = 0; i < frames.Count; i++)
+        {
+            if (frames[i] != null)
+                return true;
+        }
+
+        return false;
+    }
+
     private void CollectRevealItems(List<(RectTransform rect, bool usePop)> items)
     {
         items.Clear();
@@ -948,7 +1137,7 @@ public class EventDetailPopupUI : MonoBehaviour, IUIPanel
         }
 
         TryAddItem(closeButton, usePop: true);
-        TryAddItem(heroBannerImage, usePop: true);
+        TryAddItem(eventBannerIconImage, usePop: true);
         TryAddItem(titleText, usePop: false);
         TryAddItem(stageStatusText, usePop: false);
         TryAddItem(rulesDescriptionText, usePop: false);

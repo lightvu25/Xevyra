@@ -1,0 +1,36 @@
+# Shift hood & torso up 1px; clear bottom for swept talons & jagged crimson wake
+move 0,2,32,19 by 0,-1
+fill 0,20,32,12 .
+# Sharpen bone crest into piercing +Y blade dart (y=1..5)
+fill 0,1,32,4 .
+at 15,1
+43
+at 13,2
+444333
+at 11,3
+4444433333
+at 9,4
+44444443333333
+# Swept flank bone blades + jagged crimson plasma wake streaming downward (-Y, y=20..30)
+at 5,20
+2211111122111122111111
+at 5,21
+443111..22222222..111333
+at 5,22
+4431....22222222....1333
+at 6,23
+43.....12222221.....33
+at 6,24
+43.....12222221.....33
+at 7,25
+21......222222......12
+at 7,26
+21......122221......12
+at 14,27
+2222
+at 14,28
+1221
+at 15,29
+22
+at 15,30
+11

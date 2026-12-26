@@ -1,0 +1,6 @@
+# Pan red laser optic 2px RIGHT inside dark socket
+move 11,10,9,7 by 2,0
+fill 11,10,2,7 0
+# Subtle gimbal notch specular tick on top bezel
+set 15,2 2
+set 16,2 2

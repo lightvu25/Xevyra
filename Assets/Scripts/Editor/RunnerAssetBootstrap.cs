@@ -221,25 +221,23 @@ public static class RunnerAssetBootstrap
         AddEntryIfPrefabExists(profile.blockEntries, "block_brake", RunnerSpawnCategory.Block,
             "Assets/Prefabs/Gameplay/Interactive/Brake.prefab", 0.60f, 1.5f, new Vector2Int(0, 1), 1, 0, false);
         AddEntryIfPrefabExists(profile.blockEntries, "block_failing", RunnerSpawnCategory.Block,
-            "Assets/Prefabs/Gameplay/Interactive/FailingTile.prefab", 0.60f, 1.8f, new Vector2Int(1, 2), 2, 0, false);
+            "Assets/Prefabs/Gameplay/Interactive/FailingTile.prefab", 0.60f, 1.8f, new Vector2Int(1, 2), 4, 0, false);
 
         profile.enemyEntries.Clear();
+        AddEntryIfPrefabExists(profile.enemyEntries, "enemy_hazard", RunnerSpawnCategory.Enemy,
+            "Assets/Prefabs/Gameplay/Hazard/Hazard.prefab", 0.55f, 1.2f, new Vector2Int(0, 1), 1, 0, false);
         AddEntryIfPrefabExists(profile.enemyEntries, "enemy_drone", RunnerSpawnCategory.Enemy,
-            "Assets/Prefabs/Gameplay/Hazard/SentinelDrone.prefab", 0.85f, 3.0f, new Vector2Int(1, 2), 1, 0, false);
+            "Assets/Prefabs/Gameplay/Hazard/SentinelDrone.prefab", 0.85f, 3.0f, new Vector2Int(1, 2), 2, 0, false);
         AddEntryIfPrefabExists(profile.enemyEntries, "enemy_overloaded", RunnerSpawnCategory.Enemy,
-            "Assets/Prefabs/Gameplay/Hazard/OverloadedFloor.prefab", 0.75f, 2.2f, new Vector2Int(1, 2), 1, 0, false);
+            "Assets/Prefabs/Gameplay/Hazard/OverloadedFloor.prefab", 0.75f, 2.2f, new Vector2Int(1, 2), 2, 0, false);
         AddEntryIfPrefabExists(profile.enemyEntries, "enemy_pulse_laser", RunnerSpawnCategory.Enemy,
             "Assets/Prefabs/Gameplay/Hazard/PulseLaser.prefab", 0.60f, 1.6f, new Vector2Int(1, 2), 3, 0, false);
-        AddEntryIfPrefabExists(profile.enemyEntries, "enemy_hazard", RunnerSpawnCategory.Enemy,
-            "Assets/Prefabs/Gameplay/Hazard/Hazard.prefab", 0.55f, 1.2f, new Vector2Int(0, 1), 2, 0, false);
 
         profile.eventEntries.Clear();
+        AddEntryIfPrefabExists(profile.eventEntries, "event_gravity_block", RunnerSpawnCategory.Event,
+            "Assets/Prefabs/Gameplay/Interactive/GravityBlock.prefab", 0.60f, 1.8f, new Vector2Int(1, 1), 2, 0, false);
         AddEntryIfPrefabExists(profile.eventEntries, "event_vector_pad", RunnerSpawnCategory.Event,
-            "Assets/Prefabs/Gameplay/Interactive/VectorPad.prefab", 0.75f, 2.5f, new Vector2Int(1, 2), 1, 0, false);
-        AddEntryIfPrefabExists(profile.eventEntries, "event_brake_stop", RunnerSpawnCategory.Event,
-            "Assets/Prefabs/Gameplay/Interactive/Brake.prefab", 0.60f, 1.8f, new Vector2Int(1, 1), 1, 0, false);
-        AddEntryIfPrefabExists(profile.eventEntries, "event_cracked_shortcut", RunnerSpawnCategory.Event,
-            "Assets/Prefabs/Gameplay/Interactive/Cracked.prefab", 0.55f, 1.5f, new Vector2Int(1, 1), 2, 0, true);
+            "Assets/Prefabs/Gameplay/Interactive/VectorPad.prefab", 0.75f, 2.5f, new Vector2Int(1, 2), 5, 0, false);
 
         profile.pickupEntries.Clear();
         AddEntryIfPrefabExists(profile.pickupEntries, "pickup_coin", RunnerSpawnCategory.Pickup,
@@ -271,16 +269,16 @@ public static class RunnerAssetBootstrap
             : ScriptableObject.CreateInstance<RunnerModeConfig>();
 
         config.defaultMode = RunnerModeKind.Endless;
-        config.roomSourcePolicy = RunnerRoomSourcePolicy.HybridPreferPoolThenProcedural;
-        config.proceduralMixChanceWhenHybrid = 0.5f;
+        config.roomSourcePolicy = RunnerRoomSourcePolicy.PrefabPoolOnly;
+        config.proceduralMixChanceWhenHybrid = 0.25f;
         config.proceduralRoomShellPrefab = shellPrefab;
         config.patternLibrary = AssetDatabase.LoadAssetAtPath<MazePatternLibrary>(PatternLibraryPath);
         config.earlyDifficultyProfile = AssetDatabase.LoadAssetAtPath<MazeDifficultyProfile>(ProfileLearnPath);
         config.midDifficultyProfile = AssetDatabase.LoadAssetAtPath<MazeDifficultyProfile>(ProfileNavigatePath);
         config.lateDifficultyProfile = AssetDatabase.LoadAssetAtPath<MazeDifficultyProfile>(ProfileMasterPath);
-        config.proceduralSizePreset = MazeSizePreset.Large;
-        config.overrideSlotCols = 4;
-        config.overrideSlotRows = 7;
+        config.proceduralSizePreset = MazeSizePreset.Medium;
+        config.overrideSlotCols = 3;
+        config.overrideSlotRows = 4;
         config.throatLengthCells = 2;
         config.lookaheadRooms = 1;
         config.retainedPreviousRooms = 1;
@@ -301,6 +299,7 @@ public static class RunnerAssetBootstrap
                     roomPrefab = roomPrefab,
                     weight = spec.Weight,
                     minRoomIndex = spec.MinRoomIndex,
+                    maxRoomIndex = spec.MaxRoomIndex,
                     populationOverride = null,
                 });
             }

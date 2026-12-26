@@ -1,0 +1,181 @@
+{
+  "schema": "pixelsmith-visual-plan/1",
+  "intent": {
+    "subject": "Area04_Breach_ForeArch",
+    "role": "world_area_breach_forearch",
+    "viewing_scale": "1x",
+    "canvas": [
+      270,
+      480
+    ],
+    "perspective": "one_point_interior_chamber_lineless_world_map",
+    "focal_hierarchy": [
+      "breach_forearch"
+    ],
+    "hard_constraints": [
+      "Locked 7-color GDD_DES palette: #080c14, #253449, #3c536b, #71869a, #a9b8c5, #42c6d9, #ffad52",
+      "Strictly lineless: zero dark outer wrapping outline",
+      "Zero anti-aliasing and strictly binary alpha (0 or 255)",
+      "Dual-scale safe chamfered viewport x=12..257 y=40..438, calm label band y=336..407"
+    ],
+    "acceptance_criteria": [
+      "Crisp 1x1 pixel craft matching or exceeding World.png weathered steel density",
+      "Zero unintended edge clipping, parallax holes, or dark outline halos",
+      "Clean multi-layer separation for Unity horizontal parallax and Normal UI.Image blending"
+    ]
+  },
+  "planes": {
+    "mode": "layered",
+    "depth_order": [
+      "breach_forearch"
+    ],
+    "depth_density": {
+      "breach_forearch": "Battle-scarred emergency quarantine chamfered bulkhead bezel (x=12..257 y=40..438, uniform >= 14px thickness) with scorch gouges, cyan/gold alarm strobes & snapped hanging cables"
+    },
+    "layer_roles": {
+      "breach_forearch": "architecture"
+    }
+  },
+  "anatomy": {
+    "mode": "none",
+    "reason": "Sci-fi interior laboratory chamber, station corridor bulkhead, machinery, or calibration VFX"
+  },
+  "shape": {
+    "silhouette_goal": "Battle-scarred emergency quarantine chamfered bulkhead bezel (x=12..257 y=40..438, uniform >= 14px thickness) with scorch gouges, cyan/gold alarm strobes & snapped hanging cables",
+    "proportion_notes": "Native 270x480 dual-scale safe for 810x1440 (3x) and 843.75x1500 (3.125x) WorldPrefab",
+    "negative_space_cues": "Quiet lower catwalk floor deck y=336..407 x=56..214; full-bleed wrap-X Station BG",
+    "key_readability_features": [
+      "Strictly lineless value-plane separation",
+      "Harmonizes with live MainMenuScreen #212938 backdrop and World.png 7-color palette"
+    ]
+  },
+  "form": {
+    "mode": "volumetric_2d",
+    "primary_masses": [
+      "breach_forearch"
+    ],
+    "plane_breaks": [
+      "receding_side_walls",
+      "overhead_girders",
+      "grated_catwalk_floor",
+      "beveled_bulkhead"
+    ]
+  },
+  "materials": {
+    "breach_forearch_mat": {
+      "surface_class": "metal",
+      "palette_hex": [
+        "#080c14",
+        "#253449",
+        "#3c536b",
+        "#71869a",
+        "#a9b8c5",
+        "#42c6d9",
+        "#ffad52"
+      ],
+      "assigned_layers": [
+        "breach_forearch"
+      ],
+      "strict_palette": true,
+      "palette_roles": {
+        "shadow": [
+          "#080c14",
+          "#253449"
+        ],
+        "mid": [
+          "#3c536b",
+          "#71869a"
+        ],
+        "highlight": [
+          "#a9b8c5"
+        ],
+        "emissive": [
+          "#42c6d9",
+          "#ffad52"
+        ]
+      },
+      "texture_conventions": {
+        "dither_allowed": false,
+        "cluster_scale": "high_density_industrial_interior",
+        "allow_repetition": true
+      },
+      "lighting_response": {
+        "response_type": "lineless_directional_with_emissive",
+        "emissive": false,
+        "specular": true
+      }
+    }
+  },
+  "palette_light": {
+    "palette_source": "gdd_des_locked_7",
+    "light_dir": "top-left",
+    "outline_mode": "lineless",
+    "strict_palette": true,
+    "value_hierarchy": "Weathered cool steel interior ramp with bright silver bevel highlights and cyan/amber energy accents",
+    "hue_shift_notes": "Follows docs/GDD_DES.md Xevyra Station master palette",
+    "lighting": {
+      "sources": [
+        {
+          "id": "key_chamber_top",
+          "kind": "directional",
+          "role": "primary",
+          "direction": "top-left",
+          "elevation_deg": 45,
+          "intensity": 1.0,
+          "color": "#a9b8c5",
+          "casts_shadow": false,
+          "affects_layers": [
+            "breach_forearch"
+          ]
+        }
+      ],
+      "ambient": {
+        "color": "#253449",
+        "intensity": 0.35
+      },
+      "atmospheric_perspective": {
+        "enabled": true,
+        "far_tint": "#253449",
+        "contrast_falloff": "Shared Station BG stays low-contrast so chamfered Area interiors dominate"
+      }
+    }
+  },
+  "pixel_grammar": {
+    "cluster_strategy": "High-density bolted steel paneling, riveted joints, pipes, cables, and crisp 1-point interior bevels",
+    "dither_policy": "none",
+    "no_dither_layers": [
+      "breach_forearch"
+    ],
+    "contour_rules": "Strictly lineless: zero outer wrapping dark outline",
+    "intentional_clusters": [
+      {
+        "label": "breach_forearch_industrial_micro_details",
+        "layer_id": "breach_forearch",
+        "kind": "particles",
+        "reason": "Deliberate rivets, LEDs, rising energy motes, data packets, and electrical cable sparks"
+      }
+    ]
+  },
+  "motion": {
+    "mode": "static_anim_ready",
+    "action_intent": "Static foreground breached bulkhead framing +-6px interior parallax without UI.Mask",
+    "motion_hierarchy": {
+      "focal_layers": [],
+      "primary_movers": [],
+      "ambient_movers": [],
+      "quiet_layers": [
+        "breach_forearch"
+      ],
+      "exempt_layers": []
+    }
+  },
+  "scene_coherence": {
+    "pixel_scale": "1px canonical native 270x480 portrait resolution",
+    "perspective": "Front-facing 1-point perspective interior sector chamber inside Xevyra Station",
+    "focal_hierarchy": [
+      "breach_forearch"
+    ],
+    "depth_structure": "Station BG (Far->Mid) -> Area BackWall -> Area FX_Back -> Area Hero -> Area FX_Front -> Area ForeArch",
+    "detail_density_rules": "Matches or exceeds World.png density; calm floor y=336..407; maskless +-6px parallax behind ForeArch"
+  }
+}

@@ -6,7 +6,9 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
+using UnityEngine.Playables;
 using UnityEngine.Tilemaps;
+using UnityEngine.Timeline;
 
 [TestFixture]
 public class PlayerVisualTests
@@ -299,6 +301,214 @@ public class PlayerVisualTests
         Assert.IsFalse(movement.IsMoving);
         Assert.AreEqual(90f, PlayerVisual.NormalizeSignedAngle(spriteTransform.localEulerAngles.z), 0.1f);
         AssertVectorAlmostEqual(new Vector3(0.5f, 0f, 0f), spriteTransform.localPosition);
+    }
+
+    [Test]
+    public void DeathCutsceneThenRetry_DefaultSpriteController_RestoresFullOpaqueVisibleSprite()
+    {
+        RuntimeAnimatorController spriteController =
+            AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Animation/Player/Sprite.controller");
+        TimelineAsset deathTimeline =
+            AssetDatabase.LoadAssetAtPath<TimelineAsset>("Assets/Cutscene/DeathCutsceneTimeline.playable");
+
+        Assert.IsNotNull(spriteController, "Sprite.controller must exist.");
+        Assert.IsNotNull(deathTimeline, "DeathCutsceneTimeline.playable must exist.");
+
+        BuildWallBoxArena(7, 7);
+        CreateTestPlayerWithVisual(
+            CellCenter(3, 3),
+            speed: 12f,
+            out PlayerMovement movement,
+            out PlayerVisual visual,
+            out _,
+            out SpriteRenderer spriteRenderer,
+            out Animator animator,
+            spriteController);
+
+        var cosmetic = movement.gameObject.AddComponent<PlayerCosmeticApplier>();
+        var cosSo = new SerializedObject(cosmetic);
+        cosSo.FindProperty("targetRenderer").objectReferenceValue = spriteRenderer;
+        cosSo.FindProperty("targetAnimator").objectReferenceValue = animator;
+        cosSo.ApplyModifiedPropertiesWithoutUndo();
+        InvokeLifecycle(cosmetic, "Awake");
+        cosmetic.RefreshEquippedSkin();
+
+        animator.Rebind();
+        animator.Update(0f);
+        Assert.AreEqual(1f, spriteRenderer.color.a, 0.001f, "Player sprite must start opaque.");
+
+        // Replicate Gameplay.unity DeathCutscene PlayableDirector bound to PlayerAnimation Animator
+        var directorGo = Track(new GameObject("TestDeathDirector"));
+        var director = directorGo.AddComponent<PlayableDirector>();
+        director.playableAsset = deathTimeline;
+        director.extrapolationMode = DirectorWrapMode.None;
+        foreach (PlayableBinding binding in deathTimeline.outputs)
+        {
+            if (binding.sourceObject is AnimationTrack track && track.name == "Animation Track")
+                director.SetGenericBinding(binding.sourceObject, animator);
+        }
+
+        // Play death timeline to completion (Death.anim fades m_Color.a -> 0 at 0.4667s)
+        director.time = 0d;
+        director.Play();
+        director.time = deathTimeline.duration;
+        director.Evaluate();
+        Assert.Less(spriteRenderer.color.a, 0.05f, "DeathCutsceneTimeline should fade player sprite alpha to 0 at end.");
+
+        // Mirror CutsceneManager.PlayDirectorRoutine teardown (in PlayMode, releasing the Timeline graph rebinds Animator while color.a == 0)
+        director.Stop();
+        director.time = 0d;
+        directorGo.SetActive(false);
+        animator.Rebind();
+        animator.Update(0f);
+
+        // Mirror Runner/Campaign Retry -> RespawnPlayer -> PlayStartAnimation
+        PlayerCosmeticApplier.EnsureAttached(movement);
+        visual.PlayStartAnimation();
+
+        // Advance Animator for 0.6s (30 frames) as in PlayMode
+        for (int i = 0; i < 30; i++)
+            animator.Update(0.02f);
+
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        Assert.IsTrue(spriteRenderer.enabled, "SpriteRenderer must remain enabled after Retry.");
+        Assert.IsNotNull(spriteRenderer.sprite, "SpriteRenderer must have a valid sprite after Retry.");
+        Assert.AreEqual(
+            1f,
+            spriteRenderer.color.a,
+            0.01f,
+            $"SpriteRenderer.color.a must remain 1 after DeathCutscene + Retry + Animator.Update (actual={spriteRenderer.color.a:F3}, stateHash={state.shortNameHash}, isIdle={state.IsName("Idle")}, isMove={state.IsName("Move")}, isDeath={state.IsName("Death")}, isGoal={state.IsName("Goal")}).");
+    }
+
+    [Test]
+    public void GoalCutsceneThenRespawn_DefaultSpriteController_RestoresFullOpaqueVisibleSprite()
+    {
+        RuntimeAnimatorController spriteController =
+            AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Animation/Player/Sprite.controller");
+        TimelineAsset goalTimeline =
+            AssetDatabase.LoadAssetAtPath<TimelineAsset>("Assets/Cutscene/EndingCutsceneTimeline.playable");
+
+        Assert.IsNotNull(spriteController, "Sprite.controller must exist.");
+        Assert.IsNotNull(goalTimeline, "EndingCutsceneTimeline.playable must exist.");
+
+        BuildWallBoxArena(7, 7);
+        CreateTestPlayerWithVisual(
+            CellCenter(3, 3),
+            speed: 12f,
+            out PlayerMovement movement,
+            out PlayerVisual visual,
+            out _,
+            out SpriteRenderer spriteRenderer,
+            out Animator animator,
+            spriteController);
+
+        var cosmetic = movement.gameObject.AddComponent<PlayerCosmeticApplier>();
+        var cosSo = new SerializedObject(cosmetic);
+        cosSo.FindProperty("targetRenderer").objectReferenceValue = spriteRenderer;
+        cosSo.FindProperty("targetAnimator").objectReferenceValue = animator;
+        cosSo.ApplyModifiedPropertiesWithoutUndo();
+        InvokeLifecycle(cosmetic, "Awake");
+        cosmetic.RefreshEquippedSkin();
+
+        animator.Rebind();
+        animator.Update(0f);
+
+        var directorGo = Track(new GameObject("TestGoalDirector"));
+        var director = directorGo.AddComponent<PlayableDirector>();
+        director.playableAsset = goalTimeline;
+        director.extrapolationMode = DirectorWrapMode.None;
+        foreach (PlayableBinding binding in goalTimeline.outputs)
+        {
+            if (binding.sourceObject is AnimationTrack track && track.name == "Animation Track")
+                director.SetGenericBinding(binding.sourceObject, animator);
+        }
+
+        director.time = 0d;
+        director.Play();
+        director.time = goalTimeline.duration;
+        director.Evaluate();
+        Assert.Less(spriteRenderer.color.a, 0.05f, "EndingCutsceneTimeline should fade player sprite alpha to 0 at end.");
+
+        director.Stop();
+        director.time = 0d;
+        directorGo.SetActive(false);
+        animator.Rebind();
+        animator.Update(0f);
+
+        // Mirror LevelFlowController.RespawnPlayer / CompleteRevive visual recovery
+        MethodInfo restoreMethod = typeof(LevelFlowController).GetMethod(
+            "RestorePlayerVisualPresentation",
+            BindingFlags.Static | BindingFlags.NonPublic);
+        Assert.IsNotNull(restoreMethod, "LevelFlowController.RestorePlayerVisualPresentation must exist.");
+        restoreMethod.Invoke(null, new object[] { movement, true });
+
+        for (int i = 0; i < 30; i++)
+            animator.Update(0.02f);
+
+        Assert.IsTrue(spriteRenderer.enabled, "SpriteRenderer must remain enabled after Goal + Respawn.");
+        Assert.IsNotNull(spriteRenderer.sprite, "SpriteRenderer must have a valid sprite after Goal + Respawn.");
+        Assert.AreEqual(1f, spriteRenderer.color.a, 0.01f, "SpriteRenderer.color.a must stay 1 after GoalCutscene + Respawn.");
+    }
+
+    [Test]
+    public void DeathCutsceneThenRetry_SkinOverrideController_RestoresVisibleAndTransitionsToStart()
+    {
+        RuntimeAnimatorController skinOverride =
+            AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/Animation/Player/Skins/Player_Abyss_Override.overrideController");
+        TimelineAsset deathTimeline =
+            AssetDatabase.LoadAssetAtPath<TimelineAsset>("Assets/Cutscene/DeathCutsceneTimeline.playable");
+
+        Assert.IsNotNull(skinOverride, "Player_Abyss_Override.overrideController must exist.");
+        Assert.IsNotNull(deathTimeline, "DeathCutsceneTimeline.playable must exist.");
+
+        BuildWallBoxArena(7, 7);
+        CreateTestPlayerWithVisual(
+            CellCenter(3, 3),
+            speed: 12f,
+            out PlayerMovement movement,
+            out PlayerVisual visual,
+            out _,
+            out SpriteRenderer spriteRenderer,
+            out Animator animator,
+            skinOverride);
+
+        animator.Rebind();
+        animator.Update(0f);
+
+        visual.PlayDeathAnimation();
+        animator.Update(0.02f);
+        Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Death"));
+
+        var directorGo = Track(new GameObject("TestSkinDeathDirector"));
+        var director = directorGo.AddComponent<PlayableDirector>();
+        director.playableAsset = deathTimeline;
+        director.extrapolationMode = DirectorWrapMode.None;
+        foreach (PlayableBinding binding in deathTimeline.outputs)
+        {
+            if (binding.sourceObject is AnimationTrack track && track.name == "Animation Track")
+                director.SetGenericBinding(binding.sourceObject, animator);
+        }
+
+        director.time = 0d;
+        director.Play();
+        director.time = deathTimeline.duration;
+        director.Evaluate();
+        Assert.Less(spriteRenderer.color.a, 0.05f);
+
+        director.Stop();
+        director.time = 0d;
+        directorGo.SetActive(false);
+        animator.Rebind();
+        animator.Update(0f);
+
+        visual.RestoreVisualStateAndRebindAnimator();
+        visual.PlayStartAnimation();
+        animator.Update(0.02f);
+
+        Assert.IsTrue(spriteRenderer.enabled);
+        Assert.IsNotNull(spriteRenderer.sprite);
+        Assert.AreEqual(1f, spriteRenderer.color.a, 0.01f);
+        Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Start"), "Skin override Animator must transition cleanly to Start.");
     }
 
     // ─────────────────────────────────────────────────────────────

@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 8fb2300638c2abd4f9e132edde006fdc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6937375993266350466
+    second: Area04_Breach_FX_Front_Sheet_0
+  - first:
+      213: 2889174013357291573
+    second: Area04_Breach_FX_Front_Sheet_1
+  - first:
+      213: 7850859582343875958
+    second: Area04_Breach_FX_Front_Sheet_2
+  - first:
+      213: -1356263174490376266
+    second: Area04_Breach_FX_Front_Sheet_3
+  - first:
+      213: 7735299880251965260
+    second: Area04_Breach_FX_Front_Sheet_4
+  - first:
+      213: -7162424448342189939
+    second: Area04_Breach_FX_Front_Sheet_5
+  - first:
+      213: -6930360118075417260
+    second: Area04_Breach_FX_Front_Sheet_6
+  - first:
+      213: 7105055835330974465
+    second: Area04_Breach_FX_Front_Sheet_7
+  - first:
+      213: -6239626411964470578
+    second: Area04_Breach_FX_Front_Sheet_8
+  - first:
+      213: -7105673132281649985
+    second: Area04_Breach_FX_Front_Sheet_9
+  - first:
+      213: -4391044605115002512
+    second: Area04_Breach_FX_Front_Sheet_10
+  - first:
+      213: -4570802233334040359
+    second: Area04_Breach_FX_Front_Sheet_11
+  - first:
+      213: -1038023469350037326
+    second: Area04_Breach_FX_Front_Sheet_12
+  - first:
+      213: 5103829112485228458
+    second: Area04_Breach_FX_Front_Sheet_13
+  - first:
+      213: 1506871112549094346
+    second: Area04_Breach_FX_Front_Sheet_14
+  - first:
+      213: -2912947314163272140
+    second: Area04_Breach_FX_Front_Sheet_15
+  - first:
+      213: 4031680379335121513
+    second: Area04_Breach_FX_Front_Sheet_16
+  - first:
+      213: 6617752824100716517
+    second: Area04_Breach_FX_Front_Sheet_17
+  - first:
+      213: 4754072660375053906
+    second: Area04_Breach_FX_Front_Sheet_18
+  - first:
+      213: -2043664042429366209
+    second: Area04_Breach_FX_Front_Sheet_19
+  - first:
+      213: -8050516491121269623
+    second: Area04_Breach_FX_Front_Sheet_20
+  - first:
+      213: -9116877074620561508
+    second: Area04_Breach_FX_Front_Sheet_21
+  - first:
+      213: -947976417291753692
+    second: Area04_Breach_FX_Front_Sheet_22
+  - first:
+      213: 5165974128409783765
+    second: Area04_Breach_FX_Front_Sheet_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 691
+        width: 46
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289a6f7c5b2864060800000000000000
+      internalID: 6937375993266350466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 698
+        width: 52
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53873782578681820800000000000000
+      internalID: 2889174013357291573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 862
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d041bc13bd3fc60800000000000000
+      internalID: 7850859582343875958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 715
+        width: 55
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b7be8e14d59d2de0800000000000000
+      internalID: -1356263174490376266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 862
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f3a89f14e495b60800000000000000
+      internalID: 7735299880251965260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 722
+        width: 55
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d889df199e4f99c90800000000000000
+      internalID: -7162424448342189939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 840
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d9494f03a62df90800000000000000
+      internalID: -6930360118075417260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 840
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103183653aa3a9260800000000000000
+      internalID: 7105055835330974465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 701
+        width: 55
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca66b756d46869a0800000000000000
+      internalID: -6239626411964470578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 708
+        width: 55
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb4a0540fe3936d90800000000000000
+      internalID: -7105673132281649985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 705
+        width: 52
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07199374230ef03c0800000000000000
+      internalID: -4391044605115002512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 712
+        width: 52
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d8ff8ff59f3190c0800000000000000
+      internalID: -4570802233334040359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 239
+        width: 133
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b85fd087233891f0800000000000000
+      internalID: -1038023469350037326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 317
+        width: 103
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aafaafb598174d640800000000000000
+      internalID: 5103829112485228458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 365
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac359c90b4b79e410800000000000000
+      internalID: 1506871112549094346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 207
+        width: 133
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 436bed9e9d12397d0800000000000000
+      internalID: -2912947314163272140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 372
+        width: 31
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96a9e2ab1f763f730800000000000000
+      internalID: 4031680379335121513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 214
+        width: 133
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef7cd3912bf6db50800000000000000
+      internalID: 6617752824100716517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 343
+        width: 33
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2562d0e75ebd9f140800000000000000
+      internalID: 4754072660375053906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 360
+        width: 33
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3042c6916273a3e0800000000000000
+      internalID: -2043664042429366209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 249
+        width: 49
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 984ea40a7e1d64090800000000000000
+      internalID: -8050516491121269623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 246
+        width: 127
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97c65a9a985a7180800000000000000
+      internalID: -9116877074620561508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 300
+        width: 46
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 427a0e7987c18d2f0800000000000000
+      internalID: -947976417291753692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Area04_Breach_FX_Front_Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 290
+        width: 46
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd29ba691a31b740800000000000000
+      internalID: 5165974128409783765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Area04_Breach_FX_Front_Sheet_0: 6937375993266350466
+      Area04_Breach_FX_Front_Sheet_1: 2889174013357291573
+      Area04_Breach_FX_Front_Sheet_10: -4391044605115002512
+      Area04_Breach_FX_Front_Sheet_11: -4570802233334040359
+      Area04_Breach_FX_Front_Sheet_12: -1038023469350037326
+      Area04_Breach_FX_Front_Sheet_13: 5103829112485228458
+      Area04_Breach_FX_Front_Sheet_14: 1506871112549094346
+      Area04_Breach_FX_Front_Sheet_15: -2912947314163272140
+      Area04_Breach_FX_Front_Sheet_16: 4031680379335121513
+      Area04_Breach_FX_Front_Sheet_17: 6617752824100716517
+      Area04_Breach_FX_Front_Sheet_18: 4754072660375053906
+      Area04_Breach_FX_Front_Sheet_19: -2043664042429366209
+      Area04_Breach_FX_Front_Sheet_2: 7850859582343875958
+      Area04_Breach_FX_Front_Sheet_20: -8050516491121269623
+      Area04_Breach_FX_Front_Sheet_21: -9116877074620561508
+      Area04_Breach_FX_Front_Sheet_22: -947976417291753692
+      Area04_Breach_FX_Front_Sheet_23: 5165974128409783765
+      Area04_Breach_FX_Front_Sheet_3: -1356263174490376266
+      Area04_Breach_FX_Front_Sheet_4: 7735299880251965260
+      Area04_Breach_FX_Front_Sheet_5: -7162424448342189939
+      Area04_Breach_FX_Front_Sheet_6: -6930360118075417260
+      Area04_Breach_FX_Front_Sheet_7: 7105055835330974465
+      Area04_Breach_FX_Front_Sheet_8: -6239626411964470578
+      Area04_Breach_FX_Front_Sheet_9: -7105673132281649985
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

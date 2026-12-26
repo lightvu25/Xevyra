@@ -13,15 +13,16 @@ MonoBehaviour:
   m_Name: ShopItem_Skin_Prism
   m_EditorClassIdentifier: Assembly-CSharp::ShopItemDefinition
   itemId: shop_skin_prism
-  displayName: Prism Void Skin
-  description: Crystalline prism chassis coating for Subject G-0.
-  icon: {fileID: 0}
+  displayName: Prism Parasite
+  description: Mutated violet-magenta crystal symbiote orbited by floating quantum
+    refraction shards.
+  icon: {fileID: 695539014603251178, guid: 0e83a806b6ccaa44d9d0208ca2021728, type: 3}
   category: 2
   shopTab: 2
   costType: 1
   costAmount: 120
   customCostText: 
-  costIcon: {fileID: 0}
+  costIcon: {fileID: -6800446978444421107, guid: 8b99daf0ffd210a439592b1f71368268, type: 3}
   realMoneyProductId: 
   iapProductType: 0
   storeProductIdAndroid: 
@@ -34,3 +35,5 @@ MonoBehaviour:
   - type: 4
     amount: 1
     itemId: skin_prism
+  lootPack: {fileID: 0}
+  lootRollsPerPurchase: 1

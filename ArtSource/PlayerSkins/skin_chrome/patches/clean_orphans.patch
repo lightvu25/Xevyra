@@ -1,0 +1,5 @@
+# Smooth 4 stray 1px corner pixels next to side gimbal notches
+set 5,13 3
+set 28,13 0
+set 5,16 2
+set 28,16 0

@@ -109,6 +109,39 @@ public class HazardActivation : MonoBehaviour, IHazardActivation, ISwitchable, I
         EvaluateAndApply(0f, checkOverlapOnActivate: false);
     }
 
+    /// <summary>
+    /// Configures activation mode and optional switch/phase parameters at runtime without reflection.
+    /// </summary>
+    public void ConfigureRuntime(
+        HazardActivationMode newMode,
+        float newPhaseOffset = 0f,
+        VelocityTier? newMinSafeTier = null,
+        bool? newPoweredByDefault = null,
+        bool? newInvertSwitchPower = null)
+    {
+        if (hazard == null)
+            hazard = GetComponent<Hazard>();
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (defaultBaseSprite == null && spriteRenderer != null)
+            defaultBaseSprite = spriteRenderer.sprite;
+
+        mode = newMode;
+        phaseOffset = newPhaseOffset;
+
+        if (newMinSafeTier.HasValue)
+            minimumSafeTier = newMinSafeTier.Value;
+        if (newPoweredByDefault.HasValue)
+            poweredByDefault = newPoweredByDefault.Value;
+        if (newInvertSwitchPower.HasValue)
+            invertSwitchPower = newInvertSwitchPower.Value;
+
+        isHaltedForDeath = false;
+        lastClockTime = 0f;
+        IsPowered = poweredByDefault;
+        EvaluateAndApply(0f, checkOverlapOnActivate: false);
+    }
+
     // ─────────────────────────────────────────────────────────────
     //  Pure Deterministic Evaluators (Unit-Testable)
     // ─────────────────────────────────────────────────────────────

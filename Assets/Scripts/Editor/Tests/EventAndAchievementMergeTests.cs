@@ -978,7 +978,7 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
         Button ctaBtn = CreateTestButton("Play", detailGo.transform);
 
         SetPrivateField(detailPopup, "closeButton", exitBtn);
-        SetPrivateField(detailPopup, "heroBannerImage", heroImg);
+        SetPrivateField(detailPopup, "eventBannerIconImage", heroImg);
         SetPrivateField(detailPopup, "titleText", detailTitle);
         SetPrivateField(detailPopup, "rulesDescriptionText", detailRules);
         SetPrivateField(detailPopup, "daysLeftText", detailDaysLeft);
@@ -1329,14 +1329,102 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
     }
 
     [Test]
+    public void UISpriteLoopAnimator_ReusesExistingUnityAnimator_SuspendsOnRuntimeFrames_AndResumesOnClearFrames()
+    {
+        var tex = new Texture2D(4, 4);
+        var frames3 = new List<Sprite>(3);
+        Sprite staticSprite = null;
+        RuntimeAnimatorController controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
+            "Assets/Animation/UI/CutsceneBlackBackground.controller");
+        bool createdTempController = false;
+        try
+        {
+            if (controller == null)
+            {
+                var tempCtrl = new UnityEditor.Animations.AnimatorController();
+                tempCtrl.AddLayer("Base Layer");
+                controller = tempCtrl;
+                createdTempController = true;
+            }
+
+            for (int i = 0; i < 3; i++)
+                frames3.Add(Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f)));
+            staticSprite = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f));
+
+            GameObject go = CreateTestGameObject("ReuseUnityAnimatorTest");
+            go.SetActive(false);
+            go.AddComponent<RectTransform>();
+            Image img = go.AddComponent<Image>();
+            Animator unityAnim = go.AddComponent<Animator>();
+            unityAnim.runtimeAnimatorController = controller;
+            UISpriteLoopAnimator loop = go.AddComponent<UISpriteLoopAnimator>();
+            SetPrivateField(loop, "useUnscaledTime", true);
+
+            go.SetActive(true);
+            InvokeLifecycleIfPresent(loop, "Awake");
+            InvokeLifecycleIfPresent(loop, "OnEnable");
+
+            Assert.IsTrue(loop.HasValidAnimator);
+            Assert.IsTrue(loop.IsUsingAnimator);
+            Assert.IsTrue(loop.IsPlaying);
+            Assert.IsTrue(unityAnim.enabled);
+            Assert.AreEqual(AnimatorUpdateMode.UnscaledTime, unityAnim.updateMode);
+            Assert.Greater(unityAnim.speed, 0f);
+
+            loop.Stop();
+            Assert.IsFalse(loop.IsPlaying);
+            Assert.AreEqual(0f, unityAnim.speed, 0.0001f);
+
+            loop.Play(resetFrame: true);
+            Assert.IsTrue(loop.IsPlaying);
+            Assert.Greater(unityAnim.speed, 0f);
+
+            // Runtime 2+ frames suspend the existing Animator and play sprite-frame loop
+            UISpriteLoopAnimator.Bind(img, frames3, null, fps: 10f);
+            Assert.IsFalse(loop.IsUsingAnimator);
+            Assert.IsFalse(unityAnim.enabled);
+            Assert.IsTrue(loop.IsPlaying);
+            Assert.AreSame(frames3[0], img.sprite);
+            loop.Advance(0.1f);
+            Assert.AreSame(frames3[1], img.sprite);
+
+            // Static fallback keeps the existing Animator suspended
+            UISpriteLoopAnimator.Bind(img, null, staticSprite, fps: 10f);
+            Assert.IsFalse(loop.IsUsingAnimator);
+            Assert.IsFalse(unityAnim.enabled);
+            Assert.AreSame(staticSprite, img.sprite);
+
+            // ClearFrames resumes the original Animator cleanly
+            loop.ClearFrames();
+            Assert.IsTrue(loop.IsUsingAnimator);
+            Assert.IsTrue(unityAnim.enabled);
+            Assert.IsTrue(loop.IsPlaying);
+        }
+        finally
+        {
+            for (int i = 0; i < frames3.Count; i++)
+            {
+                if (frames3[i] != null) UnityEngine.Object.DestroyImmediate(frames3[i]);
+            }
+            if (staticSprite != null) UnityEngine.Object.DestroyImmediate(staticSprite);
+            if (createdTempController && controller != null) UnityEngine.Object.DestroyImmediate(controller);
+            UnityEngine.Object.DestroyImmediate(tex);
+        }
+    }
+
+    [Test]
     public void EventBannerCardAndDetailPopup_BindAnimatedFrames_AndFallbackToStaticSprite()
     {
         var tex = new Texture2D(4, 4);
         var bgFrames = new List<Sprite>(3);
         var iconFrames = new List<Sprite>(3);
+        var defaultBgFrames = new List<Sprite>(2);
         Sprite staticBg = null;
+        Sprite defaultIconSprite = null;
         GameEventDefinition animatedDef = null;
         GameEventDefinition staticDef = null;
+        GameEventDefinition emptyVisualDef = null;
+        GameEventDefinition iconOnlyDef = null;
         try
         {
             for (int i = 0; i < 3; i++)
@@ -1344,7 +1432,10 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
                 bgFrames.Add(Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f)));
                 iconFrames.Add(Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f)));
             }
+            for (int i = 0; i < 2; i++)
+                defaultBgFrames.Add(Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f)));
             staticBg = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f));
+            defaultIconSprite = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f));
 
             animatedDef = ScriptableObject.CreateInstance<GameEventDefinition>();
             SetPrivateField(animatedDef, "eventId", "test_animated_banner");
@@ -1357,6 +1448,15 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
             SetPrivateField(staticDef, "eventId", "test_static_banner");
             SetPrivateField(staticDef, "title", "STATIC EVENT");
             SetPrivateField(staticDef, "bannerBackgroundSprite", staticBg);
+
+            emptyVisualDef = ScriptableObject.CreateInstance<GameEventDefinition>();
+            SetPrivateField(emptyVisualDef, "eventId", "test_empty_visual_banner");
+            SetPrivateField(emptyVisualDef, "title", "EMPTY VISUAL EVENT");
+
+            iconOnlyDef = ScriptableObject.CreateInstance<GameEventDefinition>();
+            SetPrivateField(iconOnlyDef, "eventId", "test_icon_only_banner");
+            SetPrivateField(iconOnlyDef, "title", "ICON ONLY EVENT");
+            SetPrivateField(iconOnlyDef, "bannerIconSprite", iconFrames[0]);
 
             EventBannerCardWidget card = CreateBannerTemplate("AnimatedEventCard", null);
             card.IconImage.rectTransform.sizeDelta = new Vector2(12f, 34f);
@@ -1383,21 +1483,98 @@ public class EventAndAchievementMergeTests : EconomyTestHarnessBase
             // Detail banner falls back cleanly to BannerBackgroundFrames when DetailBannerFrames is empty
             Assert.AreEqual(3, animatedDef.DetailBannerFrames.Count);
             Assert.AreSame(bgFrames[0], animatedDef.DetailBannerSprite);
+            // Icon-only events must NOT leak their icon sprite into DetailBannerSprite (background)
+            Assert.IsNull(iconOnlyDef.DetailBannerSprite, "DetailBannerSprite must not fall back to BannerIconSprite.");
 
             // Switching the same card to a static-only event stops the loop cleanly and applies static fallback
             card.Setup(staticDef, null);
             Assert.IsFalse(bgAnim.IsPlaying);
             Assert.AreSame(staticBg, card.BackgroundImage.sprite);
+
+            // EventDetailPopupUI sync: auto-resolves MaskBackground/Background (never Mask Image itself),
+            // binds both animated background + icon, and restores default scene animation when event has no custom art.
+            GameObject popupGo = CreateTestGameObject("DetailPopupBannerSyncTest");
+            popupGo.SetActive(false);
+            popupGo.AddComponent<RectTransform>();
+            EventDetailPopupUI popup = popupGo.AddComponent<EventDetailPopupUI>();
+
+            GameObject maskBgGo = CreateTestGameObject("MaskBackground", popupGo.transform);
+            RectTransform maskBgRect = maskBgGo.AddComponent<RectTransform>();
+            Image maskImg = maskBgGo.AddComponent<Image>();
+            maskBgGo.AddComponent<Mask>();
+
+            GameObject nestedBgGo = CreateTestGameObject("Background", maskBgGo.transform);
+            nestedBgGo.AddComponent<RectTransform>();
+            Image nestedBgImg = nestedBgGo.AddComponent<Image>();
+            nestedBgImg.sprite = defaultBgFrames[0];
+            UISpriteLoopAnimator defaultBgLoop = nestedBgGo.AddComponent<UISpriteLoopAnimator>();
+            SetPrivateField(defaultBgLoop, "frames", new List<Sprite>(defaultBgFrames));
+            SetPrivateField(defaultBgLoop, "framesPerSecond", 6f);
+
+            GameObject iconGo = CreateTestGameObject("HeroBanner", popupGo.transform);
+            RectTransform iconRect = iconGo.AddComponent<RectTransform>();
+            iconRect.sizeDelta = new Vector2(12f, 34f);
+            Image detailIconImg = iconGo.AddComponent<Image>();
+            detailIconImg.sprite = defaultIconSprite;
+
+            SetPrivateField(popup, "backdropLayer", maskBgRect);
+            SetPrivateField(popup, "eventBannerIconImage", detailIconImg);
+
+            Assert.AreSame(nestedBgImg, popup.EventBannerBackgroundImage,
+                "EventDetailPopupUI should resolve MaskBackground/Background rather than the Mask stencil Image.");
+            Assert.AreNotSame(maskImg, popup.EventBannerBackgroundImage);
+
+            InvokeLifecycleIfPresent(popup, "Awake");
+            popupGo.SetActive(true);
+            popup.BindEvent(animatedDef);
+
+            Assert.IsTrue(defaultBgLoop.IsPlaying);
+            Assert.AreEqual(3, defaultBgLoop.FrameCount);
+            Assert.AreEqual(10f, defaultBgLoop.FramesPerSecond, 0.001f);
+            Assert.AreSame(bgFrames[0], nestedBgImg.sprite);
+            defaultBgLoop.Advance(0.1f);
+            Assert.AreSame(bgFrames[1], nestedBgImg.sprite);
+
+            UISpriteLoopAnimator detailIconLoop = detailIconImg.GetComponent<UISpriteLoopAnimator>();
+            Assert.IsNotNull(detailIconLoop, "eventBannerIconImage should auto-bind UISpriteLoopAnimator.");
+            Assert.IsTrue(detailIconLoop.IsPlaying);
+            Assert.IsTrue(detailIconLoop.SetNativeSizeOnApply);
+            Assert.AreEqual(new Vector2(4f, 4f), iconRect.sizeDelta);
+            Assert.AreSame(iconFrames[0], detailIconImg.sprite);
+            detailIconLoop.Advance(0.2f);
+            Assert.AreSame(iconFrames[2], detailIconImg.sprite);
+
+            // Switch to static background only -> background updates to staticBg, icon restores default
+            popup.BindEvent(staticDef);
+            Assert.IsFalse(defaultBgLoop.IsPlaying);
+            Assert.AreSame(staticBg, nestedBgImg.sprite);
+            Assert.IsFalse(detailIconLoop.IsPlaying);
+            Assert.AreSame(defaultIconSprite, detailIconImg.sprite);
+            Assert.AreEqual(new Vector2(12f, 34f), iconRect.sizeDelta);
+
+            // Switch to empty-visual event -> restores default 2-frame Terminal Back loop at 6 FPS
+            popup.BindEvent(emptyVisualDef);
+            Assert.IsTrue(defaultBgLoop.IsPlaying);
+            Assert.AreEqual(2, defaultBgLoop.FrameCount);
+            Assert.AreEqual(6f, defaultBgLoop.FramesPerSecond, 0.001f);
+            Assert.AreSame(defaultBgFrames[0], nestedBgImg.sprite);
+            defaultBgLoop.Advance(0.17f);
+            Assert.AreSame(defaultBgFrames[1], nestedBgImg.sprite);
         }
         finally
         {
             if (animatedDef != null) UnityEngine.Object.DestroyImmediate(animatedDef);
             if (staticDef != null) UnityEngine.Object.DestroyImmediate(staticDef);
+            if (emptyVisualDef != null) UnityEngine.Object.DestroyImmediate(emptyVisualDef);
+            if (iconOnlyDef != null) UnityEngine.Object.DestroyImmediate(iconOnlyDef);
             if (staticBg != null) UnityEngine.Object.DestroyImmediate(staticBg);
+            if (defaultIconSprite != null) UnityEngine.Object.DestroyImmediate(defaultIconSprite);
             for (int i = 0; i < bgFrames.Count; i++)
                 if (bgFrames[i] != null) UnityEngine.Object.DestroyImmediate(bgFrames[i]);
             for (int i = 0; i < iconFrames.Count; i++)
                 if (iconFrames[i] != null) UnityEngine.Object.DestroyImmediate(iconFrames[i]);
+            for (int i = 0; i < defaultBgFrames.Count; i++)
+                if (defaultBgFrames[i] != null) UnityEngine.Object.DestroyImmediate(defaultBgFrames[i]);
             UnityEngine.Object.DestroyImmediate(tex);
         }
     }

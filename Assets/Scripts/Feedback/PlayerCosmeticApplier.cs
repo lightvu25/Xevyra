@@ -9,12 +9,16 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class PlayerCosmeticApplier : MonoBehaviour
 {
+    private static readonly int GlowColorId = Shader.PropertyToID("_GlowColor");
+    private static readonly int GlowIntensityId = Shader.PropertyToID("_GlowIntensity");
+
     [SerializeField] private SpriteRenderer targetRenderer;
     [SerializeField] private Animator targetAnimator;
 
     private Sprite defaultSprite;
     private Color defaultColor = Color.white;
     private RuntimeAnimatorController defaultAnimatorController;
+    private MaterialPropertyBlock glowPropertyBlock;
     private bool capturedDefaults;
     private bool isSubscribed;
 
@@ -94,20 +98,27 @@ public class PlayerCosmeticApplier : MonoBehaviour
             // Restore original Subject G-0 visuals when default skin is selected
             if (capturedDefaults)
             {
+                targetRenderer.enabled = true;
                 targetRenderer.sprite = defaultSprite;
                 targetRenderer.color = defaultColor;
                 if (targetAnimator != null)
                     targetAnimator.runtimeAnimatorController = defaultAnimatorController;
             }
+            ApplyGlowOverride(null);
             return;
         }
 
+        targetRenderer.enabled = true;
         if (skin.PlayerSprite != null)
             targetRenderer.sprite = skin.PlayerSprite;
         else if (capturedDefaults)
             targetRenderer.sprite = defaultSprite;
 
-        targetRenderer.color = skin.PlayerTint;
+        Color skinTint = skin.PlayerTint;
+        if (skinTint.a <= 0.001f)
+            skinTint.a = 1f;
+        targetRenderer.color = skinTint;
+        ApplyGlowOverride(skin);
 
         if (targetAnimator != null)
         {
@@ -115,6 +126,26 @@ public class PlayerCosmeticApplier : MonoBehaviour
                 ? skin.AnimatorOverride
                 : defaultAnimatorController;
         }
+    }
+
+    private void ApplyGlowOverride(CosmeticDefinition skin)
+    {
+        if (targetRenderer == null)
+            return;
+
+        if (skin != null && skin.OverrideGlowColor)
+        {
+            if (glowPropertyBlock == null)
+                glowPropertyBlock = new MaterialPropertyBlock();
+
+            glowPropertyBlock.Clear();
+            glowPropertyBlock.SetColor(GlowColorId, skin.GlowColor);
+            glowPropertyBlock.SetFloat(GlowIntensityId, skin.GlowIntensity);
+            targetRenderer.SetPropertyBlock(glowPropertyBlock);
+            return;
+        }
+
+        targetRenderer.SetPropertyBlock(null);
     }
 
     private void ResolveTargetsAndCaptureDefaults()
@@ -136,7 +167,10 @@ public class PlayerCosmeticApplier : MonoBehaviour
         if (!capturedDefaults && targetRenderer != null)
         {
             defaultSprite = targetRenderer.sprite;
-            defaultColor = targetRenderer.color;
+            Color captured = targetRenderer.color;
+            if (captured.a <= 0.001f)
+                captured.a = 1f;
+            defaultColor = captured;
             if (targetAnimator != null)
                 defaultAnimatorController = targetAnimator.runtimeAnimatorController;
             capturedDefaults = true;

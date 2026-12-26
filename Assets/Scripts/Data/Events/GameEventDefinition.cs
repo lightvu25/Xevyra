@@ -190,7 +190,7 @@ public class GameEventDefinition : ScriptableObject
         ? detailBannerSprite
         : (FirstValidSprite(detailBannerFrames) != null
             ? FirstValidSprite(detailBannerFrames)
-            : (BannerBackgroundSprite != null ? BannerBackgroundSprite : BannerIconSprite));
+            : BannerBackgroundSprite);
     public IReadOnlyList<Sprite> DetailBannerFrames => HasValidSprite(detailBannerFrames)
         ? detailBannerFrames
         : bannerBackgroundFrames;

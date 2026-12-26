@@ -13,47 +13,113 @@ MonoBehaviour:
   m_Name: RunnerModeConfig_Main
   m_EditorClassIdentifier: Assembly-CSharp::RunnerModeConfig
   defaultMode: 0
-  roomSourcePolicy: 0
-  proceduralMixChanceWhenHybrid: 0.5
+  roomSourcePolicy: 1
+  proceduralMixChanceWhenHybrid: 0.25
   roomTemplates:
   - roomId: RunnerRoom_01_UpToUp
     roomPrefab: {fileID: 5350868354112562096, guid: 6b081f1437eabcc439f4ebeed2d0576e, type: 3}
     weight: 1.2
     minRoomIndex: 1
+    maxRoomIndex: 5
     populationOverride: {fileID: 0}
-  - roomId: RunnerRoom_02_UpToUp
+  - roomId: RunnerRoom_02_UpToRight
     roomPrefab: {fileID: 7029668096076355560, guid: 3fa90cb4b8d374547a80eb85398da4ae, type: 3}
     weight: 1.2
     minRoomIndex: 1
+    maxRoomIndex: 5
     populationOverride: {fileID: 0}
-  - roomId: RunnerRoom_03_UpToRight
+  - roomId: RunnerRoom_03_RightToUp
     roomPrefab: {fileID: 8869981539563573644, guid: 719b4bd523c283e4490bf446333597cf, type: 3}
-    weight: 1
+    weight: 1.2
     minRoomIndex: 1
+    maxRoomIndex: 5
     populationOverride: {fileID: 0}
   - roomId: RunnerRoom_04_UpToLeft
     roomPrefab: {fileID: 1073458006983810607, guid: 4b27a230c3de840459fcd76d5a75eaed, type: 3}
-    weight: 1
+    weight: 1.2
     minRoomIndex: 1
+    maxRoomIndex: 5
     populationOverride: {fileID: 0}
-  - roomId: RunnerRoom_05_RightToUp
+  - roomId: RunnerRoom_05_LeftToUp
     roomPrefab: {fileID: 3115311506438065289, guid: 6e106d07e19038745a8792f26a3ab342, type: 3}
-    weight: 1
+    weight: 1.1
     minRoomIndex: 2
+    maxRoomIndex: 10
     populationOverride: {fileID: 0}
-  - roomId: RunnerRoom_06_LeftToUp
+  - roomId: RunnerRoom_06_RightToDown
     roomPrefab: {fileID: 2171899050990414188, guid: bc26c56faefab29408aca9dfad13bc1a, type: 3}
-    weight: 1
+    weight: 1.1
     minRoomIndex: 2
+    maxRoomIndex: 10
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_07_DownToRight
+    roomPrefab: {fileID: 7697332173376623843, guid: bb48c65f3cf99064bbbba802e2284f5f, type: 3}
+    weight: 1.1
+    minRoomIndex: 2
+    maxRoomIndex: 10
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_08_UpToRight
+    roomPrefab: {fileID: 3838069589237228188, guid: 78d971cbc4fc68c4db52bcc552d0cd18, type: 3}
+    weight: 1.1
+    minRoomIndex: 2
+    maxRoomIndex: 10
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_09_UpToLeft
+    roomPrefab: {fileID: 3866827712909572724, guid: 118ce381dbfcbf7458a7cbcdf917fb97, type: 3}
+    weight: 1
+    minRoomIndex: 5
+    maxRoomIndex: 0
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_10_LeftToDown
+    roomPrefab: {fileID: 2695152131424244842, guid: 20926d23083eac147b2c0b149261e382, type: 3}
+    weight: 1
+    minRoomIndex: 5
+    maxRoomIndex: 0
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_11_DownToLeft
+    roomPrefab: {fileID: 2704653289370332169, guid: e82a4fed6b3e61344a9bff4e2b9a8a40, type: 3}
+    weight: 1
+    minRoomIndex: 5
+    maxRoomIndex: 0
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_12_RightToUp
+    roomPrefab: {fileID: 1985771039162358211, guid: a310d094f258c7d4f9635a86cc8f4986, type: 3}
+    weight: 1
+    minRoomIndex: 5
+    maxRoomIndex: 0
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_13_UpToUp
+    roomPrefab: {fileID: 1091893854465102081, guid: 0ee91630fd5fbda499c662a7cbeb8ee3, type: 3}
+    weight: 1.6
+    minRoomIndex: 9
+    maxRoomIndex: 0
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_14_RightToDown
+    roomPrefab: {fileID: 3654450185187850703, guid: 3818e4ba20115d7468b63f11469c8849, type: 3}
+    weight: 1.6
+    minRoomIndex: 9
+    maxRoomIndex: 0
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_15_DownToRight
+    roomPrefab: {fileID: 6389615115705654294, guid: ebeafcda9b4a8e043b7720c82e8132e8, type: 3}
+    weight: 1.6
+    minRoomIndex: 9
+    maxRoomIndex: 0
+    populationOverride: {fileID: 0}
+  - roomId: RunnerRoom_16_LeftToUp
+    roomPrefab: {fileID: 161654822495835626, guid: 551658c6b27b2b348b6293bea44ccc75, type: 3}
+    weight: 1.6
+    minRoomIndex: 9
+    maxRoomIndex: 0
     populationOverride: {fileID: 0}
   proceduralRoomShellPrefab: {fileID: 5490547407967614033, guid: b3b79684c80c5de49acdf1c48ff91afe, type: 3}
   patternLibrary: {fileID: 11400000, guid: 67048146ce233994580ea494efa8155a, type: 2}
   earlyDifficultyProfile: {fileID: 11400000, guid: c5dca64a6409f994ab27ca1280f54389, type: 2}
   midDifficultyProfile: {fileID: 11400000, guid: 137bdf83b6e6a9e4ba671aa521a60b46, type: 2}
   lateDifficultyProfile: {fileID: 11400000, guid: 36c30b6df92aacf48977cca8b1b763b4, type: 2}
-  proceduralSizePreset: 2
-  overrideSlotCols: 4
-  overrideSlotRows: 7
+  proceduralSizePreset: 1
+  overrideSlotCols: 3
+  overrideSlotRows: 4
   throatLengthCells: 2
   lookaheadRooms: 1
   retainedPreviousRooms: 1

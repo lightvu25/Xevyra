@@ -1,0 +1,6 @@
+# Clean floating shards to 2-tone + remove outer-0
+set 2,8 2
+set 2,20 2
+set 3,21 1
+set 28,19 2
+set 19,22 1

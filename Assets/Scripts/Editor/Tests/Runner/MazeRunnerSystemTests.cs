@@ -6,6 +6,7 @@ using NUnit.Framework;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.TestTools;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 
@@ -117,8 +118,9 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
         Assert.IsNotNull(modeConfig.lateDifficultyProfile);
         Assert.IsNotNull(modeConfig.defaultPopulationProfile);
         Assert.IsNotNull(modeConfig.wallRuleTile, "RunnerModeConfig_Main must assign Wall Palette.asset.");
-        Assert.GreaterOrEqual(modeConfig.roomTemplates.Count, 6, "RunnerModeConfig_Main must register all 6 curated 17x29 thick-wall Runner room templates.");
-        Assert.AreEqual(MazeSizePreset.Large, modeConfig.proceduralSizePreset);
+        Assert.AreEqual(16, modeConfig.roomTemplates.Count, $"RunnerModeConfig_Main must register all 16 curated {RunnerRoomBlueprintCatalog.ExpectedWidth}x{RunnerRoomBlueprintCatalog.ExpectedHeight} 4-way Runner room templates.");
+        Assert.AreEqual(RunnerRoomSourcePolicy.PrefabPoolOnly, modeConfig.roomSourcePolicy, "RunnerModeConfig_Main must default to PrefabPoolOnly.");
+        Assert.AreEqual(MazeSizePreset.Medium, modeConfig.proceduralSizePreset);
         Assert.AreEqual(RunnerModeKind.Endless, modeConfig.defaultMode);
 
         Assert.Greater(popProfile.blockEntries.Count, 0);
@@ -126,6 +128,17 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
         Assert.Greater(popProfile.eventEntries.Count, 0);
         Assert.Greater(popProfile.pickupEntries.Count, 0);
         Assert.GreaterOrEqual(popProfile.roomPickupsRange.x, 40, "Default Runner population should spawn dense Coin trails.");
+
+        // Ensure zero duplicate entry IDs or prefabs between blockEntries and eventEntries
+        var blockIds = new HashSet<string>(popProfile.blockEntries.Select(e => e.entryId), StringComparer.Ordinal);
+        var blockPrefabs = new HashSet<GameObject>(popProfile.blockEntries.Select(e => e.prefab).Where(p => p != null));
+        for (int i = 0; i < popProfile.eventEntries.Count; i++)
+        {
+            RunnerSpawnEntry ev = popProfile.eventEntries[i];
+            Assert.IsFalse(blockIds.Contains(ev.entryId), $"Duplicate entryId '{ev.entryId}' across blockEntries and eventEntries.");
+            Assert.IsFalse(ev.prefab != null && blockPrefabs.Contains(ev.prefab),
+                $"Duplicate prefab '{ev.prefab?.name}' across blockEntries and eventEntries.");
+        }
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -308,24 +321,31 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
     }
 
     [Test]
-    public void CuratedThickWallRunnerRooms_AllSixPassStrictThickWallChecks_AndCoverAllPortalDirections()
+    public void CuratedRunnerCatalog_All16Rooms_PassStatefulValidator_AndHalfCenterAudit()
     {
+        Assert.AreEqual(16, RunnerRoomBlueprintCatalog.Specs.Length, "Catalog must contain exactly 16 curated 4-way rooms.");
+
         var seenEntryDirs = new HashSet<CardinalDirection>();
-        var runnerOpts = new MazeBlueprintValidationOptions
-        {
-            RequireExitOnStopCell = true,
-            RequireExitAtFarEnd = false,
-            RequireAllStarsBeforeExit = false,
-            AllowTopRimExit = false,
-            RequireThickWalls = true,
-            RequireZeroUntraversedFloor = true,
-            RequireSpawnFlushAgainstWall = true,
-            RequireNoStopOnTimedOrCollapsing = true,
-        };
+        var seenExitDirs = new HashSet<CardinalDirection>();
+
+        int hazardCount = 0, droneCount = 0, timedLaserCount = 0, switchLaserCount = 0;
+        int timedOverloadCount = 0, skateOverloadCount = 0;
+        int crackedCount = 0, brittleCount = 0, brakeCount = 0, failingCount = 0;
+        int gravityCount = 0, wedgeSlashCount = 0, wedgeBackslashCount = 0;
+        int vectorPadCount = 0, launcherCount = 0, switchOnCount = 0, switchOffCount = 0, gateCount = 0;
 
         for (int i = 0; i < RunnerRoomBlueprintCatalog.Specs.Length; i++)
         {
             RunnerRoomBlueprintCatalog.RunnerRoomSpec spec = RunnerRoomBlueprintCatalog.Specs[i];
+            bool valid = RunnerBlueprintValidator.Validate(in spec, out RunnerBlueprintValidationReport valReport);
+            Assert.IsTrue(valid, $"{spec.PrefabFileName} failed stateful validation: {string.Join("; ", valReport.Errors)}");
+            Assert.AreEqual(0, valReport.SoftLockCount, $"{spec.PrefabFileName} must have 0 soft-locks.");
+            Assert.AreEqual(valReport.CoinsTotal, valReport.CoinsReachable, $"{spec.PrefabFileName} must have 100% reachable coins.");
+            Assert.GreaterOrEqual(valReport.CorridorPercent, 40f, $"{spec.PrefabFileName} corridor% must be >= 40%.");
+            Assert.GreaterOrEqual(valReport.ShortestMoves, 7, $"{spec.PrefabFileName} ShortestMoves must be >= 7.");
+            Assert.GreaterOrEqual(valReport.CoinsTotal, 40, $"{spec.PrefabFileName} CoinsTotal must be >= 40.");
+            Assert.AreEqual(0, valReport.Warnings.Count, $"{spec.PrefabFileName} must emit 0 warnings (got: {string.Join("; ", valReport.Warnings)}).");
+
             string path = RunnerRoomBlueprintCatalog.GetPrefabPath(spec);
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             Assert.IsNotNull(prefab, $"Missing curated Runner room prefab at '{path}'.");
@@ -334,24 +354,227 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
             Assert.IsNotNull(ctrl, $"{path} missing RunnerRoomController.");
             Assert.IsNotNull(ctrl.StartNode, $"{path} missing StartNode.");
             Assert.IsNotNull(ctrl.GoalNode, $"{path} missing GoalNode.");
+            Assert.IsTrue(ctrl.HasBakedGameplayLayout, $"{path} must report HasBakedGameplayLayout == true.");
             Assert.AreEqual(spec.EntryDirection, ctrl.StartNode.PortalDirection, $"{path} StartNode PortalDirection mismatch.");
             Assert.AreEqual(spec.ExitDirection, ctrl.GoalNode.PortalDirection, $"{path} GoalNode PortalDirection mismatch.");
             seenEntryDirs.Add(ctrl.StartNode.PortalDirection);
+            seenExitDirs.Add(ctrl.GoalNode.PortalDirection);
 
             MazeGrid grid = ctrl.ExtractLogicalGridFromTilemap();
-            Assert.AreEqual(17, grid.Width, $"{path} width must be 17.");
-            Assert.AreEqual(29, grid.Height, $"{path} height must be 29.");
+            Assert.AreEqual(RunnerRoomBlueprintCatalog.ExpectedWidth, grid.Width, $"{path} width must be {RunnerRoomBlueprintCatalog.ExpectedWidth}.");
+            Assert.AreEqual(RunnerRoomBlueprintCatalog.ExpectedHeight, grid.Height, $"{path} height must be {RunnerRoomBlueprintCatalog.ExpectedHeight}.");
 
-            MazeBlueprintReport report = MazeBlueprintSolver.Solve(grid, in runnerOpts);
-            Assert.IsTrue(report.IsValid, $"{path} failed thick-wall validation: {string.Join("; ", report.Errors)}");
-            Assert.AreEqual(0, report.ThinWallCellCount, $"{path} must have 0 thin walls.");
-            Assert.AreEqual(0, report.UntraversedFloorCells.Count, $"{path} must have 0 untraversed floor cells.");
-            Assert.AreEqual(0, report.SoftLockedStops.Count, $"{path} must have 0 soft-locks.");
+            // Half-center audit on portals & all gameplay components / SpawnNodes
+            AssertHalfCenter(ctrl.StartNode.transform.position, $"{path}:StartNode");
+            AssertHalfCenter(ctrl.GoalNode.transform.position, $"{path}:GoalNode");
+
+            foreach (Collectible c in prefab.GetComponentsInChildren<Collectible>(true))
+                AssertHalfCenter(c.transform.position, $"{path}:{c.name}");
+
+            foreach (Hazard h in prefab.GetComponentsInChildren<Hazard>(true))
+            {
+                AssertHalfCenter(h.transform.position, $"{path}:{h.name}");
+                HazardActivation ha = h.GetComponent<HazardActivation>();
+                SentinelDronePatrol dp = h.GetComponent<SentinelDronePatrol>();
+                if (dp != null)
+                {
+                    droneCount++;
+                    Assert.AreEqual(DronePatrolMode.PingPong, dp.PatrolMode, $"{path}:{h.name} drone must use PingPong.");
+                }
+                else if (ha != null)
+                {
+                    if (h.name.StartsWith("PulseLaser", StringComparison.Ordinal))
+                    {
+                        if (ha.Mode == HazardActivationMode.SwitchControlled)
+                        {
+                            switchLaserCount++;
+                            var so = new SerializedObject(ha);
+                            Assert.IsTrue(so.FindProperty("poweredByDefault").boolValue, $"{path}:{h.name} SwitchControlled PulseLaser must default poweredByDefault=true.");
+                            Assert.IsFalse(so.FindProperty("invertSwitchPower").boolValue, $"{path}:{h.name} SwitchControlled PulseLaser must have invertSwitchPower=false.");
+                        }
+                        else if (ha.Mode == HazardActivationMode.TimedCycle)
+                        {
+                            timedLaserCount++;
+                        }
+                    }
+                    else if (h.name.StartsWith("OverloadedFloor", StringComparison.Ordinal))
+                    {
+                        if (ha.Mode == HazardActivationMode.TimedCycle) timedOverloadCount++;
+                        else if (ha.Mode == HazardActivationMode.SkateVelocityGate)
+                        {
+                            skateOverloadCount++;
+                            Assert.AreEqual(VelocityTier.Cruise, ha.MinimumSafeTier, $"{path}:{h.name} SkateVelocityGate must require VelocityTier.Cruise.");
+                        }
+                    }
+                }
+                else
+                {
+                    hazardCount++;
+                }
+            }
+
+            foreach (CrackedBlock k in prefab.GetComponentsInChildren<CrackedBlock>(true))
+            {
+                AssertHalfCenter(k.transform.position, $"{path}:{k.name}");
+                crackedCount++;
+            }
+            foreach (BrittleFloor b in prefab.GetComponentsInChildren<BrittleFloor>(true))
+            {
+                AssertHalfCenter(b.transform.position, $"{path}:{b.name}");
+                brittleCount++;
+            }
+            foreach (BrakeTile bt in prefab.GetComponentsInChildren<BrakeTile>(true))
+            {
+                AssertHalfCenter(bt.transform.position, $"{path}:{bt.name}");
+                brakeCount++;
+            }
+            foreach (FailingTile ft in prefab.GetComponentsInChildren<FailingTile>(true))
+            {
+                AssertHalfCenter(ft.transform.position, $"{path}:{ft.name}");
+                failingCount++;
+            }
+            foreach (GravityBlock gb in prefab.GetComponentsInChildren<GravityBlock>(true))
+            {
+                AssertHalfCenter(gb.transform.position, $"{path}:{gb.name}");
+                gravityCount++;
+            }
+            foreach (DeflectionWedge w in prefab.GetComponentsInChildren<DeflectionWedge>(true))
+            {
+                AssertHalfCenter(w.transform.position, $"{path}:{w.name}");
+                var so = new SerializedObject(w);
+                if (so.FindProperty("facing").enumValueIndex == (int)WedgeFacing.Slash) wedgeSlashCount++;
+                else wedgeBackslashCount++;
+            }
+            foreach (VectorPad vp in prefab.GetComponentsInChildren<VectorPad>(true))
+            {
+                AssertHalfCenter(vp.transform.position, $"{path}:{vp.name}");
+                vectorPadCount++;
+            }
+            foreach (VectorLauncher vl in prefab.GetComponentsInChildren<VectorLauncher>(true))
+            {
+                AssertHalfCenter(vl.transform.position, $"{path}:{vl.name}");
+                Assert.IsNotNull(vl.LandingTarget, $"{path}:{vl.name} missing LandingTarget.");
+                AssertHalfCenter(vl.LandingTarget.position, $"{path}:{vl.name}.LandingTarget");
+                var so = new SerializedObject(vl);
+                Assert.IsTrue(so.FindProperty("snapLandingToGridCell").boolValue, $"{path}:{vl.name} must enable snapLandingToGridCell.");
+                Assert.IsTrue(so.FindProperty("autoDirectionFromLanding").boolValue, $"{path}:{vl.name} must enable autoDirectionFromLanding.");
+                Assert.AreEqual((int)VelocityTier.KineticRam, so.FindProperty("launchTier").enumValueIndex, $"{path}:{vl.name} must launch at KineticRam.");
+                launcherCount++;
+            }
+            foreach (EnergyGate eg in prefab.GetComponentsInChildren<EnergyGate>(true))
+            {
+                AssertHalfCenter(eg.transform.position, $"{path}:{eg.name}");
+                var so = new SerializedObject(eg);
+                Assert.IsFalse(so.FindProperty("defaultOpen").boolValue, $"{path}:{eg.name} must default defaultOpen=false.");
+                Assert.IsFalse(so.FindProperty("invertPower").boolValue, $"{path}:{eg.name} must default invertPower=false.");
+                gateCount++;
+            }
+            foreach (CircuitSwitch cs in prefab.GetComponentsInChildren<CircuitSwitch>(true))
+            {
+                AssertHalfCenter(cs.transform.position, $"{path}:{cs.name}");
+                Assert.IsNotNull(cs.RawTargets);
+                Assert.GreaterOrEqual(cs.RawTargets.Length, 1, $"{path}:{cs.name} must link to >= 1 target.");
+                if (cs.Mode == SwitchMode.OneShotPowerOn) switchOnCount++;
+                else if (cs.Mode == SwitchMode.OneShotPowerOff) switchOffCount++;
+            }
+            RunnerSpawnNode[] nodes = prefab.GetComponentsInChildren<RunnerSpawnNode>(true);
+            Assert.That(nodes.Length, Is.InRange(2, 4), $"{path} must have 2-4 RunnerSpawnNodes.");
+            foreach (RunnerSpawnNode sn in nodes)
+                AssertHalfCenter(sn.transform.position, $"{path}:{sn.name}");
         }
 
-        Assert.IsTrue(seenEntryDirs.Contains(CardinalDirection.Up), "Curated Runner pool must include Up entry rooms.");
-        Assert.IsTrue(seenEntryDirs.Contains(CardinalDirection.Right), "Curated Runner pool must include Right entry rooms.");
-        Assert.IsTrue(seenEntryDirs.Contains(CardinalDirection.Left), "Curated Runner pool must include Left entry rooms.");
+        // All 4 cardinal entry & exit directions covered
+        foreach (CardinalDirection dir in new[] { CardinalDirection.Up, CardinalDirection.Right, CardinalDirection.Down, CardinalDirection.Left })
+        {
+            Assert.IsTrue(seenEntryDirs.Contains(dir), $"Catalog must include entry direction {dir}.");
+            Assert.IsTrue(seenExitDirs.Contains(dir), $"Catalog must include exit direction {dir}.");
+        }
+
+        // All 13 gameplay prefab types & activation modes present
+        Assert.Greater(hazardCount, 0, "Missing static Hazard.");
+        Assert.Greater(droneCount, 0, "Missing SentinelDronePatrol.");
+        Assert.Greater(timedLaserCount, 0, "Missing TimedCycle PulseLaser.");
+        Assert.Greater(switchLaserCount, 0, "Missing SwitchControlled PulseLaser.");
+        Assert.Greater(timedOverloadCount, 0, "Missing TimedCycle OverloadedFloor.");
+        Assert.Greater(skateOverloadCount, 0, "Missing SkateVelocityGate OverloadedFloor.");
+        Assert.Greater(crackedCount, 0, "Missing CrackedBlock.");
+        Assert.Greater(brittleCount, 0, "Missing BrittleFloor.");
+        Assert.Greater(brakeCount, 0, "Missing BrakeTile.");
+        Assert.Greater(failingCount, 0, "Missing FailingTile.");
+        Assert.Greater(gravityCount, 0, "Missing GravityBlock.");
+        Assert.Greater(wedgeSlashCount, 0, "Missing DeflectionWedge (Slash).");
+        Assert.Greater(wedgeBackslashCount, 0, "Missing DeflectionWedge (Backslash).");
+        Assert.Greater(vectorPadCount, 0, "Missing VectorPad.");
+        Assert.Greater(launcherCount, 0, "Missing VectorLauncher.");
+        Assert.Greater(switchOnCount, 0, "Missing CircuitSwitch (OneShotPowerOn).");
+        Assert.Greater(switchOffCount, 0, "Missing CircuitSwitch (OneShotPowerOff).");
+        Assert.Greater(gateCount, 0, "Missing EnergyGate.");
+    }
+
+    [Test]
+    public void CuratedRunnerCatalog_RealAssets_Simulate25RoomFourWayRun_ZeroDeadlockZeroOverlap()
+    {
+        RunnerModeConfig realConfig = AssetDatabase.LoadAssetAtPath<RunnerModeConfig>(RunnerAssetBootstrap.ModeConfigAssetPath);
+        Assert.IsNotNull(realConfig);
+        Assert.AreEqual(16, realConfig.roomTemplates.Count);
+        Assert.AreEqual(RunnerRoomSourcePolicy.PrefabPoolOnly, realConfig.roomSourcePolicy);
+
+        int[] seeds = { 10101, 424242, 987654 };
+        int totalDownTransitions = 0;
+
+        SetupRunnerRig(false, out MazeRunnerService runner, out LevelFlowController flow, out RuntimeTilemapMerger merger, out _, out PlayerMovement player);
+
+        for (int s = 0; s < seeds.Length; s++)
+        {
+            RunnerModeConfig cfgClone = TrackAsset(UnityEngine.Object.Instantiate(realConfig));
+            Transform roomsParent = CreateTestGameObject($"RealRunRooms_{s}").transform;
+            runner.ConfigureForTesting(cfgClone, flow, merger, null, roomsParent, fixedSeed: seeds[s]);
+
+            Assert.IsTrue(runner.StartRun(RunnerModeKind.Endless), $"Seed {seeds[s]} failed to start.");
+            AssertNoActiveRoomOverlap(runner, 1);
+
+            string prevTemplateId = ExtractTemplateIdFromRoomName(runner.CurrentRoom.name, runner.CurrentRoom.RoomNumber);
+
+            for (int step = 0; step < 25; step++)
+            {
+                RunnerRoomController cur = runner.CurrentRoom;
+                Assert.IsTrue(cur.HasBakedGameplayLayout, $"Seed {seeds[s]} room {cur.RoomNumber} should be a baked curated room.");
+                RunnerRoomController next = runner.ActiveRooms.FirstOrDefault(r => r.RoomNumber == cur.RoomNumber + 1);
+                Assert.IsNotNull(next, $"Seed {seeds[s]} lookahead room {cur.RoomNumber + 1} missing (deadlock).");
+
+                if (cur.ExitDirection == CardinalDirection.Down)
+                    totalDownTransitions++;
+
+                string nextTemplateId = ExtractTemplateIdFromRoomName(next.name, next.RoomNumber);
+                int eligibleCountForNext = cfgClone.roomTemplates.Count(t =>
+                    t.IsEligible(next.RoomNumber) &&
+                    t.roomPrefab.GetComponent<RunnerRoomController>().StartNode.PortalDirection == cur.ExitDirection);
+                if (eligibleCountForNext >= 2)
+                {
+                    Assert.AreNotEqual(prevTemplateId, nextTemplateId,
+                        $"Seed {seeds[s]} repeated template '{nextTemplateId}' consecutively at room {next.RoomNumber}.");
+                }
+                prevTemplateId = nextTemplateId;
+
+                cur.GoalNode.NotifyPlayerEntered(player);
+                next.StartNode.NotifyPlayerEntered(player);
+
+                AssertNoActiveRoomOverlap(runner, next.RoomNumber);
+            }
+
+            Assert.AreEqual(25, runner.ActiveSession.ClearedRooms, $"Seed {seeds[s]} did not clear all 25 rooms.");
+            runner.CleanupRunWorld();
+        }
+
+        Assert.GreaterOrEqual(totalDownTransitions, 1, "Across 3x25-room runs using real assets, at least one Down transition must occur.");
+    }
+
+    private static void AssertHalfCenter(Vector3 pos, string label)
+    {
+        float fx = pos.x - Mathf.Floor(pos.x);
+        float fy = pos.y - Mathf.Floor(pos.y);
+        Assert.AreEqual(0.5f, fx, 0.001f, $"{label} X={pos.x} must sit on .5 half-center.");
+        Assert.AreEqual(0.5f, fy, 0.001f, $"{label} Y={pos.y} must sit on .5 half-center.");
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -370,11 +593,16 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
 
         RunnerRoomController room1 = runner.ActiveRooms[0];
         RunnerRoomController room2 = runner.ActiveRooms[1];
-        Assert.AreEqual(17 * 29, room1.LogicalWidth * room1.LogicalHeight, "Large preset must yield 17x29 rooms (either Portrait or rotated 90 deg).");
-        Assert.IsTrue((room1.LogicalWidth == 17 && room1.LogicalHeight == 29) || (room1.LogicalWidth == 29 && room1.LogicalHeight == 17));
+        int expectedW = RunnerRoomBlueprintCatalog.ExpectedWidth;
+        int expectedH = RunnerRoomBlueprintCatalog.ExpectedHeight;
+        Assert.AreEqual(expectedW * expectedH, room1.LogicalWidth * room1.LogicalHeight, $"Curated 4-way Runner rooms must be {expectedW}x{expectedH}.");
+        Assert.IsTrue((room1.LogicalWidth == expectedW && room1.LogicalHeight == expectedH) || (room1.LogicalWidth == expectedH && room1.LogicalHeight == expectedW));
         Assert.Greater(runner.CarvedFloorCells.Count, 0, "Throat between Room 1 and Room 2 must be carved.");
 
-        // Confirm carved throat cells have no wall on globalWallTm
+        Assert.Greater(CountTilemapTiles(globalWallTm), 0, "Global WallTilemap must retain merged wall tiles after StartRun.");
+        Vector3Int entryBackWall = room1.WorldStartCell - ToStep3Int(room1.StartNode.PortalDirection);
+        Assert.IsTrue(globalWallTm.HasTile(entryBackWall), $"Room 1 entry back-wall {entryBackWall} must remain solid on globalWallTm.");
+
         foreach (Vector3Int carvedCell in runner.CarvedFloorCells)
         {
             Assert.IsFalse(globalWallTm.HasTile(carvedCell), $"Carved throat cell {carvedCell} should be open on global WallTilemap.");
@@ -406,6 +634,20 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
         Assert.IsTrue(room1 == null, "Room 1 beyond retainedPreviousRooms=1 must be destroyed.");
         Assert.AreEqual(3, runner.ActiveRooms.Count, "Active window should hold Room 2, Room 3, and Room 4.");
         Assert.AreEqual(4, runner.ActiveRooms[2].RoomNumber);
+    }
+
+    [Test]
+    public void StartRun_WithWiredLevelLoader_PreservesGlobalWallTilemap_AndSuppressesRunnerExitWarning()
+    {
+        SetupRunnerRig(false, out MazeRunnerService runner, out _, out _, out Tilemap globalWallTm, out _);
+
+        Assert.IsTrue(runner.StartRun(RunnerModeKind.Endless));
+        RunnerRoomController room1 = runner.ActiveRooms[0];
+
+        Assert.Greater(CountTilemapTiles(globalWallTm), 0, "Global WallTilemap must not be cleared by StartRunnerMode.");
+        Assert.IsFalse(room1.WallTilemap.gameObject.activeSelf, "Room 1 local WallTilemap should be deactivated after global merge.");
+        Assert.IsTrue(room1.BackgroundTilemap.gameObject.activeSelf, "Room 1 local BackgroundTilemap must stay active without a global background tilemap.");
+        LogAssert.NoUnexpectedReceived();
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -553,7 +795,8 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
         TMP_Text compTitle = CreateTestText("CompTitle", compObj.transform);
         TMP_Text coinsEarned = CreateTestText("CoinsEarned", compObj.transform);
         TMP_Text failTitle = CreateTestText("FailTitle", failObj.transform);
-        TMP_Text failReason = CreateTestText("FailReason", failObj.transform);
+        TMP_Text failRooms = CreateTestText("FailRooms", failObj.transform);
+        TMP_Text failCoins = CreateTestText("FailCoins", failObj.transform);
         Button nextBtn = CreateTestButton("NextBtn", compObj.transform);
         Button compRestartBtn = CreateTestButton("CompRestartBtn", compObj.transform);
         Button compMapBtn = CreateTestButton("CompMapBtn", compObj.transform);
@@ -566,7 +809,8 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
         SetPrivateField(resPanel, "completionTitleText", compTitle);
         SetPrivateField(resPanel, "coinsEarnedText", coinsEarned);
         SetPrivateField(resPanel, "failTitleText", failTitle);
-        SetPrivateField(resPanel, "failureReasonText", failReason);
+        SetPrivateField(resPanel, "failRoomsText", failRooms);
+        SetPrivateField(resPanel, "failCoinsText", failCoins);
         SetPrivateField(resPanel, "nextLevelButton", nextBtn);
         SetPrivateField(resPanel, "completionRestartButton", compRestartBtn);
         SetPrivateField(resPanel, "completionMapButton", compMapBtn);
@@ -578,9 +822,9 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
         resPanel.Show();
 
         Assert.IsTrue(failObj.activeSelf);
-        Assert.AreEqual("ROOMS CLEARED: 1", failTitle.text);
-        StringAssert.Contains("REACHED ROOM 2", failReason.text);
-        StringAssert.Contains("+15 COINS", failReason.text);
+        Assert.AreEqual("ROOM 2", failTitle.text);
+        Assert.AreEqual("CLEARED: 1", failRooms.text);
+        Assert.AreEqual("+15", failCoins.text);
 
         // Retry button restarts Runner mode
         retryBtn.onClick.Invoke();
@@ -594,6 +838,539 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
         Assert.IsFalse(runner.IsRunActive);
         Assert.AreEqual(LevelState.Idle, flow.CurrentState);
         Assert.IsTrue(starImgs[0].gameObject.activeSelf, "Story star visibility must restore after returning from Runner.");
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    //  6. Gameplay Runtime Helpers (Drone Rebind, Pooled Coin, Switch Laser)
+    // ─────────────────────────────────────────────────────────────
+
+    [Test]
+    public void BakedDrone_RebindOriginAfterRoomTranslation_PatrolsAroundStitchedPosition()
+    {
+        Assert.IsNotNull(dummyDronePrefab, "SentinelDrone.prefab must exist for drone rebind test.");
+
+        GameObject roomGo = CreateTestGameObject("BakedDroneRoom");
+        roomGo.transform.position = Vector3.zero;
+
+        GameObject droneGo = TrackAsset(UnityEngine.Object.Instantiate(dummyDronePrefab, roomGo.transform));
+        droneGo.transform.localPosition = Vector3.zero;
+
+        SentinelDronePatrol drone = droneGo.GetComponent<SentinelDronePatrol>();
+        Assert.IsNotNull(drone, "SentinelDrone.prefab must have SentinelDronePatrol component.");
+
+        InvokeLifecycleIfPresent(drone, "Awake");
+
+        roomGo.transform.position = new Vector3(20f, 30f, 0f);
+        drone.RebindOriginToCurrentTransform();
+        drone.OnLevelClockTick(0.5f, 0.5f);
+
+        Assert.GreaterOrEqual(drone.transform.position.x, 19.5f, "Drone X should patrol around translated room origin.");
+        Assert.GreaterOrEqual(drone.transform.position.y, 29.5f, "Drone Y should patrol around translated room origin.");
+    }
+
+    [Test]
+    public void PooledCoin_PrepareForRuntimeSpawn_ResetsOverriddenValueToDefault()
+    {
+        GameObject coinGo = CreateTestGameObject("PooledCoin");
+        BoxCollider2D col = coinGo.AddComponent<BoxCollider2D>();
+        col.isTrigger = true;
+        Collectible coin = coinGo.AddComponent<Collectible>();
+        InvokeLifecycleIfPresent(coin, "Awake");
+
+        Assert.AreEqual(1, coin.Value, "Default coin value should start at 1.");
+
+        coin.PrepareForRuntimeSpawn(new Vector3(1.5f, 1.5f, 0f), valueOverride: 5);
+        Assert.AreEqual(5, coin.Value, "Overridden pooled coin should report value 5.");
+
+        coin.PrepareForRuntimeSpawn(new Vector3(2.5f, 2.5f, 0f));
+        Assert.AreEqual(1, coin.Value, "Reused pooled coin without override must reset back to default value 1.");
+    }
+
+    [Test]
+    public void SwitchControlledLaser_OneShotPowerOff_DisablesLethality()
+    {
+        GameObject pulseLaserPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Gameplay/Hazard/PulseLaser.prefab");
+        GameObject laserGo;
+        if (pulseLaserPrefab != null)
+        {
+            laserGo = TrackAsset(UnityEngine.Object.Instantiate(pulseLaserPrefab));
+        }
+        else
+        {
+            laserGo = CreateTestGameObject("SyntheticPulseLaser");
+            laserGo.AddComponent<BoxCollider2D>().isTrigger = true;
+            laserGo.AddComponent<Hazard>();
+            laserGo.AddComponent<HazardActivation>();
+        }
+
+        HazardActivation activation = laserGo.GetComponent<HazardActivation>();
+        Assert.IsNotNull(activation, "PulseLaser must have a HazardActivation component.");
+
+        activation.ConfigureRuntime(
+            HazardActivationMode.SwitchControlled,
+            newPoweredByDefault: true,
+            newInvertSwitchPower: false);
+        Assert.IsTrue(activation.IsHazardGenerallyActive, "SwitchControlled laser powered by default should start active.");
+
+        activation.SetPowered(false);
+        Assert.IsFalse(activation.IsHazardGenerallyActive, "Powering off SwitchControlled laser must disable lethality.");
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    //  7. 4-Way Pacing Director, Down Transitions & Overlap-Safe Stitching
+    // ─────────────────────────────────────────────────────────────
+
+    [Test]
+    public void RunnerTemplateEntry_MaxRoomIndex_RetiresEarlyTemplatesAtHigherDepths()
+    {
+        GameObject dummyPrefab = CreateTrackedPrefab("TierTestRoom", _ => { });
+
+        var capped = new RunnerRoomTemplateEntry
+        {
+            roomId = "early_capped",
+            roomPrefab = dummyPrefab,
+            weight = 1f,
+            minRoomIndex = 1,
+            maxRoomIndex = 5,
+        };
+
+        Assert.IsTrue(capped.IsEligible(1), "Capped entry must be eligible at room 1.");
+        Assert.IsTrue(capped.IsEligible(5), "Capped entry must be eligible at maxRoomIndex (5).");
+        Assert.IsFalse(capped.IsEligible(6), "Capped entry must retire above maxRoomIndex (6).");
+
+        var uncapped = new RunnerRoomTemplateEntry
+        {
+            roomId = "late_uncapped",
+            roomPrefab = dummyPrefab,
+            weight = 1f,
+            minRoomIndex = 9,
+            maxRoomIndex = 0,
+        };
+
+        Assert.IsFalse(uncapped.IsEligible(8), "Uncapped entry must not be eligible before minRoomIndex (8).");
+        Assert.IsTrue(uncapped.IsEligible(9), "Uncapped entry must be eligible at minRoomIndex (9).");
+        Assert.IsTrue(uncapped.IsEligible(99), "Uncapped entry (maxRoomIndex=0) must remain eligible at room 99.");
+    }
+
+    [Test]
+    public void MazeRunnerService_DownDirectionTransition_StitchesAndSealsAirlockCleanly()
+    {
+        SetupRunnerRig(false, out MazeRunnerService runner, out LevelFlowController flow, out RuntimeTilemapMerger merger, out Tilemap globalWallTm, out PlayerMovement player);
+
+        GameObject room1Prefab = CreateDirectionalRoomPrefab("TPL_R_to_D", RunnerRoomBlueprintCatalog.ExpectedWidth, RunnerRoomBlueprintCatalog.ExpectedHeight, CardinalDirection.Right, CardinalDirection.Down);
+        GameObject room2Prefab = CreateDirectionalRoomPrefab("TPL_D_to_R", RunnerRoomBlueprintCatalog.ExpectedWidth, RunnerRoomBlueprintCatalog.ExpectedHeight, CardinalDirection.Down, CardinalDirection.Right);
+        GameObject room3Prefab = CreateDirectionalRoomPrefab("TPL_R_to_U", RunnerRoomBlueprintCatalog.ExpectedWidth, RunnerRoomBlueprintCatalog.ExpectedHeight, CardinalDirection.Right, CardinalDirection.Up);
+
+        RunnerModeConfig cfg = runner.ModeConfig;
+        cfg.roomSourcePolicy = RunnerRoomSourcePolicy.PrefabPoolOnly;
+        cfg.proceduralRoomShellPrefab = null;
+        cfg.lookaheadRooms = 1;
+        cfg.retainedPreviousRooms = 1;
+        cfg.throatLengthCells = 2;
+        cfg.roomTemplates.Clear();
+        cfg.roomTemplates.Add(MakeTemplateEntry("TPL_R_to_D", room1Prefab, 1f, 1, 1));
+        cfg.roomTemplates.Add(MakeTemplateEntry("TPL_D_to_R", room2Prefab, 1f, 2, 0));
+        cfg.roomTemplates.Add(MakeTemplateEntry("TPL_R_to_U", room3Prefab, 1f, 3, 0));
+
+        Transform roomsParent = CreateTestGameObject("DownTestRooms").transform;
+        runner.ConfigureForTesting(cfg, flow, merger, null, roomsParent, fixedSeed: 12345);
+
+        Assert.IsTrue(runner.StartRun(RunnerModeKind.Endless));
+        Assert.AreEqual(2, runner.ActiveRooms.Count, "Should spawn Room 1 and lookahead Room 2.");
+
+        RunnerRoomController room1 = runner.ActiveRooms[0];
+        RunnerRoomController room2 = runner.ActiveRooms[1];
+
+        Assert.AreEqual(CardinalDirection.Down, room1.ExitDirection);
+        Assert.AreEqual(CardinalDirection.Down, room2.StartNode.PortalDirection);
+        Assert.Less(room2.transform.position.y, room1.transform.position.y, "Room 2 must be stitched below Room 1 on Down transition.");
+
+        Vector3Int prevGoal = room1.WorldGoalCell;
+        Vector3Int expectedThroatCell = new Vector3Int(prevGoal.x, prevGoal.y - 2, 0);
+        Assert.IsTrue(runner.CarvedFloorCells.Contains(expectedThroatCell),
+            $"Vertical throat cell {expectedThroatCell} must be carved between Room 1 and Room 2.");
+
+        Vector3Int room2StartCell = room2.WorldStartCell;
+        Vector3Int airlockCell = room2StartCell - Vector3Int.down; // North entry border above StartNode on Down transit
+
+        room1.GoalNode.NotifyPlayerEntered(player);
+        Assert.IsTrue(runner.IsInThroatTransit);
+
+        room2.StartNode.NotifyPlayerEntered(player);
+        Assert.IsFalse(runner.IsInThroatTransit);
+        Assert.IsTrue(runner.SealedWallCells.Contains(airlockCell),
+            $"Down-entry North airlock cell {airlockCell} must be sealed after entering Room 2.");
+        Assert.IsTrue(globalWallTm.HasTile(airlockCell),
+            "Global WallTilemap must contain the sealed Down-entry airlock wall.");
+    }
+
+    [Test]
+    public void MazeRunnerService_ContinuousFourWayRun_25Rooms_NeverOverlapsOrRepeatsConsecutively()
+    {
+        SetupRunnerRig(false, out MazeRunnerService runner, out LevelFlowController flow, out RuntimeTilemapMerger merger, out _, out PlayerMovement player);
+
+        var specs = new (string id, CardinalDirection entry, CardinalDirection exit, int minIdx, int maxIdx)[]
+        {
+            // Entry: Up (4 templates)
+            ("U_to_R_Early", CardinalDirection.Up,    CardinalDirection.Right, 1, 5),
+            ("U_to_U_All",   CardinalDirection.Up,    CardinalDirection.Up,    1, 0),
+            ("U_to_L_All",   CardinalDirection.Up,    CardinalDirection.Left,  1, 0),
+            ("U_to_R_Late",  CardinalDirection.Up,    CardinalDirection.Right, 6, 0),
+            // Entry: Right (4 templates)
+            ("R_to_D_Early", CardinalDirection.Right, CardinalDirection.Down,  1, 5),
+            ("R_to_R_All",   CardinalDirection.Right, CardinalDirection.Right, 1, 0),
+            ("R_to_U_All",   CardinalDirection.Right, CardinalDirection.Up,    1, 0),
+            ("R_to_D_Late",  CardinalDirection.Right, CardinalDirection.Down,  6, 0),
+            // Entry: Down (4 templates)
+            ("D_to_R_Early", CardinalDirection.Down,  CardinalDirection.Right, 1, 5),
+            ("D_to_D_All",   CardinalDirection.Down,  CardinalDirection.Down,  1, 0),
+            ("D_to_L_All",   CardinalDirection.Down,  CardinalDirection.Left,  1, 0),
+            ("D_to_R_Late",  CardinalDirection.Down,  CardinalDirection.Right, 6, 0),
+            // Entry: Left (4 templates)
+            ("L_to_D_Early", CardinalDirection.Left,  CardinalDirection.Down,  1, 5),
+            ("L_to_L_All",   CardinalDirection.Left,  CardinalDirection.Left,  1, 0),
+            ("L_to_U_All",   CardinalDirection.Left,  CardinalDirection.Up,    1, 0),
+            ("L_to_D_Late",  CardinalDirection.Left,  CardinalDirection.Down,  6, 0),
+        };
+
+        Assert.AreEqual(16, specs.Length);
+
+        RunnerModeConfig cfg = runner.ModeConfig;
+        cfg.roomSourcePolicy = RunnerRoomSourcePolicy.PrefabPoolOnly;
+        cfg.proceduralRoomShellPrefab = null;
+        cfg.lookaheadRooms = 1;
+        cfg.retainedPreviousRooms = 1;
+        cfg.throatLengthCells = 2;
+        cfg.roomTemplates.Clear();
+
+        for (int i = 0; i < specs.Length; i++)
+        {
+            var s = specs[i];
+            GameObject prefab = CreateDirectionalRoomPrefab(s.id, RunnerRoomBlueprintCatalog.ExpectedWidth, RunnerRoomBlueprintCatalog.ExpectedHeight, s.entry, s.exit);
+            cfg.roomTemplates.Add(MakeTemplateEntry(s.id, prefab, 1f, s.minIdx, s.maxIdx));
+        }
+
+        Transform roomsParent = CreateTestGameObject("FourWayTestRooms").transform;
+        runner.ConfigureForTesting(cfg, flow, merger, null, roomsParent, fixedSeed: 77791);
+
+        Assert.IsTrue(runner.StartRun(RunnerModeKind.Endless));
+
+        int downTransitions = 0;
+        string prevTemplateId = ExtractTemplateIdFromRoomName(runner.CurrentRoom.name, runner.CurrentRoom.RoomNumber);
+        AssertNoActiveRoomOverlap(runner, 1);
+
+        for (int step = 0; step < 25; step++)
+        {
+            RunnerRoomController cur = runner.CurrentRoom;
+            RunnerRoomController next = runner.ActiveRooms.FirstOrDefault(r => r.RoomNumber == cur.RoomNumber + 1);
+            Assert.IsNotNull(next, $"Lookahead room {cur.RoomNumber + 1} must exist before clearing room {cur.RoomNumber}.");
+
+            if (cur.ExitDirection == CardinalDirection.Down)
+                downTransitions++;
+
+            string nextTemplateId = ExtractTemplateIdFromRoomName(next.name, next.RoomNumber);
+            int eligibleCountForNext = cfg.roomTemplates.Count(t =>
+                t.IsEligible(next.RoomNumber) &&
+                t.roomPrefab.GetComponent<RunnerRoomController>().StartNode.PortalDirection == cur.ExitDirection);
+            if (eligibleCountForNext >= 2)
+            {
+                Assert.AreNotEqual(prevTemplateId, nextTemplateId,
+                    $"Template '{nextTemplateId}' repeated consecutively at room {next.RoomNumber} despite {eligibleCountForNext} eligible candidates.");
+            }
+            prevTemplateId = nextTemplateId;
+
+            cur.GoalNode.NotifyPlayerEntered(player);
+            next.StartNode.NotifyPlayerEntered(player);
+
+            AssertNoActiveRoomOverlap(runner, next.RoomNumber);
+        }
+
+        Assert.AreEqual(25, runner.ActiveSession.ClearedRooms, "All 25 consecutive rooms must be cleared.");
+        Assert.GreaterOrEqual(downTransitions, 1, "4-way graph run must include at least one Down transition.");
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    //  8. Set-Piece-Aware Populator, VectorPad Orientation & Coin Sightlines
+    // ─────────────────────────────────────────────────────────────
+
+    [Test]
+    public void Populator_BakedSetPieceRoom_NeverOverlapsBakedEntities_AndRunsVarianceNodesDirectly()
+    {
+        MazeGrid grid = BuildCorridorRoomGrid(11, 11);
+        RunnerRoomController room = CreateSyntheticTestRoom(grid);
+
+        // Pre-baked Hazard at (5.5, 5.5) and Coin at (4.5, 5.5) — not spawned via SpawnTrackedEntity
+        GameObject bakedHazardGo = CreateTestGameObject("BakedHazard", room.transform);
+        bakedHazardGo.transform.position = new Vector3(5.5f, 5.5f, 0f);
+        bakedHazardGo.AddComponent<BoxCollider2D>().isTrigger = true;
+        bakedHazardGo.AddComponent<Hazard>();
+
+        GameObject bakedCoinGo = CreateTestGameObject("BakedCoin", room.transform);
+        bakedCoinGo.transform.position = new Vector3(4.5f, 5.5f, 0f);
+        bakedCoinGo.AddComponent<BoxCollider2D>().isTrigger = true;
+        bakedCoinGo.AddComponent<Collectible>();
+
+        Assert.IsTrue(room.HasBakedGameplayLayout, "Room with pre-baked Hazard/Coin must report HasBakedGameplayLayout == true.");
+
+        // Variance RunnerSpawnNode at (6.5, 5.5) with explicit coin override value = 5
+        GameObject nodeGo = CreateTestGameObject("BonusVaultCoinNode", room.transform);
+        nodeGo.transform.position = new Vector3(6.5f, 5.5f, 0f);
+        RunnerSpawnNode spawnNode = nodeGo.AddComponent<RunnerSpawnNode>();
+        spawnNode.allowedCategory = RunnerSpawnCategory.Pickup;
+        spawnNode.activationChance = 1f;
+        spawnNode.overrideCoinValue = 5;
+        spawnNode.prefabOverrides = new[] { dummyCoinPrefab };
+
+        var preExisting = new HashSet<GameObject>();
+        foreach (Transform child in room.transform)
+            preExisting.Add(child.gameObject);
+
+        GameObject popGo = CreateTestGameObject("Populator");
+        RuntimeLevelPopulator populator = popGo.AddComponent<RuntimeLevelPopulator>();
+
+        RunnerPopulationProfile profile = TrackAsset(ScriptableObject.CreateInstance<RunnerPopulationProfile>());
+        profile.enableBlocks = true;
+        profile.roomBlockTriggerChance = 1f;
+        profile.roomBlocksRange = new Vector2Int(5, 5);
+        profile.blockEntries.Add(MakeEntry("b", RunnerSpawnCategory.Block, dummyBlockPrefab, 1f, 1f, 1, 5, 1, 0, blocksSlide: true));
+
+        profile.enableEnemies = true;
+        profile.roomEnemyTriggerChance = 1f;
+        profile.roomEnemiesRange = new Vector2Int(5, 5);
+        profile.enemyEntries.Add(MakeEntry("e", RunnerSpawnCategory.Enemy, dummyHazardPrefab, 1f, 1f, 1, 5, 1, 0, blocksSlide: false));
+
+        profile.enablePickups = true;
+        profile.roomPickupsRange = new Vector2Int(20, 20);
+        profile.pickupEntries.Add(MakeEntry("c", RunnerSpawnCategory.Pickup, dummyCoinPrefab, 1f, 1f, 1, 20, 1, 0, blocksSlide: false));
+
+        profile.enableEvents = true;
+        profile.roomEventTriggerChance = 0f;
+        profile.roomEventsRange = new Vector2Int(1, 2);
+        profile.eventEntries.Add(MakeEntry("ev", RunnerSpawnCategory.Event, dummyEventPrefab, 1f, 1f, 1, 2, 1, 0, blocksSlide: false));
+
+        RunnerPopulationReport report = populator.PopulateRoom(room, grid, profile, roomNumber: 1, seed: 42);
+
+        Assert.AreEqual(0, report.BlocksSpawned, "Set-piece room must skip random block bulk scatter.");
+        Assert.AreEqual(0, report.EnemiesSpawned, "Set-piece room must skip random enemy bulk scatter.");
+        Assert.AreEqual(1, report.PickupsSpawned, "Set-piece room must spawn only the authored variance node coin.");
+
+        Collectible spawnedBonusCoin = null;
+        foreach (Transform child in room.transform)
+        {
+            if (preExisting.Contains(child.gameObject))
+                continue;
+
+            Vector2 pos = child.position;
+            Assert.IsFalse(Mathf.Abs(pos.x - 4.5f) < 0.1f && Mathf.Abs(pos.y - 5.5f) < 0.1f,
+                "Populator must never spawn over baked Coin at (4.5, 5.5).");
+            Assert.IsFalse(Mathf.Abs(pos.x - 5.5f) < 0.1f && Mathf.Abs(pos.y - 5.5f) < 0.1f,
+                "Populator must never spawn over baked Hazard at (5.5, 5.5).");
+
+            if (Mathf.Abs(pos.x - 6.5f) < 0.1f && Mathf.Abs(pos.y - 5.5f) < 0.1f)
+                spawnedBonusCoin = child.GetComponent<Collectible>();
+        }
+
+        Assert.IsNotNull(spawnedBonusCoin, "Expected variance Collectible spawned at (6.5, 5.5).");
+        Assert.AreEqual(5, spawnedBonusCoin.Value, "Spawned bonus coin must apply RunnerSpawnNode.overrideCoinValue = 5.");
+    }
+
+    [Test]
+    public void Populator_DynamicVectorPad_NeverPointsDirectlyIntoAdjacentWall()
+    {
+        GameObject vectorPadPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Gameplay/Interactive/VectorPad.prefab");
+        Assert.IsNotNull(vectorPadPrefab, "VectorPad.prefab must exist.");
+
+        MazeGrid grid = BuildCorridorRoomGrid(11, 11);
+        RunnerRoomController room = CreateSyntheticTestRoom(grid);
+
+        GameObject popGo = CreateTestGameObject("Populator");
+        RuntimeLevelPopulator populator = popGo.AddComponent<RuntimeLevelPopulator>();
+
+        RunnerPopulationProfile profile = TrackAsset(ScriptableObject.CreateInstance<RunnerPopulationProfile>());
+        profile.enableBlocks = false;
+        profile.enableEnemies = false;
+        profile.enablePickups = false;
+        profile.enableEvents = true;
+        profile.roomEventTriggerChance = 1f;
+        profile.roomEventsRange = new Vector2Int(3, 3);
+        profile.safeRadiusAroundPortals = 1;
+        profile.eventEntries.Add(MakeEntry("vp", RunnerSpawnCategory.Event, vectorPadPrefab, 1f, 1f, 3, 3, 1, 0, blocksSlide: false));
+
+        populator.PopulateRoom(room, grid, profile, roomNumber: 1, seed: 101);
+
+        VectorPad[] pads = room.GetComponentsInChildren<VectorPad>(true);
+        Assert.GreaterOrEqual(pads.Length, 1, "Expected at least 1 VectorPad to spawn.");
+
+        Vector2Int origin = room.WorldGridOriginOffset;
+        for (int i = 0; i < pads.Length; i++)
+        {
+            VectorPad pad = pads[i];
+            Vector2Int padCell = new Vector2Int(
+                Mathf.FloorToInt(pad.transform.position.x) - origin.x,
+                Mathf.FloorToInt(pad.transform.position.y) - origin.y);
+            Vector2Int step = ToStep2Int(pad.Direction);
+            Vector2Int nextCell = padCell + step;
+
+            Assert.IsTrue(grid.InBounds(nextCell) && grid.IsFloor(nextCell),
+                $"VectorPad at {padCell} faces {pad.Direction} directly into wall/out-of-bounds cell {nextCell}.");
+        }
+    }
+
+    [Test]
+    public void Populator_CoinTrails_AlignToHalfCentersAndPreferContiguousLines()
+    {
+        var grid = new MazeGrid(11, 11, MazeCell.Wall);
+        // 1-wide vertical corridor shaft (1,1..7)
+        for (int y = 1; y <= 7; y++)
+            grid.SetCell(1, y, MazeCell.Floor);
+        // 1-wide horizontal bridge (2..4,7)
+        for (int x = 2; x <= 4; x++)
+            grid.SetCell(x, 7, MazeCell.Floor);
+        // 3x3 pocket (5..7, 5..7)
+        for (int x = 5; x <= 7; x++)
+            for (int y = 5; y <= 7; y++)
+                grid.SetCell(x, y, MazeCell.Floor);
+        // 1-wide exit corridor (8..9,7) and (9,8..9)
+        grid.SetCell(8, 7, MazeCell.Floor);
+        grid.SetCell(9, 7, MazeCell.Floor);
+        grid.SetCell(9, 8, MazeCell.Floor);
+        grid.SetCell(9, 9, MazeCell.Floor);
+
+        grid.SetSpawn(new Vector2Int(1, 1));
+        grid.SetExit(new Vector2Int(9, 9));
+
+        RunnerRoomController room = CreateSyntheticTestRoom(grid);
+
+        GameObject popGo = CreateTestGameObject("Populator");
+        RuntimeLevelPopulator populator = popGo.AddComponent<RuntimeLevelPopulator>();
+
+        RunnerPopulationProfile profile = TrackAsset(ScriptableObject.CreateInstance<RunnerPopulationProfile>());
+        profile.enableBlocks = false;
+        profile.enableEnemies = false;
+        profile.enableEvents = false;
+        profile.enablePickups = true;
+        profile.roomPickupsRange = new Vector2Int(6, 6);
+        profile.pickupEntries.Add(MakeEntry("coin", RunnerSpawnCategory.Pickup, dummyCoinPrefab, 1f, 1f, 6, 6, 1, 0, blocksSlide: false));
+
+        RunnerPopulationReport report = populator.PopulateRoom(room, grid, profile, roomNumber: 1, seed: 77);
+        Assert.AreEqual(6, report.PickupsSpawned, "Expected exactly 6 coins spawned.");
+
+        Collectible[] coins = room.GetComponentsInChildren<Collectible>(true);
+        Assert.AreEqual(6, coins.Length);
+
+        Vector2Int origin = room.WorldGridOriginOffset;
+        var seenCells = new HashSet<Vector2Int>();
+        for (int i = 0; i < coins.Length; i++)
+        {
+            Vector3 pos = coins[i].transform.position;
+            Assert.AreEqual(0.5f, pos.x - Mathf.Floor(pos.x), 0.001f, $"Coin {i} X={pos.x} must align to .5 half-center.");
+            Assert.AreEqual(0.5f, pos.y - Mathf.Floor(pos.y), 0.001f, $"Coin {i} Y={pos.y} must align to .5 half-center.");
+
+            var cell = new Vector2Int(
+                Mathf.FloorToInt(pos.x) - origin.x,
+                Mathf.FloorToInt(pos.y) - origin.y);
+            Assert.IsTrue(seenCells.Add(cell), $"Duplicate coin cell detected at {cell}.");
+
+            bool isOneWide = (grid.IsWall(cell + Vector2Int.left) && grid.IsWall(cell + Vector2Int.right))
+                          || (grid.IsWall(cell + Vector2Int.up) && grid.IsWall(cell + Vector2Int.down));
+            Assert.IsTrue(isOneWide, $"Coin at {cell} must prioritize 1-wide corridor cells over pocket cells.");
+        }
+
+        Assert.IsFalse(seenCells.Contains(new Vector2Int(6, 6)), "Pocket interior cell (6,6) must not receive coins before 1-wide corridors.");
+    }
+
+    [Test]
+    public void RunnerBlueprintValidator_RejectsCoaxialDrone_AndRestingStopOnDroneSpan()
+    {
+        RunnerRoomBlueprintCatalog.RunnerRoomSpec MakeBaseSpec(string[] rows, RunnerRoomBlueprintCatalog.RunnerDroneSpec[] drones)
+        {
+            return new RunnerRoomBlueprintCatalog.RunnerRoomSpec
+            {
+                RoomIndex = 99,
+                Tier = 2,
+                PrefabFileName = "SyntheticDroneTest.prefab",
+                DisplayName = "Synthetic Drone Test",
+                EntryDirection = CardinalDirection.Up,
+                ExitDirection = CardinalDirection.Up,
+                Weight = 1f,
+                MinRoomIndex = 1,
+                MaxRoomIndex = 0,
+                Rows = rows,
+                Drones = drones,
+                SpawnNodes = new[]
+                {
+                    new RunnerRoomBlueprintCatalog.RunnerSpawnNodeSpec
+                    {
+                        NodeName = "N1",
+                        Cell = new Vector2Int(2, 2),
+                        AllowedCategory = RunnerSpawnCategory.Pickup,
+                        ActivationChance = 0.5f,
+                        PrefabPaths = new[] { RunnerRoomBlueprintCatalog.PrefabCoin },
+                    },
+                    new RunnerRoomBlueprintCatalog.RunnerSpawnNodeSpec
+                    {
+                        NodeName = "N2",
+                        Cell = new Vector2Int(2, 3),
+                        AllowedCategory = RunnerSpawnCategory.Pickup,
+                        ActivationChance = 0.5f,
+                        PrefabPaths = new[] { RunnerRoomBlueprintCatalog.PrefabCoin },
+                    },
+                },
+            };
+        }
+
+        // Case A: Coaxial (head-on) drone patrolling vertically inside the vertical shaft the player must slide along.
+        string[] coaxialRows = new string[RunnerRoomBlueprintCatalog.ExpectedHeight];
+        for (int r = 0; r < coaxialRows.Length; r++)
+            coaxialRows[r] = "#################";
+        for (int y = 1; y <= 21; y++)
+            coaxialRows[22 - y] = "########.########";
+        coaxialRows[22 - 1] = "########S########";
+        coaxialRows[22 - 21] = "########E########";
+
+        var coaxialSpec = MakeBaseSpec(coaxialRows, new[]
+        {
+            new RunnerRoomBlueprintCatalog.RunnerDroneSpec
+            {
+                Origin = new Vector2Int(8, 8),
+                EndOffset = new Vector2Int(0, 4),
+                PatrolMode = DronePatrolMode.PingPong,
+                CellsPerSecond = 2f,
+            },
+        });
+
+        bool coaxialValid = RunnerBlueprintValidator.Validate(in coaxialSpec, out RunnerBlueprintValidationReport coaxialReport);
+        Assert.IsFalse(coaxialValid, "Coaxial drone in corridor must fail validation.");
+        Assert.IsTrue(coaxialReport.Errors.Any(e => e.StartsWith("Gate 7A:", StringComparison.Ordinal)),
+            $"Expected Gate 7A error for coaxial drone, got: {string.Join(" | ", coaxialReport.Errors)}");
+
+        // Case B: Horizontal drone crossed vertically, BUT player lands on a wall stop inside the drone's span.
+        string[] stopOnSpanRows = new string[RunnerRoomBlueprintCatalog.ExpectedHeight];
+        for (int r = 0; r < stopOnSpanRows.Length; r++)
+            stopOnSpanRows[r] = "#################";
+        for (int y = 1; y <= 9; y++)
+            stopOnSpanRows[22 - y] = "########.########";
+        stopOnSpanRows[22 - 10] = "#####.........###"; // Drone span (5..11, 10) beneath wall #(8, 11) -> resting stop at (8, 10).
+        stopOnSpanRows[22 - 1] = "########S########";
+        stopOnSpanRows[22 - 21] = "########E########";
+        for (int y = 11; y <= 20; y++)
+            stopOnSpanRows[22 - y] = "#############.###";
+
+        var stopOnSpanSpec = MakeBaseSpec(stopOnSpanRows, new[]
+        {
+            new RunnerRoomBlueprintCatalog.RunnerDroneSpec
+            {
+                Origin = new Vector2Int(5, 10),
+                EndOffset = new Vector2Int(6, 0),
+                PatrolMode = DronePatrolMode.PingPong,
+                CellsPerSecond = 2f,
+            },
+        });
+
+        bool stopValid = RunnerBlueprintValidator.Validate(in stopOnSpanSpec, out RunnerBlueprintValidationReport stopReport);
+        Assert.IsFalse(stopValid, "Resting wall stop inside drone patrol span must fail validation.");
+        Assert.IsTrue(stopReport.Errors.Any(e => e.StartsWith("Gate 5B:", StringComparison.Ordinal)),
+            $"Expected Gate 5B error for resting stop on drone span, got: {string.Join(" | ", stopReport.Errors)}");
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -640,10 +1417,11 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
         SetPrivateField(merger, "globalWallTilemap", globalWallTm);
         SetPrivateField(merger, "globalBackgroundTilemap", globalBgTm);
         SetPrivateField(merger, "fillPadding", 1);
+        InvokeLifecycleIfPresent(merger, "Awake");
 
-        // Systems (Loader, Objective, Flow, Populator, Runner)
         GameObject sysGo = CreateTestGameObject("GameSystems");
         LevelLoader loader = sysGo.AddComponent<LevelLoader>();
+        SetPrivateField(loader, "tilemapMerger", merger);
         ObjectiveSystem objSys = sysGo.AddComponent<ObjectiveSystem>();
         flow = sysGo.AddComponent<LevelFlowController>();
         SetPrivateField(flow, "levelLoader", loader);
@@ -800,5 +1578,160 @@ public class MazeRunnerSystemTests : EconomyTestHarnessBase
             CardinalDirection.Left  => Vector3Int.left,
             _                       => Vector3Int.up,
         };
+    }
+
+    private static Vector2Int ToStep2Int(CardinalDirection dir)
+    {
+        return dir switch
+        {
+            CardinalDirection.Right => Vector2Int.right,
+            CardinalDirection.Down  => Vector2Int.down,
+            CardinalDirection.Left  => Vector2Int.left,
+            _                       => Vector2Int.up,
+        };
+    }
+
+    private GameObject CreateDirectionalRoomPrefab(
+        string prefabName,
+        int width,
+        int height,
+        CardinalDirection entryDir,
+        CardinalDirection exitDir)
+    {
+        GameObject roomGo = CreateTestGameObject(prefabName);
+        roomGo.SetActive(false);
+
+        LevelRoot root = roomGo.AddComponent<LevelRoot>();
+        RunnerRoomController room = roomGo.AddComponent<RunnerRoomController>();
+
+        GameObject gridGo = CreateTestGameObject("Grid", roomGo.transform);
+        Grid unityGrid = gridGo.AddComponent<Grid>();
+
+        GameObject wallGo = CreateTestGameObject("WallTilemap", gridGo.transform);
+        int wallLayer = LayerMask.NameToLayer("Wall");
+        if (wallLayer >= 0) wallGo.layer = wallLayer;
+        Tilemap wallTm = wallGo.AddComponent<Tilemap>();
+        wallGo.AddComponent<TilemapRenderer>();
+
+        GameObject bgGo = CreateTestGameObject("BackgroundTilemap", gridGo.transform);
+        int bgLayer = LayerMask.NameToLayer("Background");
+        if (bgLayer >= 0) bgGo.layer = bgLayer;
+        Tilemap bgTm = bgGo.AddComponent<Tilemap>();
+        bgGo.AddComponent<TilemapRenderer>();
+
+        GameObject startGo = CreateTestGameObject("StartNode", roomGo.transform);
+        startGo.AddComponent<BoxCollider2D>().isTrigger = true;
+        startGo.AddComponent<PlayerSpawnPoint>();
+        RunnerPortalNode startPortal = startGo.AddComponent<RunnerPortalNode>();
+
+        GameObject goalGo = CreateTestGameObject("GoalNode", roomGo.transform);
+        goalGo.AddComponent<BoxCollider2D>().isTrigger = true;
+        RunnerPortalNode goalPortal = goalGo.AddComponent<RunnerPortalNode>();
+
+        MazeGrid grid = BuildDirectionalRoomGrid(width, height, entryDir, exitDir);
+        room.BindInspectorReferences(root, unityGrid, wallTm, bgTm, startPortal, goalPortal);
+        room.StampProceduralGrid(grid, wallTile, bgTile, entryDir, exitDir);
+        room.InitializeForRoom(1, grid);
+        return roomGo;
+    }
+
+    private static MazeGrid BuildDirectionalRoomGrid(
+        int width,
+        int height,
+        CardinalDirection entryDir,
+        CardinalDirection exitDir)
+    {
+        var grid = new MazeGrid(width, height, MazeCell.Floor);
+        for (int x = 0; x < width; x++)
+        {
+            grid.SetCell(x, 0, MazeCell.Wall);
+            grid.SetCell(x, height - 1, MazeCell.Wall);
+        }
+        for (int y = 0; y < height; y++)
+        {
+            grid.SetCell(0, y, MazeCell.Wall);
+            grid.SetCell(width - 1, y, MazeCell.Wall);
+        }
+
+        int midX = width / 2;
+        int midY = height / 2;
+
+        // Entry outer border sits opposite the entry transit direction.
+        Vector2Int spawn = entryDir switch
+        {
+            CardinalDirection.Up    => new Vector2Int(midX, 1),
+            CardinalDirection.Down  => new Vector2Int(midX, height - 2),
+            CardinalDirection.Right => new Vector2Int(1, midY),
+            _                       => new Vector2Int(width - 2, midY),
+        };
+
+        // Exit outer border sits in the exit transit direction.
+        Vector2Int exit = exitDir switch
+        {
+            CardinalDirection.Up    => new Vector2Int(midX, height - 2),
+            CardinalDirection.Down  => new Vector2Int(midX, 1),
+            CardinalDirection.Right => new Vector2Int(width - 2, midY),
+            _                       => new Vector2Int(1, midY),
+        };
+
+        grid.SetSpawn(spawn);
+        grid.SetExit(exit);
+        return grid;
+    }
+
+    private static RunnerRoomTemplateEntry MakeTemplateEntry(
+        string roomId,
+        GameObject prefab,
+        float weight,
+        int minRoomIndex,
+        int maxRoomIndex)
+    {
+        return new RunnerRoomTemplateEntry
+        {
+            roomId = roomId,
+            roomPrefab = prefab,
+            weight = weight,
+            minRoomIndex = minRoomIndex,
+            maxRoomIndex = maxRoomIndex,
+        };
+    }
+
+    private static string ExtractTemplateIdFromRoomName(string roomName, int roomNumber)
+    {
+        string prefix = $"RunnerRoom_{roomNumber:D3}_";
+        return roomName.StartsWith(prefix, StringComparison.Ordinal)
+            ? roomName.Substring(prefix.Length)
+            : roomName;
+    }
+
+    private static int CountTilemapTiles(Tilemap tilemap)
+    {
+        if (tilemap == null)
+            return 0;
+
+        tilemap.CompressBounds();
+        int count = 0;
+        foreach (Vector3Int cell in tilemap.cellBounds.allPositionsWithin)
+        {
+            if (tilemap.HasTile(cell))
+                count++;
+        }
+        return count;
+    }
+
+    private static void AssertNoActiveRoomOverlap(MazeRunnerService runner, int roomNumber)
+    {
+        IReadOnlyList<RunnerRoomController> rooms = runner.ActiveRooms;
+        for (int i = 0; i < rooms.Count; i++)
+        {
+            for (int j = i + 1; j < rooms.Count; j++)
+            {
+                RectInt a = rooms[i].WorldCellBounds;
+                RectInt b = rooms[j].WorldCellBounds;
+                bool overlaps = a.xMin < b.xMax && a.xMax > b.xMin && a.yMin < b.yMax && a.yMax > b.yMin;
+                Assert.IsFalse(overlaps,
+                    $"At room {roomNumber}, active rooms '{rooms[i].name}' {a} and '{rooms[j].name}' {b} overlap.");
+            }
+        }
     }
 }

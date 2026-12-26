@@ -934,7 +934,7 @@ MonoBehaviour:
   iconImage: {fileID: 8989530517810075222}
   setIconNativeSize: 1
   titleText: {fileID: 526649213353081355}
-  dateText: {fileID: 526649213353081355}
+  dateText: {fileID: 2140855689535495382}
   rewardNumberText: {fileID: 726587365822519217}
   rewardIconImage: {fileID: 2244884433534885405}
   bannerButton: {fileID: 1634491118425789640}

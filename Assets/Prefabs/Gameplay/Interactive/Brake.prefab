@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2784345719520552133}
-  - component: {fileID: 6787468349214917308}
+  - component: {fileID: 1720960841985596358}
   - component: {fileID: 3943797636791306657}
   - component: {fileID: 875122119284525189}
   - component: {fileID: -2628713434706142547}
@@ -36,7 +36,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &6787468349214917308
+--- !u!212 &1720960841985596358
 SpriteRenderer:
   serializedVersion: 2
   m_ObjectHideFlags: 0
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4283394784832939362, guid: acc7dbc4b13230c41b60f1598cc1d383, type: 3}
+  m_Sprite: {fileID: 1604066099, guid: 8ce60ef711736db4b83b33b004015308, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -159,7 +159,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 1}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5

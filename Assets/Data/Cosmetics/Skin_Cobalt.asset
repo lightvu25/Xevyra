@@ -13,11 +13,15 @@ MonoBehaviour:
   m_Name: Skin_Cobalt
   m_EditorClassIdentifier: Assembly-CSharp::CosmeticDefinition
   cosmeticId: skin_cobalt
-  displayName: Cobalt Core
-  description: Cool cobalt chassis tint for Subject G-0.
+  displayName: Cryo-Arachnid
+  description: Angular cryo-ceramic spider carapace with four magnetic grapple claws
+    and a pulsing cyan optic.
   category: 0
   isDefaultUnlocked: 0
-  icon: {fileID: 2104871234969671618, guid: b9f400740ed6490449ce0dca9c483974, type: 3}
-  playerSprite: {fileID: 2104871234969671618, guid: b9f400740ed6490449ce0dca9c483974, type: 3}
-  playerTint: {r: 0.35, g: 0.78, b: 1, a: 1}
-  animatorOverride: {fileID: 0}
+  icon: {fileID: -467245831615387014, guid: dc6886cdf7a147343b2c08833cca5c49, type: 3}
+  playerSprite: {fileID: -467245831615387014, guid: dc6886cdf7a147343b2c08833cca5c49, type: 3}
+  playerTint: {r: 1, g: 1, b: 1, a: 1}
+  animatorOverride: {fileID: 22100000, guid: 1f505a260f69d774d91a7e7fdd3fc325, type: 2}
+  overrideGlowColor: 1
+  glowColor: {r: 0.86, g: 0.98, b: 1.12, a: 1}
+  glowIntensity: 1.25

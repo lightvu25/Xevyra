@@ -1,0 +1,18 @@
+# Alternate centered thruster exhaust streaks & clean inner laser core glint
+fill 0,26,32,6 .
+at 7,26
+232....2332....131
+at 7,27
+232....2332....131
+at 7,28
+22.....2332.....11
+at 7,29
+22......33......11
+at 15,30
+33
+at 15,31
+22
+# Crisp white optical glint pulse inside red lens
+set 15,12 2
+set 16,12 2
+set 14,13 2

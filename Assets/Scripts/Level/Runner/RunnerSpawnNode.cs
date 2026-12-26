@@ -19,4 +19,24 @@ public class RunnerSpawnNode : MonoBehaviour
 
     [Tooltip("Optional custom prefab candidates specific to this anchor (falls back to RunnerPopulationProfile pool when empty).")]
     public GameObject[] prefabOverrides;
+
+    [Header("Optional Typed Parameter Overrides")]
+    [Tooltip("When > 0, overrides spawned Collectible value (e.g. 5 for bonus vault coin).")]
+    [Min(0)] public int overrideCoinValue = 0;
+
+    [Header("Drone Route Override (SentinelDrone)")]
+    public bool useDronePatrolOverride = false;
+    public Vector2Int dronePatrolOffset = Vector2Int.zero;
+    [Min(0f)] public float droneSpeedOverride = 0f;
+    [Min(0f)] public float droneStartDelayOverride = 0f;
+
+    [Header("Hazard Activation Override (PulseLaser / OverloadedFloor)")]
+    public bool useHazardConfigOverride = false;
+    public HazardActivationMode hazardModeOverride = HazardActivationMode.TimedCycle;
+    public float hazardPhaseOffsetOverride = 0f;
+    public VelocityTier hazardMinSafeTierOverride = VelocityTier.Cruise;
+
+    [Header("VectorPad Direction Override")]
+    public bool useVectorPadDirectionOverride = false;
+    public CardinalDirection vectorPadDirectionOverride = CardinalDirection.Up;
 }

@@ -1,0 +1,8 @@
+# Lift gyro sphere (rows 2..24) up 1px above anchored cradle feet (y=25..28)
+move 0,2,32,23 by 0,-1
+# Clean titanium collar neck on vacated row 24 (no outer 0)
+at 7,24
+111111111111111111
+# Pan red laser optic 1px LEFT inside dark socket (rows 10..16, cols 12..21)
+move 12,10,9,7 by -1,0
+fill 20,10,1,7 0

@@ -1,0 +1,13 @@
+# Peak cryo surge: bright side vents on thorax + cyan static on upper leg joints
+set 9,10 3
+set 9,11 3
+set 22,10 3
+set 22,11 3
+at 2,22
+331
+at 9,22
+331
+at 20,22
+133
+at 26,22
+133

@@ -598,6 +598,7 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
     private void ResizeTab(Button button, bool selected)
     {
         if (button == null) return;
+        UIButtonStateVisual.TrySetSelected(button, selected);
         if (!(button.transform is RectTransform rectTransform)) return;
 
         if (!defaultTabSizes.TryGetValue(button, out Vector2 defaultSize))

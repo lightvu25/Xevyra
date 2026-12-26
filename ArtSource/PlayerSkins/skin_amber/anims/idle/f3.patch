@@ -1,0 +1,18 @@
+# Settle back to neutral height (from f0) with lingering thermal glow on lower orb & claw tips
+at 13,20
+233332
+at 12,21
+23333332
+at 13,22
+223322
+# Warm heat glow lags down onto mandible tips (rows 26..28)
+set 4,26 3
+set 5,26 3
+set 26,26 2
+set 25,27 3
+set 26,27 2
+# Slightly dim dorsal slit as it closes
+at 15,4
+232
+at 15,5
+222

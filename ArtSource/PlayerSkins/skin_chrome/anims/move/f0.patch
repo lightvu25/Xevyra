@@ -1,0 +1,24 @@
+# Shift gyro body up 1px & convert cradle feet into twin aerodynamic thruster nozzles
+move 0,2,32,23 by 0,-1
+fill 0,24,32,8 .
+# Streamline top bezel into +Y ceramic cowl (y=1..3)
+fill 0,1,32,2 .
+at 13,1
+222111
+at 9,2
+22222221111111
+# Twin thruster nozzles + crisp centered white/crimson exhaust plumes downward (-Y, y=24..30)
+at 7,24
+222111111111111111
+at 6,25
+222111..2332..111111
+at 7,26
+222....2332....111
+at 7,27
+232....2332....131
+at 7,28
+22......33......11
+at 15,29
+33
+at 15,30
+22

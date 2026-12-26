@@ -1,0 +1,14 @@
+# Lift top crystal crown (rows 2..8, cols 5..27) up 1px & keep row 8 connected (no outer 0)
+move 5,2,22,7 by 0,-1
+at 7,8
+221111122111112211
+# Float all 4 orbital quantum shards up 1px
+move 2,8,3,3 by 0,-1
+move 27,8,3,3 by 0,-1
+move 2,19,3,3 by 0,-1
+move 27,19,3,3 by 0,-1
+# Expand white-pink prism eye brightness vertically
+at 14,11
+3333
+at 14,18
+3333

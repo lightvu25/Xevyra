@@ -1,0 +1,82 @@
+{
+  "frames": [
+    {
+      "filename": "move 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "duration": 80
+    },
+    {
+      "filename": "move 1",
+      "frame": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 32,
+        "h": 32
+      },
+      "duration": 80
+    }
+  ],
+  "meta": {
+    "app": "pixelsmith",
+    "version": "1.6.0",
+    "image": "move.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 64,
+      "h": 32
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "move",
+        "from": 0,
+        "to": 1,
+        "direction": "forward"
+      }
+    ],
+    "pixelsmith": {
+      "cellWidth": 32,
+      "cellHeight": 32,
+      "columns": 2,
+      "ppu": 32,
+      "pivot": "center",
+      "loop": true,
+      "events": [],
+      "palette": [
+        "#141c2d",
+        "#4a5d94",
+        "#c2d2eb",
+        "#33ebff"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Smooth 5 stray 1px specks below prism core
+set 15,18 2
+set 16,18 2
+set 17,18 2
+set 14,21 2
+set 17,21 2

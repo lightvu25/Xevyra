@@ -1,0 +1,45 @@
+{
+  "name": "idle",
+  "master": "../../sprites/master.pgrid",
+  "style": "limited",
+  "loop": true,
+  "anchor": "bottom",
+  "ground_policy": "fixed_floor",
+  "root_motion": false,
+  "ppu": 32,
+  "pivot": "center",
+  "checks": {},
+  "frames": [
+    {
+      "id": "f0",
+      "kind": "key",
+      "base": "master",
+      "duration_ms": 180,
+      "note": "Neutral anchored crystal cluster."
+    },
+    {
+      "id": "f1",
+      "kind": "key",
+      "base": "f0",
+      "patch": "f1.patch",
+      "duration_ms": 140,
+      "note": "Inhale: upper crystal crown & 4 quantum shards levitate 1px up."
+    },
+    {
+      "id": "f2",
+      "kind": "key",
+      "base": "f1",
+      "patch": "f2.patch",
+      "duration_ms": 160,
+      "note": "Peak: shards expand outward 1px and prism core flashes spectral white."
+    },
+    {
+      "id": "f3",
+      "kind": "key",
+      "base": "f0",
+      "patch": "f3.patch",
+      "duration_ms": 140,
+      "note": "Exhale: crystal crown settles while shards lag inward & shimmer."
+    }
+  ]
+}

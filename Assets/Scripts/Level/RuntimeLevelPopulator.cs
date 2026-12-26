@@ -101,6 +101,8 @@ public class RuntimeLevelPopulator : MonoBehaviour
         HashSet<Vector2Int> exactPortalCells = BuildPortalRadiusSet(workGrid, radius: 0);
         HashSet<Vector2Int> protectedSafeCells = BuildPortalRadiusSet(workGrid, safeRadius);
         var occupiedCells = new HashSet<Vector2Int>(exactPortalCells);
+        room.CollectBakedOccupiedCells(occupiedCells);
+        bool isSetPieceRoom = room.HasBakedGameplayLayout;
 
         // Tier 1 quotas
         int blockQuota = RollCategoryQuota(
@@ -167,8 +169,16 @@ public class RuntimeLevelPopulator : MonoBehaviour
             occupiedCells,
             exactPortalCells,
             requireExitStop,
+            bypassCategoryQuotas: isSetPieceRoom,
             rng,
             ref report);
+
+        // Curated set-piece rooms with baked gameplay layouts only run explicit variance nodes.
+        if (isSetPieceRoom)
+        {
+            room.RefreshLevelRootCaches();
+            return report;
+        }
 
         // Pass 2: Events on open floor cells outside portal safe-zone
         SpawnCategoryOnFloorCells(
@@ -309,6 +319,7 @@ public class RuntimeLevelPopulator : MonoBehaviour
         HashSet<Vector2Int> occupiedCells,
         HashSet<Vector2Int> exactPortalCells,
         bool requireExitStop,
+        bool bypassCategoryQuotas,
         System.Random rng,
         ref RunnerPopulationReport report)
     {
@@ -340,6 +351,40 @@ public class RuntimeLevelPopulator : MonoBehaviour
             if (!workGrid.InBounds(cell) || !workGrid.IsFloor(cell) || exactPortalCells.Contains(cell) || occupiedCells.Contains(cell))
                 continue;
 
+            if (bypassCategoryQuotas)
+            {
+                if (node.prefabOverrides == null || node.prefabOverrides.Length == 0)
+                    continue;
+
+                GameObject customPrefab = PickNonNullPrefab(node.prefabOverrides, rng);
+                if (customPrefab == null)
+                    continue;
+
+                RunnerSpawnCategory overrideCat = node.allowedCategory != RunnerSpawnCategory.Any
+                    ? node.allowedCategory
+                    : InferCategoryFromPrefab(customPrefab);
+
+                if (TrySpawnAtCell(
+                    customPrefab,
+                    overrideCat,
+                    blocksSlideTraversal: BlocksSlideAsSolidWall(customPrefab),
+                    room,
+                    workGrid,
+                    originWorld,
+                    profile,
+                    cell,
+                    occupiedCells,
+                    requireExitStop,
+                    rng,
+                    ref report,
+                    activeNode: node))
+                {
+                    if (remainingQuotas.ContainsKey(overrideCat))
+                        remainingQuotas[overrideCat] = Mathf.Max(0, remainingQuotas[overrideCat] - 1);
+                }
+                continue;
+            }
+
             RunnerSpawnCategory chosenCat = ResolveCategoryForNode(node.allowedCategory, remainingQuotas, pools, rng);
             if (chosenCat == RunnerSpawnCategory.Any)
                 continue;
@@ -350,7 +395,7 @@ public class RuntimeLevelPopulator : MonoBehaviour
                 if (customPrefab != null && TrySpawnAtCell(
                     customPrefab,
                     chosenCat,
-                    blocksSlideTraversal: chosenCat == RunnerSpawnCategory.Block,
+                    blocksSlideTraversal: BlocksSlideAsSolidWall(customPrefab),
                     room,
                     workGrid,
                     originWorld,
@@ -359,7 +404,8 @@ public class RuntimeLevelPopulator : MonoBehaviour
                     occupiedCells,
                     requireExitStop,
                     rng,
-                    ref report))
+                    ref report,
+                    activeNode: node))
                 {
                     remainingQuotas[chosenCat] = Mathf.Max(0, remainingQuotas[chosenCat] - 1);
                 }
@@ -384,7 +430,8 @@ public class RuntimeLevelPopulator : MonoBehaviour
                 occupiedCells,
                 requireExitStop,
                 rng,
-                ref report))
+                ref report,
+                activeNode: node))
             {
                 candidate.SpawnedCount++;
                 pool[idx] = candidate;
@@ -467,7 +514,8 @@ public class RuntimeLevelPopulator : MonoBehaviour
         HashSet<Vector2Int> occupiedCells,
         bool requireExitStop,
         System.Random rng,
-        ref RunnerPopulationReport report)
+        ref RunnerPopulationReport report,
+        RunnerSpawnNode activeNode = null)
     {
         if (prefab == null || !workGrid.IsFloor(cell))
             return false;
@@ -515,14 +563,56 @@ public class RuntimeLevelPopulator : MonoBehaviour
             return false;
         }
 
-        if (category == RunnerSpawnCategory.Enemy)
+        if (activeNode != null && activeNode.overrideCoinValue > 0)
         {
-            SentinelDronePatrol drone = instance.GetComponent<SentinelDronePatrol>();
-            if (drone != null)
+            Collectible collectible = instance.GetComponent<Collectible>();
+            if (collectible != null)
+                collectible.PrepareForRuntimeSpawn(worldPos, activeNode.overrideCoinValue);
+        }
+
+        SentinelDronePatrol drone = instance.GetComponent<SentinelDronePatrol>();
+        if (drone != null)
+        {
+            float? speedOverride = activeNode != null && activeNode.droneSpeedOverride > 0f
+                ? activeNode.droneSpeedOverride
+                : (float?)null;
+            float? delayOverride = activeNode != null && activeNode.droneStartDelayOverride > 0f
+                ? activeNode.droneStartDelayOverride
+                : (float?)null;
+
+            if (activeNode != null && activeNode.useDronePatrolOverride && activeNode.dronePatrolOffset != Vector2Int.zero)
+            {
+                Vector2Int[] offsets = IsDroneOffsetUnobstructed(workGrid, cell, activeNode.dronePatrolOffset)
+                    ? new[] { Vector2Int.zero, activeNode.dronePatrolOffset }
+                    : ComputeUnobstructedDroneOffsets(workGrid, cell, profile.maxDronePatrolSpan, rng);
+                drone.ConfigureRuntimeRoute(worldPos, offsets, DronePatrolMode.PingPong, speedOverride, delayOverride);
+            }
+            else if (category == RunnerSpawnCategory.Enemy || speedOverride.HasValue || delayOverride.HasValue)
             {
                 Vector2Int[] offsets = ComputeUnobstructedDroneOffsets(workGrid, cell, profile.maxDronePatrolSpan, rng);
-                drone.ConfigureRuntimeRoute(worldPos, offsets, DronePatrolMode.PingPong);
+                drone.ConfigureRuntimeRoute(worldPos, offsets, DronePatrolMode.PingPong, speedOverride, delayOverride);
             }
+        }
+
+        if (activeNode != null && activeNode.useHazardConfigOverride)
+        {
+            HazardActivation ha = instance.GetComponent<HazardActivation>();
+            if (ha != null)
+            {
+                ha.ConfigureRuntime(
+                    activeNode.hazardModeOverride,
+                    activeNode.hazardPhaseOffsetOverride,
+                    activeNode.hazardMinSafeTierOverride);
+            }
+        }
+
+        VectorPad pad = instance.GetComponent<VectorPad>();
+        if (pad != null)
+        {
+            if (activeNode != null && activeNode.useVectorPadDirectionOverride)
+                pad.SetDirection(activeNode.vectorPadDirectionOverride);
+            else
+                ConfigureRuntimeVectorPadDirection(pad, workGrid, cell, rng);
         }
 
         occupiedCells.Add(cell);
@@ -591,6 +681,124 @@ public class RuntimeLevelPopulator : MonoBehaviour
         return new[] { Vector2Int.zero, bestDir * bestLength };
     }
 
+    private static bool IsDroneOffsetUnobstructed(MazeGrid grid, Vector2Int originCell, Vector2Int offset)
+    {
+        int steps = Mathf.Max(Mathf.Abs(offset.x), Mathf.Abs(offset.y));
+        if (steps <= 0)
+            return true;
+
+        for (int i = 1; i <= steps; i++)
+        {
+            float t = (float)i / steps;
+            var probe = new Vector2Int(
+                originCell.x + Mathf.RoundToInt(offset.x * t),
+                originCell.y + Mathf.RoundToInt(offset.y * t));
+            if (!grid.InBounds(probe) || !grid.IsFloor(probe))
+                return false;
+        }
+        return true;
+    }
+
+    private static void ConfigureRuntimeVectorPadDirection(
+        VectorPad pad,
+        MazeGrid grid,
+        Vector2Int cell,
+        System.Random rng)
+    {
+        CardinalDirection[] dirs =
+        {
+            CardinalDirection.Up,
+            CardinalDirection.Right,
+            CardinalDirection.Down,
+            CardinalDirection.Left,
+        };
+
+        int startIdx = rng.Next(0, dirs.Length);
+        bool foundAny = false;
+        CardinalDirection bestDir = CardinalDirection.Up;
+        int bestRunLength = -1;
+        float bestExitAlign = float.NegativeInfinity;
+
+        Vector2 toExit = Vector2.zero;
+        bool hasExitDir = false;
+        if (grid.Exit.HasValue)
+        {
+            Vector2 delta = (Vector2)(grid.Exit.Value - cell);
+            if (delta.sqrMagnitude > 0.0001f)
+            {
+                toExit = delta.normalized;
+                hasExitDir = true;
+            }
+        }
+
+        for (int i = 0; i < dirs.Length; i++)
+        {
+            CardinalDirection dir = dirs[(startIdx + i) % dirs.Length];
+            Vector2Int step = ToGridStep(dir);
+            Vector2Int first = cell + step;
+            if (!grid.InBounds(first) || !grid.IsFloor(first))
+                continue;
+
+            int runLength = 1;
+            Vector2Int probe = first + step;
+            while (grid.InBounds(probe) && grid.IsFloor(probe))
+            {
+                runLength++;
+                probe += step;
+            }
+
+            float exitAlign = hasExitDir
+                ? Vector2.Dot(new Vector2(step.x, step.y), toExit)
+                : 0f;
+
+            if (!foundAny
+                || runLength > bestRunLength
+                || (runLength == bestRunLength && exitAlign > bestExitAlign + 0.0001f))
+            {
+                foundAny = true;
+                bestDir = dir;
+                bestRunLength = runLength;
+                bestExitAlign = exitAlign;
+            }
+        }
+
+        if (foundAny)
+            pad.SetDirection(bestDir);
+    }
+
+    private static Vector2Int ToGridStep(CardinalDirection dir)
+    {
+        return dir switch
+        {
+            CardinalDirection.Up    => Vector2Int.up,
+            CardinalDirection.Right => Vector2Int.right,
+            CardinalDirection.Down  => Vector2Int.down,
+            _                       => Vector2Int.left,
+        };
+    }
+
+    private static RunnerSpawnCategory InferCategoryFromPrefab(GameObject prefab)
+    {
+        if (prefab == null)
+            return RunnerSpawnCategory.Event;
+
+        if (prefab.GetComponent<Collectible>() != null)
+            return RunnerSpawnCategory.Pickup;
+
+        if (prefab.GetComponent<Hazard>() != null
+            || prefab.GetComponent<SentinelDronePatrol>() != null
+            || prefab.GetComponent<HazardActivation>() != null)
+            return RunnerSpawnCategory.Enemy;
+
+        if (prefab.GetComponent<CrackedBlock>() != null
+            || prefab.GetComponent<BrittleFloor>() != null
+            || prefab.GetComponent<BrakeTile>() != null
+            || prefab.GetComponent<FailingTile>() != null)
+            return RunnerSpawnCategory.Block;
+
+        return RunnerSpawnCategory.Event;
+    }
+
     private static bool IsOneWideCorridor(MazeGrid grid, Vector2Int c)
     {
         bool wl = grid.IsWall(c + Vector2Int.left);
@@ -600,9 +808,17 @@ public class RuntimeLevelPopulator : MonoBehaviour
         return (wl && wr) || (wu && wd);
     }
 
+    private static bool HasAdjacentWall(MazeGrid grid, Vector2Int c)
+    {
+        return grid.IsWall(c + Vector2Int.left)
+            || grid.IsWall(c + Vector2Int.right)
+            || grid.IsWall(c + Vector2Int.up)
+            || grid.IsWall(c + Vector2Int.down);
+    }
+
     /// <summary>
     /// Orders candidate pickup cells into crisp Tomb-of-the-Mask-style Coin leading trails:
-    /// 1-wide shafts/corridors first, then balanced checkerboard trails across traversed open chambers.
+    /// 1-wide shafts/corridors first, then wall-adjacent perimeter bands, then interior cells.
     /// </summary>
     private static List<Vector2Int> CollectCoinTrailCells(
         MazeGrid grid,
@@ -612,8 +828,8 @@ public class RuntimeLevelPopulator : MonoBehaviour
         System.Random rng)
     {
         var corridorTrails = new List<Vector2Int>(64);
-        var chamberEven = new List<Vector2Int>(96);
-        var chamberOdd = new List<Vector2Int>(96);
+        var perimeterTrails = new List<Vector2Int>(96);
+        var interiorCells = new List<Vector2Int>(96);
         var untraversedFallback = new List<Vector2Int>(32);
 
         for (int y = 1; y < grid.Height - 1; y++)
@@ -633,56 +849,21 @@ public class RuntimeLevelPopulator : MonoBehaviour
 
                 if (IsOneWideCorridor(grid, c))
                     corridorTrails.Add(c);
-                else if (((x + y) & 1) == 0)
-                    chamberEven.Add(c);
+                else if (HasAdjacentWall(grid, c))
+                    perimeterTrails.Add(c);
                 else
-                    chamberOdd.Add(c);
+                    interiorCells.Add(c);
             }
         }
 
-        // Preserve contiguous 1-wide corridor lines, and interleave chamber coins evenly across ALL vertical bands
-        var ordered = new List<Vector2Int>(corridorTrails.Count + chamberEven.Count + chamberOdd.Count + untraversedFallback.Count);
+        // Preserve contiguous 1-wide corridor lines, then wall-adjacent perimeter bands, then interior cells.
+        var ordered = new List<Vector2Int>(corridorTrails.Count + perimeterTrails.Count + interiorCells.Count + untraversedFallback.Count);
         ordered.AddRange(corridorTrails);
-        InterleaveEvenly(chamberEven, ordered);
-        ShuffleList(chamberOdd, rng);
-        ordered.AddRange(chamberOdd);
+        ordered.AddRange(perimeterTrails);
+        ordered.AddRange(interiorCells);
         ShuffleList(untraversedFallback, rng);
         ordered.AddRange(untraversedFallback);
         return ordered;
-    }
-
-    /// <summary>
-    /// Appends items from <paramref name="source"/> in bit-reversed / strided order so any prefix
-    /// quota distributes Coins evenly from the bottom chamber all the way to the top chamber.
-    /// </summary>
-    private static void InterleaveEvenly(List<Vector2Int> source, List<Vector2Int> dest)
-    {
-        int n = source.Count;
-        if (n == 0)
-            return;
-
-        // Golden-ratio stride spreads prefix selections uniformly across the full vertical range
-        int stride = Mathf.Max(1, Mathf.RoundToInt(n * 0.6180339887f));
-        while (Gcd(stride, n) != 1)
-            stride++;
-
-        int idx = 0;
-        for (int i = 0; i < n; i++)
-        {
-            dest.Add(source[idx]);
-            idx = (idx + stride) % n;
-        }
-    }
-
-    private static int Gcd(int a, int b)
-    {
-        while (b != 0)
-        {
-            int t = a % b;
-            a = b;
-            b = t;
-        }
-        return Mathf.Max(1, a);
     }
 
     private static List<Vector2Int> CollectCandidateFloorCells(
@@ -859,6 +1040,13 @@ public class RuntimeLevelPopulator : MonoBehaviour
             int j = rng.Next(0, i + 1);
             (list[i], list[j]) = (list[j], list[i]);
         }
+    }
+
+    private static bool BlocksSlideAsSolidWall(GameObject prefab)
+    {
+        return prefab != null &&
+               (prefab.GetComponentInChildren<CrackedBlock>(true) != null ||
+                prefab.GetComponentInChildren<EnergyGate>(true) != null);
     }
 
     private static ObjectPoolManager.PoolType ResolvePoolType(RunnerSpawnCategory category)
