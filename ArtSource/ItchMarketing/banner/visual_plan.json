@@ -1,0 +1,402 @@
+{
+  "schema": "pixelsmith-visual-plan/1",
+  "intent": {
+    "subject": "Xevyra itch.io Transparent Cyber-Glitch Wordmark Banner (VTX-RENDER Style, 32px PPU)",
+    "role": "marketing_page_banner",
+    "viewing_scale": "1x",
+    "canvas": [
+      192,
+      40
+    ],
+    "perspective": "front_2d_cyber_glitch_wordmark",
+    "focal_hierarchy": [
+      "wordmark_fx",
+      "scanlines",
+      "rgb_shift",
+      "ghosting",
+      "tech_bg"
+    ],
+    "hard_constraints": [
+      "Wordmark XEVYRA only (zero subtitle text, zero left emblem/logo)",
+      "32px PPU native pixel density: 192x40 canvas exported exact 5x nearest-neighbor to 960x200",
+      "Creative Ref #1 geometric design: each letter (X, E, V, Y, R, A) has its own distinct shape, color identity, and animated effect",
+      "Whole-word glitch stack across explicit layers: Animated Tech BG, Ghosting, RGB Shift, H-Shift, V-Shift, and Scan Lines",
+      "Transparent background (alpha=0) engineered for itch.io BG 2 (#111b2b) with zero dark outer fringe",
+      "Horizontal safe margins >= 12px native (>= 60px final 5x) on both left and right",
+      "Canonical locked 11-color Xevyra palette, 100% lineless, binary alpha (0 or 255)"
+    ],
+    "acceptance_criteria": [
+      "Each character is visually distinct in geometric form, color ramp, and effect while reading clearly as XEVYRA",
+      "Animated recessive cyber-tech background enhances depth without competing with foreground letters",
+      "Whole-word Ghosting, RGB Shift, H-Shift, V-Shift, and CRT Scan Lines read sharply without black background artifacts or hollow clutter",
+      "Zero dark outer fringe pixels (#080c14 / #111b2b) on transparent outer edges"
+    ]
+  },
+  "planes": {
+    "mode": "layered",
+    "depth_order": [
+      "tech_bg",
+      "ghosting",
+      "rgb_shift",
+      "wordmark_fx",
+      "scanlines"
+    ],
+    "depth_density": {
+      "tech_bg": "recessive low-contrast cyber circuit traces, segmented data rails, radar sweep, and blinking telemetry wings",
+      "ghosting": "clean unidirectional CRT phosphor echo offset (-3px,+1px) preserving open hollow centers",
+      "rgb_shift": "razor-crisp 1px warm-amber left / electric-cyan right chromatic split across all 6 characters",
+      "wordmark_fx": "six distinct creative geometric letters with individual colors, styles, H-Shift, and V-Shift",
+      "scanlines": "horizontal CRT scanline modulation clipped strictly to opaque glyph pixels plus rolling scan beam"
+    },
+    "layer_roles": {
+      "tech_bg": "architecture",
+      "ghosting": "vfx",
+      "rgb_shift": "vfx",
+      "wordmark_fx": "ui",
+      "scanlines": "vfx"
+    }
+  },
+  "anatomy": {
+    "mode": "none",
+    "reason": "Stylized multi-layer cyber-glitch geometric wordmark on transparent canvas"
+  },
+  "shape": {
+    "silhouette_goal": "Iconic alternating hollow-wireframe and solid-monolith geometric XEVYRA letters (X hourglass, E solid slab, V hollow delta, Y solid triangle+stem, R architectural wireframe, A pure hollow delta)",
+    "proportion_notes": "Core glyphs span x=19..172 with 7px inter-letter channels inside 192x40; keeps >=15px native (>=75px final) side margins",
+    "negative_space_cues": "Generous transparent margins and crisp open hollow triangular cutouts inside X, V, R, and A",
+    "key_readability_features": [
+      "Bold solid-vs-hollow silhouette contrast across adjacent characters (hollow X -> solid E -> hollow V -> solid Y -> wireframe R -> hollow A)",
+      "Distinct per-character color identities locked to the canonical Xevyra palette"
+    ]
+  },
+  "form": {
+    "mode": "volumetric_2d",
+    "primary_masses": [
+      "X_hourglass",
+      "E_monolith",
+      "V_delta",
+      "Y_chrome_stem",
+      "R_wireframe",
+      "A_delta"
+    ],
+    "plane_breaks": [
+      "top_left_specular",
+      "main_color_plane",
+      "shaded_bevel",
+      "crt_scanline_groove"
+    ]
+  },
+  "materials": {
+    "tech_bg_circuit": {
+      "surface_class": "metal",
+      "palette_hex": [
+        "#253449",
+        "#3c536b",
+        "#71869a",
+        "#174d59",
+        "#42c6d9",
+        "#c77b3e"
+      ],
+      "assigned_layers": [
+        "tech_bg"
+      ],
+      "strict_palette": true,
+      "palette_roles": {
+        "shadow": [
+          "#253449",
+          "#174d59"
+        ],
+        "mid": [
+          "#3c536b",
+          "#71869a"
+        ],
+        "emissive": [
+          "#42c6d9",
+          "#c77b3e"
+        ]
+      },
+      "texture_conventions": {
+        "dither_allowed": false,
+        "cluster_scale": "recessive_cyber_tech_grid",
+        "allow_repetition": true
+      },
+      "lighting_response": {
+        "response_type": "low_contrast_tech_hud_backdrop",
+        "emissive": true
+      }
+    },
+    "ghost_phosphor": {
+      "surface_class": "vfx",
+      "palette_hex": [
+        "#3c536b",
+        "#174d59"
+      ],
+      "assigned_layers": [
+        "ghosting"
+      ],
+      "strict_palette": true,
+      "palette_roles": {
+        "mid": [
+          "#3c536b",
+          "#174d59"
+        ]
+      },
+      "texture_conventions": {
+        "dither_allowed": false,
+        "cluster_scale": "scanline_phosphor_echo",
+        "allow_repetition": true
+      },
+      "lighting_response": {
+        "response_type": "emissive_ghost_trail",
+        "emissive": true
+      }
+    },
+    "rgb_chromatic": {
+      "surface_class": "emissive",
+      "palette_hex": [
+        "#174d59",
+        "#42c6d9",
+        "#c77b3e",
+        "#ffad52"
+      ],
+      "assigned_layers": [
+        "rgb_shift"
+      ],
+      "strict_palette": true,
+      "palette_roles": {
+        "warm_shift": [
+          "#c77b3e",
+          "#ffad52"
+        ],
+        "cool_shift": [
+          "#174d59",
+          "#42c6d9"
+        ]
+      },
+      "texture_conventions": {
+        "dither_allowed": false,
+        "cluster_scale": "1px_chromatic_fringe",
+        "allow_repetition": true
+      },
+      "lighting_response": {
+        "response_type": "chromatic_aberration_split",
+        "emissive": true
+      }
+    },
+    "wordmark_letters": {
+      "surface_class": "emissive",
+      "palette_hex": [
+        "#111b2b",
+        "#3c536b",
+        "#71869a",
+        "#a9b8c5",
+        "#174d59",
+        "#42c6d9",
+        "#c77b3e",
+        "#ffad52",
+        "#dce6ee"
+      ],
+      "assigned_layers": [
+        "wordmark_fx"
+      ],
+      "strict_palette": true,
+      "palette_roles": {
+        "terminal_bg": [
+          "#111b2b"
+        ],
+        "steel_chrome": [
+          "#3c536b",
+          "#71869a",
+          "#a9b8c5",
+          "#dce6ee"
+        ],
+        "cyan_energy": [
+          "#174d59",
+          "#42c6d9"
+        ],
+        "amber_laser": [
+          "#c77b3e",
+          "#ffad52"
+        ]
+      },
+      "texture_conventions": {
+        "dither_allowed": false,
+        "cluster_scale": "32ppu_geometric_glyphs",
+        "allow_repetition": true
+      },
+      "lighting_response": {
+        "response_type": "per_character_emissive_and_chrome",
+        "emissive": true,
+        "specular": true
+      }
+    },
+    "crt_scanlines": {
+      "surface_class": "vfx",
+      "palette_hex": [
+        "#253449",
+        "#3c536b",
+        "#71869a",
+        "#a9b8c5",
+        "#174d59",
+        "#42c6d9",
+        "#c77b3e",
+        "#ffad52",
+        "#dce6ee"
+      ],
+      "assigned_layers": [
+        "scanlines"
+      ],
+      "strict_palette": true,
+      "palette_roles": {
+        "scan_groove": [
+          "#253449",
+          "#3c536b",
+          "#71869a",
+          "#174d59",
+          "#c77b3e"
+        ],
+        "scan_beam": [
+          "#42c6d9",
+          "#ffad52",
+          "#dce6ee"
+        ]
+      },
+      "texture_conventions": {
+        "dither_allowed": false,
+        "cluster_scale": "crt_horizontal_scanlines",
+        "allow_repetition": true
+      },
+      "lighting_response": {
+        "response_type": "crt_scanline_modulation",
+        "emissive": true
+      }
+    }
+  },
+  "palette_light": {
+    "palette_source": "xevyra_gdd_canonical_10_plus_ice_specular",
+    "light_dir": "top-left",
+    "outline_mode": "lineless",
+    "strict_palette": true,
+    "value_hierarchy": "Bright cyan, hot-orange, and chrome-ice glyphs pop over #111b2b with razor 1px RGB Shift edges and clean trailing teal/steel ghosting",
+    "hue_shift_notes": "Each letter showcases a distinct color band from Xevyra's canonical palette unified by shared whole-word RGB Shift & Scan Lines",
+    "lighting": {
+      "sources": [
+        {
+          "id": "key_top_left",
+          "kind": "directional",
+          "role": "primary",
+          "direction": "top-left",
+          "elevation_deg": 45,
+          "intensity": 1.0,
+          "color": "#dce6ee",
+          "casts_shadow": false,
+          "affects_layers": [
+            "wordmark_fx"
+          ]
+        },
+        {
+          "id": "crt_hologram_glow",
+          "kind": "emissive",
+          "role": "local",
+          "position": [
+            96,
+            20
+          ],
+          "intensity": 1.3,
+          "color": "#42c6d9",
+          "affects_layers": [
+            "tech_bg",
+            "ghosting",
+            "rgb_shift",
+            "wordmark_fx",
+            "scanlines"
+          ]
+        }
+      ],
+      "ambient": {
+        "color": "#111b2b",
+        "intensity": 0.35
+      }
+    }
+  },
+  "pixel_grammar": {
+    "cluster_strategy": "Crisp 5x-ready geometric wireframes & monoliths over a recessive cyber-tech grid with purposeful 1px RGB chromatic edges, scanline grooves, and clean unidirectional phosphor ghost trails",
+    "dither_policy": "none",
+    "no_dither_layers": [
+      "tech_bg",
+      "ghosting",
+      "rgb_shift",
+      "wordmark_fx",
+      "scanlines"
+    ],
+    "contour_rules": "100% lineless with zero #080c14 or #111b2b outer perimeter pixels touching alpha=0",
+    "intentional_clusters": [
+      {
+        "label": "tech_bg_circuits_and_packets",
+        "layer_id": "tech_bg",
+        "kind": "particles",
+        "reason": "Deliberate recessed tech grid dashes, radar sweep pips, blinking wing indicators, and traveling data packets"
+      },
+      {
+        "label": "ghosting_scan_echoes",
+        "layer_id": "ghosting",
+        "kind": "particles",
+        "reason": "Deliberate alternating-row unidirectional CRT phosphor ghosting behind wordmark"
+      },
+      {
+        "label": "rgb_chromatic_fringes",
+        "layer_id": "rgb_shift",
+        "kind": "accent",
+        "reason": "Deliberate 1-2px chromatic aberration edges on all 6 letters"
+      },
+      {
+        "label": "six_geometric_letters",
+        "layer_id": "wordmark_fx",
+        "kind": "decorative",
+        "reason": "Six distinct geometric X E V Y R A characters and internal micro star/pulse effects"
+      },
+      {
+        "label": "crt_scanline_rows",
+        "layer_id": "scanlines",
+        "kind": "decorative",
+        "reason": "Deliberate horizontal CRT scanlines and flanking glitch bits"
+      }
+    ]
+  },
+  "motion": {
+    "mode": "animated",
+    "action_intent": "12-frame seamless VTX-RENDER cyber-glitch loop combining an animated recessive cyber-tech circuit/radar background with 6 distinct per-character animations, whole-word H-Shift slices, V-Shift pulses, RGB Shift expansion, Ghosting echo, and rolling CRT Scan Lines",
+    "motion_hierarchy": {
+      "focal_layers": [
+        "wordmark_fx",
+        "scanlines"
+      ],
+      "primary_movers": [
+        "wordmark_fx",
+        "rgb_shift"
+      ],
+      "secondary_movers": [
+        "scanlines"
+      ],
+      "ambient_movers": [
+        "tech_bg",
+        "ghosting"
+      ],
+      "quiet_layers": [],
+      "exempt_layers": []
+    }
+  },
+  "scene_coherence": {
+    "pixel_scale": "192x40 native 32px-PPU transparent pixel art exported exact 5x nearest-neighbor to 960x200",
+    "perspective": "Flat front-facing stylized VTX-RENDER cyber-glitch game wordmark over animated tech grid",
+    "focal_hierarchy": [
+      "wordmark_fx",
+      "scanlines",
+      "rgb_shift",
+      "ghosting",
+      "tech_bg"
+    ],
+    "depth_structure": "Transparent alpha -> Animated Cyber-Tech BG -> Unidirectional Ghosting -> 1px RGB Shift -> 6 creative geometric glyphs (H/V Shift) -> CRT Scan Lines",
+    "detail_density_rules": "Recessive low-contrast animated tech grid stays behind bright high-contrast foreground characters"
+  }
+}

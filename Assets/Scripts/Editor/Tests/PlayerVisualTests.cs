@@ -511,6 +511,109 @@ public class PlayerVisualTests
         Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Start"), "Skin override Animator must transition cleanly to Start.");
     }
 
+    [Test]
+    public void DefaultSpriteController_MoveClipAndTransitions_AnimateTwoFramesAndHaveNoBrokenTransitions()
+    {
+        AnimatorController spriteController =
+            AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/Animation/Player/Sprite.controller");
+        AnimationClip moveClip =
+            AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/Animation/Player/Move.anim");
+
+        Assert.IsNotNull(spriteController, "Sprite.controller must exist.");
+        Assert.IsNotNull(moveClip, "Move.anim must exist.");
+
+        // 1. Verify Move.anim loops across 2 distinct Ex01 move sprites (Ex01_1 and Ex01_2).
+        AnimationClipSettings clipSettings = AnimationUtility.GetAnimationClipSettings(moveClip);
+        Assert.IsTrue(clipSettings.loopTime, "Move.anim must loop.");
+        Assert.GreaterOrEqual(moveClip.length, 0.15f, "Move.anim must hold both frames cleanly.");
+
+        EditorCurveBinding[] objBindings = AnimationUtility.GetObjectReferenceCurveBindings(moveClip);
+        ObjectReferenceKeyframe[] spriteKeys = null;
+        for (int i = 0; i < objBindings.Length; i++)
+        {
+            if (objBindings[i].type == typeof(SpriteRenderer) && objBindings[i].propertyName == "m_Sprite")
+            {
+                spriteKeys = AnimationUtility.GetObjectReferenceCurve(moveClip, objBindings[i]);
+                break;
+            }
+        }
+
+        Assert.IsNotNull(spriteKeys, "Move.anim must bind SpriteRenderer.m_Sprite.");
+        Assert.AreEqual(2, spriteKeys.Length, "Move.anim must have 2 sprite keyframes.");
+        Assert.IsNotNull(spriteKeys[0].value, "Move.anim frame 0 sprite must not be null.");
+        Assert.IsNotNull(spriteKeys[1].value, "Move.anim frame 1 sprite must not be null.");
+        Assert.AreNotSame(spriteKeys[0].value, spriteKeys[1].value, "Move.anim frame 0 and frame 1 must be distinct sprites.");
+        Assert.AreEqual("Ex01_1", spriteKeys[0].value.name);
+        Assert.AreEqual("Ex01_2", spriteKeys[1].value.name);
+
+        // 2. Verify Sprite.controller has zero broken empty-condition non-exit-time transitions.
+        AnimatorStateMachine sm = spriteController.layers[0].stateMachine;
+        foreach (ChildAnimatorState child in sm.states)
+        {
+            foreach (AnimatorStateTransition t in child.state.transitions)
+            {
+                Assert.IsTrue(
+                    t.hasExitTime || (t.conditions != null && t.conditions.Length > 0),
+                    $"Broken transition on state '{child.state.name}' -> '{t.destinationState?.name}' has no conditions and no exit time.");
+            }
+        }
+
+        foreach (AnimatorStateTransition t in sm.anyStateTransitions)
+        {
+            Assert.IsTrue(
+                t.conditions != null && t.conditions.Length > 0,
+                $"AnyState transition -> '{t.destinationState?.name}' must have a trigger condition.");
+        }
+
+        // 3. Runtime simulation: sliding Right rotates to -90° and animates Ex01_1 -> Ex01_2, then returns to Idle (Ex01_0) at +90° on wall stop.
+        BuildWallBoxArena(9, 7);
+        CreateTestPlayerWithVisual(
+            CellCenter(2, 3),
+            speed: 12f,
+            out PlayerMovement movement,
+            out PlayerVisual visual,
+            out Transform spriteTransform,
+            out SpriteRenderer spriteRenderer,
+            out Animator animator,
+            spriteController);
+
+        animator.Rebind();
+        animator.Update(0f);
+        Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"));
+
+        movement.QueueDirection(Vector2.right);
+        StepPhysics(movement);
+        Assert.IsTrue(movement.IsMoving);
+        Assert.AreEqual(-90f, PlayerVisual.NormalizeSignedAngle(spriteTransform.localEulerAngles.z), 0.01f);
+
+        animator.Update(0.02f);
+        Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Move"), "Sliding must transition Sprite.controller to Move.");
+        Assert.AreSame(spriteKeys[0].value, spriteRenderer.sprite, "Early Move frame must display Ex01_1.");
+
+        animator.Update(0.08f);
+        Assert.AreSame(spriteKeys[1].value, spriteRenderer.sprite, "Second Move frame must display Ex01_2.");
+
+        for (int i = 0; i < 80 && movement.IsMoving; i++)
+            StepPhysics(movement);
+
+        Assert.IsFalse(movement.IsMoving);
+        animator.Update(0.02f);
+        Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"), "Stopping must return Sprite.controller to Idle.");
+        Assert.AreEqual(90f, PlayerVisual.NormalizeSignedAngle(spriteTransform.localEulerAngles.z), 0.01f);
+
+        visual.PlayDeathAnimation();
+        animator.Update(0.02f);
+        Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Death"));
+
+        visual.ResetToIdle();
+        animator.Update(0.02f);
+        Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"));
+
+        visual.PlayEndAnimation();
+        animator.Update(0.02f);
+        Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Goal"));
+    }
+
     // ─────────────────────────────────────────────────────────────
     //  Helpers
     // ─────────────────────────────────────────────────────────────

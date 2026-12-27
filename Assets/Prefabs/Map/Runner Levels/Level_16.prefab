@@ -424,7 +424,7 @@ Transform:
   - {fileID: 1982344271233650827}
   - {fileID: 6559952660268200506}
   - {fileID: 467895552023941679}
-  - {fileID: 8256187048517224587}
+  - {fileID: 4930148374659730950}
   - {fileID: 7284558011893252510}
   - {fileID: 6833688990795587410}
   - {fileID: 5570692092322097665}
@@ -10204,7 +10204,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 415271621944765473, guid: 4a06e15f6513fa24f8bb626a7018820b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.0000024
+      value: 4.000008
       objectReference: {fileID: 0}
     - target: {fileID: 765947457358368091, guid: 4a06e15f6513fa24f8bb626a7018820b, type: 3}
       propertyPath: m_Name
@@ -12995,7 +12995,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dca1f75992fdab644a9a58ea540ebcf2, type: 3}
---- !u!4 &8256187048517224587 stripped
+--- !u!4 &4930148374659730950 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3961120054004467340, guid: dca1f75992fdab644a9a58ea540ebcf2, type: 3}
   m_PrefabInstance: {fileID: 8256187048517224586}

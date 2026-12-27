@@ -10097,7 +10097,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &708282771
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23455,7 +23455,7 @@ MonoBehaviour:
   playOnEnable: 1
   resetOnEnable: 1
   useUnscaledTime: 1
-  setNativeSize: 1
+  setNativeSize: 0
 --- !u!1 &1794606001
 GameObject:
   m_ObjectHideFlags: 0
@@ -25314,8 +25314,7 @@ MonoBehaviour:
   mapTabButton: {fileID: 2092534605}
   runnerTabButton: {fileID: 91981603}
   eventsTabButton: {fileID: 36611160}
-  selectedTabWidth: 250
-  selectedTabHeight: 200
+  selectedTabScale: 1.12
   tabScaleTweenDuration: 0.2
   settingButton: {fileID: 1193931841}
   missionButton: {fileID: 1525375657}
@@ -29380,23 +29379,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1225942470244178537, guid: fe2dffaf8fa6b1d49b5dda70eb932b90, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1225942470244178537, guid: fe2dffaf8fa6b1d49b5dda70eb932b90, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1225942470244178537, guid: fe2dffaf8fa6b1d49b5dda70eb932b90, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 248.125
       objectReference: {fileID: 0}
     - target: {fileID: 1225942470244178537, guid: fe2dffaf8fa6b1d49b5dda70eb932b90, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -75
       objectReference: {fileID: 0}
     - target: {fileID: 2050894985990650887, guid: fe2dffaf8fa6b1d49b5dda70eb932b90, type: 3}
       propertyPath: m_Name
       value: RewardPopup
+      objectReference: {fileID: 0}
+    - target: {fileID: 2050894985990650887, guid: fe2dffaf8fa6b1d49b5dda70eb932b90, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3382859511523374193, guid: fe2dffaf8fa6b1d49b5dda70eb932b90, type: 3}
       propertyPath: m_Pivot.x
@@ -29480,19 +29483,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9206834003240392899, guid: fe2dffaf8fa6b1d49b5dda70eb932b90, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9206834003240392899, guid: fe2dffaf8fa6b1d49b5dda70eb932b90, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9206834003240392899, guid: fe2dffaf8fa6b1d49b5dda70eb932b90, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 317.5
       objectReference: {fileID: 0}
     - target: {fileID: 9206834003240392899, guid: fe2dffaf8fa6b1d49b5dda70eb932b90, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -75
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7952676731902994338, guid: fe2dffaf8fa6b1d49b5dda70eb932b90, type: 3}

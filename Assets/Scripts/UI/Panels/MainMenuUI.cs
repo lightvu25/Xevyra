@@ -36,9 +36,9 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
     [FormerlySerializedAs("multiplayerTabButton")]
     [SerializeField] private Button eventsTabButton;
 
-    [SerializeField] private float selectedTabWidth = 180f;
-    [SerializeField] private float selectedTabHeight = 180f;
-    [SerializeField] private float tabScaleTweenDuration = 0.2f;
+    [Tooltip("Uniform localScale multiplier applied in place to the selected bottom tab button so HorizontalLayoutGroup slots stay aligned.")]
+    [SerializeField, Min(1f)] private float selectedTabScale = 1.12f;
+    [SerializeField, Min(0f)] private float tabScaleTweenDuration = 0.2f;
 
     [Header("Buttons")]
     [SerializeField] private Button settingButton;
@@ -61,7 +61,7 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
     public static bool ForceSceneEntryFadeInInEditModeForTesting;
 
     private Tab currentTab = Tab.Map;
-    private readonly Dictionary<Button, Vector2> defaultTabSizes = new Dictionary<Button, Vector2>();
+    private readonly Dictionary<Button, Vector3> defaultTabScales = new Dictionary<Button, Vector3>();
     private bool buttonsBound;
     private bool hasSelectedTabOnce;
     private bool economySubscribed;
@@ -601,19 +601,25 @@ public class MainMenuUI : MonoBehaviour, IUIPanel
         UIButtonStateVisual.TrySetSelected(button, selected);
         if (!(button.transform is RectTransform rectTransform)) return;
 
-        if (!defaultTabSizes.TryGetValue(button, out Vector2 defaultSize))
+        if (!defaultTabScales.TryGetValue(button, out Vector3 defaultScale))
         {
-            defaultSize = rectTransform.sizeDelta;
-            defaultTabSizes[button] = defaultSize;
+            defaultScale = rectTransform.localScale;
+            defaultTabScales[button] = defaultScale;
         }
 
-        Vector2 targetSize = selected
-            ? new Vector2(selectedTabWidth, selectedTabHeight)
-            : defaultSize;
+        Vector3 targetScale = selected
+            ? defaultScale * Mathf.Max(1f, selectedTabScale)
+            : defaultScale;
 
         rectTransform.DOKill();
+        if (tabScaleTweenDuration <= 0f)
+        {
+            rectTransform.localScale = targetScale;
+            return;
+        }
+
         rectTransform
-            .DOSizeDelta(targetSize, tabScaleTweenDuration)
+            .DOScale(targetScale, tabScaleTweenDuration)
             .SetEase(selected ? Ease.OutBack : Ease.OutQuad)
             .SetUpdate(true)
             .SetLink(button.gameObject);

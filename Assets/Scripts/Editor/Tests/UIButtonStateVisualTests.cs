@@ -562,6 +562,87 @@ public class UIButtonStateVisualTests
     }
 
     [Test]
+    public void MainMenuUI_UpdateTabVisuals_ScalesSelectedTabInPlace_WithoutShiftingLayoutSiblings()
+    {
+        GameObject canvasGo = CreateGameObject("TabLayoutCanvas");
+        Canvas canvas = canvasGo.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        RectTransform canvasRect = canvasGo.GetComponent<RectTransform>();
+        canvasRect.sizeDelta = new Vector2(1080f, 1920f);
+
+        GameObject tabBarGo = new GameObject("TabBar", typeof(RectTransform), typeof(UnityEngine.UI.HorizontalLayoutGroup));
+        tabBarGo.transform.SetParent(canvasGo.transform, false);
+        RectTransform tabBarRect = tabBarGo.GetComponent<RectTransform>();
+        tabBarRect.anchorMin = new Vector2(0f, 0f);
+        tabBarRect.anchorMax = new Vector2(1f, 0f);
+        tabBarRect.pivot = new Vector2(0.5f, 0f);
+        tabBarRect.sizeDelta = new Vector2(0f, 250f);
+
+        var hlg = tabBarGo.GetComponent<UnityEngine.UI.HorizontalLayoutGroup>();
+        hlg.childAlignment = TextAnchor.MiddleCenter;
+        hlg.spacing = 0f;
+        hlg.childControlWidth = false;
+        hlg.childControlHeight = false;
+        hlg.childScaleWidth = false;
+        hlg.childScaleHeight = false;
+        hlg.childForceExpandWidth = true;
+        hlg.childForceExpandHeight = true;
+
+        UnityEngine.UI.Button CreateTabButton(string name)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button));
+            go.transform.SetParent(tabBarGo.transform, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.sizeDelta = new Vector2(150f, 150f);
+            rt.pivot = new Vector2(0.5f, 0f);
+            return go.GetComponent<UnityEngine.UI.Button>();
+        }
+
+        UnityEngine.UI.Button powerupsBtn = CreateTabButton("PowerupsTabBtn");
+        UnityEngine.UI.Button runnerBtn = CreateTabButton("RunnerTabBtn");
+        UnityEngine.UI.Button mapBtn = CreateTabButton("MapTabBtn");
+        UnityEngine.UI.Button eventBtn = CreateTabButton("EventTabBtn");
+        UnityEngine.UI.Button shopBtn = CreateTabButton("ShopTabBtn");
+        UnityEngine.UI.Button[] allButtons = { powerupsBtn, runnerBtn, mapBtn, eventBtn, shopBtn };
+
+        UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(tabBarRect);
+        Vector2[] baselinePositions = new Vector2[allButtons.Length];
+        for (int i = 0; i < allButtons.Length; i++)
+            baselinePositions[i] = ((RectTransform)allButtons[i].transform).anchoredPosition;
+
+        GameObject menuGo = CreateGameObject("MainMenuScaleTest", active: false);
+        MainMenuUI menu = menuGo.AddComponent<MainMenuUI>();
+        SerializedObject so = new SerializedObject(menu);
+        so.FindProperty("powerupsTabButton").objectReferenceValue = powerupsBtn;
+        so.FindProperty("runnerTabButton").objectReferenceValue = runnerBtn;
+        so.FindProperty("mapTabButton").objectReferenceValue = mapBtn;
+        so.FindProperty("eventsTabButton").objectReferenceValue = eventBtn;
+        so.FindProperty("shopTabButton").objectReferenceValue = shopBtn;
+        so.FindProperty("selectedTabScale").floatValue = 1.12f;
+        so.FindProperty("tabScaleTweenDuration").floatValue = 0f;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        menuGo.SetActive(true);
+
+        FieldInfo currentTabField = typeof(MainMenuUI).GetField("currentTab", BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.IsNotNull(currentTabField);
+        currentTabField.SetValue(menu, System.Enum.Parse(currentTabField.FieldType, "Runner"));
+        InvokeLifecycle(menu, "UpdateTabVisuals");
+        UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(tabBarRect);
+
+        for (int i = 0; i < allButtons.Length; i++)
+        {
+            RectTransform rt = (RectTransform)allButtons[i].transform;
+            float expectedScale = allButtons[i] == runnerBtn ? 1.12f : 1f;
+            Assert.AreEqual(expectedScale, rt.localScale.x, 0.001f, $"Scale X mismatch on {rt.name}");
+            Assert.AreEqual(expectedScale, rt.localScale.y, 0.001f, $"Scale Y mismatch on {rt.name}");
+            Assert.AreEqual(150f, rt.sizeDelta.x, 0.01f, $"SizeDelta X mutated on {rt.name}");
+            Assert.AreEqual(150f, rt.sizeDelta.y, 0.01f, $"SizeDelta Y mutated on {rt.name}");
+            Assert.AreEqual(baselinePositions[i].x, rt.anchoredPosition.x, 0.01f, $"Anchored X shifted on {rt.name}");
+            Assert.AreEqual(baselinePositions[i].y, rt.anchoredPosition.y, 0.01f, $"Anchored Y shifted on {rt.name}");
+        }
+    }
+
+    [Test]
     public void ShopUI_SelectCategory_UpdatesAttachedButtonStateVisual()
     {
         Sprite bgNormal = CreateSprite(16, 16);

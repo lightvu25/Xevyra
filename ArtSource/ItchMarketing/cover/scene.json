@@ -1,0 +1,100 @@
+{
+  "schema": "pixelsmith-scene/1",
+  "name": "xevyra_itch_cover",
+  "canvas": {
+    "width": 126,
+    "height": 100
+  },
+  "color_mode": "indexed",
+  "palette": [
+    "#080c14",
+    "#111b2b",
+    "#253449",
+    "#3c536b",
+    "#71869a",
+    "#a9b8c5",
+    "#174d59",
+    "#42c6d9",
+    "#c77b3e",
+    "#ffad52",
+    "#dce6ee"
+  ],
+  "frames": 8,
+  "duration_ms": 80,
+  "loop": true,
+  "direction": "forward",
+  "layers": [
+    {
+      "id": "far_bg",
+      "name": "FarLabCorridor",
+      "kind": "sprite",
+      "z": 0,
+      "opacity": 255,
+      "blend_mode": "normal",
+      "semantic_role": "architecture",
+      "material": "far_lab_steel",
+      "connectivity_policy": "scatter",
+      "allow_holes": true,
+      "strict_palette": true,
+      "sources": [
+        "frames/far_bg_f00.pgrid",
+        "frames/far_bg_f01.pgrid",
+        "frames/far_bg_f02.pgrid",
+        "frames/far_bg_f03.pgrid",
+        "frames/far_bg_f04.pgrid",
+        "frames/far_bg_f05.pgrid",
+        "frames/far_bg_f06.pgrid",
+        "frames/far_bg_f07.pgrid"
+      ],
+      "allow_manual_continuous_patches": true
+    },
+    {
+      "id": "walls",
+      "name": "MazeWalls",
+      "kind": "sprite",
+      "z": 10,
+      "opacity": 255,
+      "blend_mode": "normal",
+      "semantic_role": "architecture",
+      "material": "maze_wall_steel",
+      "connectivity_policy": "scatter",
+      "allow_holes": true,
+      "strict_palette": true,
+      "sources": [
+        "frames/walls_f00.pgrid",
+        "frames/walls_f01.pgrid",
+        "frames/walls_f02.pgrid",
+        "frames/walls_f03.pgrid",
+        "frames/walls_f04.pgrid",
+        "frames/walls_f05.pgrid",
+        "frames/walls_f06.pgrid",
+        "frames/walls_f07.pgrid"
+      ],
+      "allow_manual_continuous_patches": true
+    },
+    {
+      "id": "hero",
+      "name": "SlidingSubjectG0",
+      "kind": "sprite",
+      "z": 20,
+      "opacity": 255,
+      "blend_mode": "normal",
+      "semantic_role": "props",
+      "material": "hero_bio_plasma",
+      "connectivity_policy": "scatter",
+      "allow_holes": true,
+      "strict_palette": true,
+      "sources": [
+        "frames/hero_f00.pgrid",
+        "frames/hero_f01.pgrid",
+        "frames/hero_f02.pgrid",
+        "frames/hero_f03.pgrid",
+        "frames/hero_f04.pgrid",
+        "frames/hero_f05.pgrid",
+        "frames/hero_f06.pgrid",
+        "frames/hero_f07.pgrid"
+      ],
+      "allow_manual_continuous_patches": true
+    }
+  ]
+}
